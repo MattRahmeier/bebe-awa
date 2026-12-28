@@ -161,7 +161,7 @@
     <string name="onboarding_feature_goals_title">Metas personalizadas</string>
     <string name="onboarding_feature_goals_desc">Según tu perfil y el clima</string>
     <string name="onboarding_feature_reminders_title">Recordatorios inteligentes</string>
-    <string name="onboarding_feature_reminders_desc">Solo mientras estás despierta</string>
+    <string name="onboarding_feature_reminders_desc">Solo entre despertar y dormir</string>
     <string name="onboarding_feature_progress_title">Registro del progreso</string>
     <string name="onboarding_feature_progress_desc">Información detallada e historial</string>
     <string name="onboarding_get_started">Empecemos</string>
@@ -174,7 +174,7 @@
     <string name="onboarding_sleep_picker_subtitle">Elige tu hora de dormir</string>
     <string name="time_picker_set">Establecer hora</string>
     <!-- Awake duration, e.g. "Awake for 16h 0m"; %1$d = hours, %2$d = minutes -->
-    <string name="onboarding_awake_duration">%1$dh%2$02d despierta</string>
+    <string name="onboarding_awake_duration">%1$dh%2$02d entre despertar y dormir</string>
     <!-- Profile setup step -->
     <string name="profile_add_photo">Añadir foto</string>
     <string name="profile_remove_photo">Eliminar foto</string>

@@ -114,7 +114,7 @@ cd bebe-awa
 | `java/.../widgets` | Widgets da tela inicial |
 | `java/.../presentation/drink` | Animação do registro, dicas e lista de músicas |
 | `java/.../data/weather` | Previsão do tempo e uso sem internet |
-| `assets/memes` | Imagens dos memes |
+| `../memes/assets/memes` e `../play/assets/memes` | Imagens dos lembretes (GitHub e Play Store) |
 | `res/values`, `values-pt`, `values-es` | Textos em inglês, português e espanhol |
 
 O APK que você compila usa a chave da sua máquina. Por isso, ele não instala por cima do APK baixado daqui.

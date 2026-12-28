@@ -632,9 +632,8 @@ object HydroNotificationScheduler {
 
             // Check if notification permissions are still valid
             val hasPermission = NotificationPermissionManager.hasNotificationPermission(context)
-            val hasExactAlarm = NotificationPermissionManager.hasExactAlarmPermission(context)
 
-            if (!hasPermission || !hasExactAlarm) {
+            if (!hasPermission) {
                 Log.w(TAG, "Notification permissions missing, clearing cache")
                 clearScheduledTime(context)
                 false
@@ -797,7 +796,6 @@ object HydroNotificationScheduler {
             return
         }
 
-        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, FunFactReceiver::class.java).apply {
             action = FunFactReceiver.ACTION_SHOW_FUN_FACT
         }
@@ -809,21 +807,12 @@ object HydroNotificationScheduler {
         )
 
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
-                Log.e(TAG, "Cannot schedule exact alarms - permission not granted")
-                return
-            }
-
             if (triggerTime.timeInMillis <= System.currentTimeMillis()) {
                 Log.w(TAG, "Calculated fun-fact time is in the past, skipping schedule")
                 return
             }
 
-            alarmManager.setExactAndAllowWhileIdle(
-                AlarmManager.RTC_WAKEUP,
-                triggerTime.timeInMillis,
-                pendingIntent
-            )
+            if (!setAlarm(context, triggerTime.timeInMillis, pendingIntent)) return
 
             getPreferences(context).edit {
                 putLong(KEY_NEXT_FUN_FACT_TIME, triggerTime.timeInMillis)

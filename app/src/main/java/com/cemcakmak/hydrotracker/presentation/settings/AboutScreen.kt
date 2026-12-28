@@ -149,10 +149,10 @@ fun AboutScreen(
         openDoc = doc
     }
 
-    val sourcesFile = when (LocalConfiguration.current.locales[0].language) {
-        "pt" -> "sources-pt.md"
-        "es" -> "sources-es.md"
-        else -> "sources.md"
+    val docSuffix = when (LocalConfiguration.current.locales[0].language) {
+        "pt" -> "-pt"
+        "es" -> "-es"
+        else -> ""
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -228,7 +228,7 @@ fun AboutScreen(
                             icon = ImageVector.vectorResource(R.drawable.science_filled),
                             title = stringResource(R.string.about_sources),
                             description = stringResource(R.string.about_sources_desc),
-                            onClick = { openSheet(DocSheet(R.string.about_sources, sourcesFile)) }
+                            onClick = { openSheet(DocSheet(R.string.about_sources, "sources$docSuffix.md")) }
                         )
                         AboutRow(
                             index = 2,
@@ -236,7 +236,7 @@ fun AboutScreen(
                             icon = ImageVector.vectorResource(R.drawable.security_filled),
                             title = stringResource(R.string.about_privacy_policy),
                             description = stringResource(R.string.about_privacy_policy_desc),
-                            onClick = { openSheet(DocSheet(R.string.about_privacy_policy, "privacy-policy.md")) }
+                            onClick = { openSheet(DocSheet(R.string.about_privacy_policy, "privacy-policy$docSuffix.md")) }
                         )
                         AboutRow(
                             index = 3,

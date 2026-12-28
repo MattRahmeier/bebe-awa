@@ -155,7 +155,7 @@
     <string name="onboarding_feature_goals_title">Metas personalizadas</string>
     <string name="onboarding_feature_goals_desc">Pelo seu perfil e pelo clima</string>
     <string name="onboarding_feature_reminders_title">Lembretes inteligentes</string>
-    <string name="onboarding_feature_reminders_desc">Só enquanto você está acordada</string>
+    <string name="onboarding_feature_reminders_desc">Só entre acordar e dormir</string>
     <string name="onboarding_feature_progress_title">Acompanhamento</string>
     <string name="onboarding_feature_progress_desc">Histórico e detalhes do seu consumo</string>
     <string name="onboarding_get_started">Começar</string>
@@ -168,7 +168,7 @@
     <string name="onboarding_sleep_picker_subtitle">Escolha quando você dorme</string>
     <string name="time_picker_set">Definir horário</string>
     <!-- Awake duration, e.g. "Awake for 16h 0m"; %1$d = hours, %2$d = minutes -->
-    <string name="onboarding_awake_duration">%1$dh%2$02d acordada</string>
+    <string name="onboarding_awake_duration">%1$dh%2$02d entre acordar e dormir</string>
     <!-- Profile setup step -->
     <string name="profile_add_photo">Adicionar foto</string>
     <string name="profile_remove_photo">Remover foto</string>
@@ -351,7 +351,7 @@
     <string name="notif_permission_title">Permissão de notificação</string>
     <string name="notif_permission_desc">Necessária para enviar lembretes</string>
     <string name="notif_exact_alarm_title">Permissão de alarme exato</string>
-    <string name="notif_exact_alarm_desc">Necessária para lembrar na hora certa</string>
+    <string name="notif_exact_alarm_desc">Para lembrar na hora certa</string>
     <string name="notif_battery_optimisation_title">Economia de bateria</string>
     <string name="notif_battery_optimisation_desc">Libere o Bebe Awa para os lembretes não atrasarem</string>
     <string name="notif_troubleshooting_title">Os lembretes não chegam?</string>

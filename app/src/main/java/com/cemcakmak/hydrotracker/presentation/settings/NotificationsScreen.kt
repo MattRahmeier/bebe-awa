@@ -256,9 +256,8 @@ fun NotificationsScreen(
     }
     val needsFullScreenPermission = userProfile?.fullScreenAlarm == true && !canUseFullScreen
 
-    // Hard permissions only — battery exemption is a recommendation and must
-    // not block enabling reminders (see the reminders toggle below)
-    val allPermissionsGranted = hasNotificationPermission && hasExactAlarmPermission
+    // Exact alarms and the battery exemption are recommendations: without them reminders still
+    // arrive, only less punctually, so they must not block the reminders toggle below.
 
     val liveUpdatesSupported = updateRepository?.liveUpdatesSupported == true
     val liveUpdatesEnabled = updateRepository?.liveUpdatesEnabled?.collectAsState()?.value ?: true
@@ -327,7 +326,7 @@ fun NotificationsScreen(
                 }
 
                 // Permission status banner
-                if (!allPermissionsGranted || !isBatteryExempt || needsFullScreenPermission ||
+                if (!hasNotificationPermission || !hasExactAlarmPermission || !isBatteryExempt || needsFullScreenPermission ||
                     (liveUpdatesSupported && !liveUpdatesSystemAllowed)
                 ) {
                     PermissionStatusBanner(
@@ -426,15 +425,9 @@ fun NotificationsScreen(
                                                 HapticFeedbackType.ToggleOff
                                             }
                                             haptics.performHapticFeedback(hapticType)
-                                            if (enabled && !isPreview && !allPermissionsGranted) {
-                                                // Request the missing permissions first; the toggle
-                                                // stays off until they have been granted
-                                                if (!hasNotificationPermission) {
-                                                    requestNotificationPermission()
-                                                }
-                                                if (!hasExactAlarmPermission) {
-                                                    NotificationPermissionManager.requestExactAlarmPermission(context)
-                                                }
+                                            if (enabled && !isPreview && !hasNotificationPermission) {
+                                                // The toggle stays off until the permission is granted
+                                                requestNotificationPermission()
                                                 return@label
                                             }
                                             val updated = userProfile.copy(notificationsEnabled = enabled)

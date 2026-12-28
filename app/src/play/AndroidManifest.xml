@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- Google Play restricts these permissions, so this edition asks for less than the others. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Play's update UI may retrieve update metadata; no APK installation permission is used. -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Reserved for alarm and calendar apps: here the user may grant SCHEDULE_EXACT_ALARM instead. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        tools:remove="android:maxSdkVersion" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+
+    <!-- No Health Connect in this edition (see HealthConnectManager.isVersionSupported) -->
+    <uses-permission android:name="android.permission.health.READ_HYDRATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.health.WRITE_HYDRATION" tools:node="remove" />
+
+    <application>
+        <activity-alias android:name="ViewPermissionUsageActivity" tools:node="remove" />
+    </application>
 </manifest>

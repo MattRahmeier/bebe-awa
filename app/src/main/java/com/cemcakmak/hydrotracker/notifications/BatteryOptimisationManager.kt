@@ -1,5 +1,6 @@
 package com.cemcakmak.hydrotracker.notifications
 
+import com.cemcakmak.hydrotracker.BuildConfig
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -36,6 +37,11 @@ object BatteryOptimisationManager {
      */
     @SuppressLint("BatteryLife")
     fun requestIgnoreBatteryOptimisations(context: Context) {
+        // Play does not allow the direct dialogue for this kind of app, so its edition opens the list.
+        if (BuildConfig.HAS_PLAY_STORE) {
+            openBatteryOptimisationSettings(context)
+            return
+        }
         val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
             data = "package:${context.packageName}".toUri()
             if (context !is Activity) {

@@ -20,6 +20,7 @@
 
 package com.cemcakmak.hydrotracker.presentation.settings
 
+import com.cemcakmak.hydrotracker.BuildConfig
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -242,7 +243,8 @@ fun SettingsHubScreen(
                             route = NavigationRoutes.SettingsDataManagement
                         )
                     )
-                    add(
+                    // Donations to HydroTracker's author; Play does not want payment links like these.
+                    if (!BuildConfig.HAS_PLAY_STORE) add(
                         SettingsCategory(
                             title = stringResource(R.string.screen_support_title),
                             description = stringResource(R.string.settings_support_desc),

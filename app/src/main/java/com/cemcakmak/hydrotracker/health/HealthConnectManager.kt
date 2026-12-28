@@ -41,10 +41,11 @@ object HealthConnectManager {
 
     /**
      * Check if Health Connect is supported on this Android version
-     * Health Connect requires Android 9 (API level 28) or higher
+     * Health Connect requires Android 9 (API level 28) or higher.
+     * The Play edition leaves it out, which removes its permissions from the store review.
      */
     fun isVersionSupported(): Boolean {
-        return android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P
+        return !BuildConfig.HAS_PLAY_STORE && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P
     }
 
     /**

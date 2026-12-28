@@ -55,8 +55,7 @@ android {
             // Install debug builds beside the release app (package gets a ".debug" suffix)
             applicationIdSuffix = configuredDebugApplicationIdSuffix
             versionNameSuffix = "-debug"
-            signingConfig = signingConfigs.findByName("release")
-                ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("debug")
             // Pseudolocale for text-expansion testing: add "English (XA)" in system languages.
             isPseudoLocalesEnabled = true
         }
@@ -71,8 +70,6 @@ android {
                 includeInApk = false
             }
 
-            signingConfig = signingConfigs.findByName("release")
-                ?: signingConfigs.getByName("debug")
             ndk {
                 debugSymbolLevel = "FULL"
             }
@@ -83,16 +80,21 @@ android {
     productFlavors {
         create("play") {
             dimension = "distribution"
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             buildConfigField("boolean", "HAS_PLAY_STORE", "true")
             buildConfigField("boolean", "HAS_GITHUB_UPDATER", "false")
         }
+        // The upload key is for Play only: APKs shared outside it must keep the key they were first
+        // installed with, or updates would be refused.
         create("github") {
             dimension = "distribution"
+            signingConfig = signingConfigs.getByName("debug")
             buildConfigField("boolean", "HAS_PLAY_STORE", "false")
             buildConfigField("boolean", "HAS_GITHUB_UPDATER", "true")
         }
         create("fdroid") {
             dimension = "distribution"
+            signingConfig = signingConfigs.getByName("debug")
             buildConfigField("boolean", "HAS_PLAY_STORE", "false")
             buildConfigField("boolean", "HAS_GITHUB_UPDATER", "false")
         }
@@ -117,6 +119,9 @@ android {
         baseline = file("lint-baseline.xml")
     }
     sourceSets {
+        // Third-party memes stay out of the Play edition, which has its own drawings in src/play.
+        getByName("github").assets.directories.add("$projectDir/src/memes/assets")
+        getByName("fdroid").assets.directories.add("$projectDir/src/memes/assets")
         // Robolectric reads the debug variant's merged assets, so expose the exported Room schemas
         // there for MigrationTestHelper. Scoped to debug only, so they never ship in the release APK.
         getByName("debug").assets.directories.add("$projectDir/schemas")
