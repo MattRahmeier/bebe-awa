@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import com.cemcakmak.hydrotracker.R
 import com.cemcakmak.hydrotracker.data.models.AppFont
 
@@ -58,56 +59,68 @@ fun hydroTypography(fontFamily: FontFamily): Typography = Typography().let { def
         // Display
         displayLarge = defaults.displayLarge.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Normal
         ),
         displayMedium = defaults.displayMedium.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Normal
         ),
         displaySmall = defaults.displaySmall.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Normal
         ),
 
         // Headline
         headlineLarge = defaults.headlineLarge.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Normal
         ),
         headlineMedium = defaults.headlineMedium.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Normal
         ),
         headlineSmall = defaults.headlineSmall.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Normal
         ),
 
         // Title
         titleLarge = defaults.titleLarge.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Normal
         ),
         titleMedium = defaults.titleMedium.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
         titleSmall = defaults.titleSmall.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
 
         // Body
         bodyLarge = defaults.bodyLarge.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Paragraph,
             fontWeight = FontWeight.Normal
         ),
         bodyMedium = defaults.bodyMedium.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Paragraph,
             fontWeight = FontWeight.Normal
         ),
         bodySmall = defaults.bodySmall.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Paragraph,
             fontWeight = FontWeight.Normal
         ),
 
@@ -128,56 +141,68 @@ fun hydroTypography(fontFamily: FontFamily): Typography = Typography().let { def
         // Display Emphasized
         displayLargeEmphasized = defaults.displayLargeEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
         displayMediumEmphasized = defaults.displayMediumEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
         displaySmallEmphasized = defaults.displaySmallEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
 
         // Headline Emphasized
         headlineLargeEmphasized = defaults.headlineLargeEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
         headlineMediumEmphasized = defaults.headlineMediumEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
         headlineSmallEmphasized = defaults.headlineSmallEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
 
         // Title Emphasized
         titleLargeEmphasized = defaults.titleLargeEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Medium
         ),
         titleMediumEmphasized = defaults.titleMediumEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Bold
         ),
         titleSmallEmphasized = defaults.titleSmallEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Heading,
             fontWeight = FontWeight.Bold
         ),
 
         // Body Emphasized
         bodyLargeEmphasized = defaults.bodyLargeEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Paragraph,
             fontWeight = FontWeight.Medium
         ),
         bodyMediumEmphasized = defaults.bodyMediumEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Paragraph,
             fontWeight = FontWeight.Medium
         ),
         bodySmallEmphasized = defaults.bodySmallEmphasized.copy(
             fontFamily = fontFamily,
+            lineBreak = LineBreak.Paragraph,
             fontWeight = FontWeight.Medium
         ),
 

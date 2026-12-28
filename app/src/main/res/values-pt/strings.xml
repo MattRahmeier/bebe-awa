@@ -1,0 +1,1010 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- ============================================================================
+         Branding & non-translatable values
+         App / brand names, acronyms and platform names must NOT be translated.
+         ============================================================================ -->
+    <!-- ============================================================================
+         Common actions
+         Reused across the whole app. Do NOT create screen-specific duplicates
+         (e.g. home_cancel, dialogue_cancel) — reuse these everywhere.
+         ============================================================================ -->
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_add">Add</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_reset">Redefinir</string>
+    <string name="action_next">Avançar</string>
+    <string name="action_continue">Continuar</string>
+    <!-- Loading -->
+    <string name="loading_hydrotracker">Enchendo o copo…</string>
+    <string name="loading_hydration_data">A verificar os seus dados de hidratação</string>
+    <!-- ============================================================================
+         Accessibility content descriptions
+         Spoken by TalkBack / screen readers. Keep concise.
+         ============================================================================ -->
+    <string name="cd_back">Voltar</string>
+    <string name="cd_delete_entry">Excluir registro</string>
+    <string name="cd_edit_entry">Editar registro</string>
+    <string name="cd_reorder">Reordenar</string>
+    <string name="cd_profile_photo">Foto de perfil</string>
+    <string name="cd_water_drop">Gota d’água</string>
+    <string name="cd_pinned">Fixado</string>
+    <string name="cd_hidden">Oculto</string>
+    <!-- ============================================================================
+         Units & number formatting
+         Unit suffixes are kept separate from numbers so the value can be formatted
+         locale-aware (NumberFormat) and the unit swapped independently.
+         ============================================================================ -->
+    <string name="unit_milliliters_format">%1$s ml</string>
+    <!-- Percentage with sign appended in code; %1$s = value including the % sign, e.g. "85%" -->
+    <string name="percent_format">%1$s</string>
+    <!-- Character counter, e.g. "12/15 characters"; %1$d = current length, %2$d = max -->
+    <string name="character_count">%1$d/%2$d caracteres</string>
+    <!-- ============================================================================
+         Notification channel (Android 8+)
+         Channel name/description refresh on each createNotificationChannel() call, so
+         translating these values is enough — no channel-id bump required.
+         ============================================================================ -->
+    <string name="notification_channel_name">Lembretes de hidratação</string>
+    <string name="notification_channel_description">Notificações para lembrar você de beber água</string>
+    <string name="notification_channel_fun_facts_name">Curiosidade do dia</string>
+    <string name="notification_channel_fun_facts_description">Uma dica ou curiosidade sobre hidratação por dia</string>
+    <!-- ============================================================================
+         Widgets
+         android:label value shown in the home-screen widget picker, plus the text
+         rendered inside the Glance widget.
+         ============================================================================ -->
+    <string name="widget_large_label">Bebe Awa</string>
+    <string name="widget_large_description">Progresso do dia com botões para adicionar água</string>
+    <string name="widget_quick_add_label">Bebe Awa: adicionar</string>
+    <string name="widget_quick_add_description">Botões redimensionáveis para registrar água com um toque</string>
+    <string name="widget_of_goal_format">%1$s de %2$s</string>
+    <string name="widget_goal_reached">Meta batida!</string>
+    <string name="widget_progress_cd">Hidratação do dia: %1$s</string>
+    <string name="widget_quick_add_cd">Adicionar %1$s</string>
+    <string name="widget_daily_hydration">Hidratação de hoje</string>
+    <string name="widget_card_glass">Copo</string>
+    <string name="widget_card_bottle">Garrafa</string>
+    <string name="widget_card_large_bottle">Garrafa grande</string>
+    <!-- ============================================================================
+         Settings: About
+         ============================================================================ -->
+    <string name="updates_bug_report">Atualizações e erros</string>
+    <!-- ============================================================================
+         Settings: Display &amp; Locale
+         ============================================================================ -->
+    <string name="screen_display_locale_title">Exibição e região</string>
+    <string name="display_language_header">Idioma</string>
+    <string name="display_date_and_time_format_header">Data e hora</string>
+    <string name="display_time_format_header">Formato de hora</string>
+    <string name="display_volume_unit_header">Unidade de volume</string>
+    <!-- Language option that follows the device language instead of a fixed one -->
+    <string name="language_system_default">Padrão do sistema</string>
+    <!-- ============================================================================
+         Settings: Language & Translation
+         ============================================================================ -->
+    <string name="screen_language_title">Idioma e tradução</string>
+    <string name="language_translation_disclaimer">O conteúdo só aparece depois que a tradução é aprovada.</string>
+    <string name="language_contribute_title">Contribuir</string>
+    <string name="language_crowdin_title">Ajude a traduzir o HydroTracker</string>
+    <string name="language_crowdin_description">Contribuir no Crowdin</string>
+    <string name="language_progress_header">Progresso da tradução</string>
+    <string name="language_progress_translated">Traduzido</string>
+    <string name="language_progress_approved">Aprovado</string>
+    <string name="language_translators_header">Tradutores</string>
+    <string name="language_translators_description">Total de palavras traduzidas no Crowdin</string>
+    <string name="language_proofreaders_header">Revisores</string>
+    <string name="language_proofreaders_description">Total de palavras aprovadas no Crowdin</string>
+    <string name="language_other_contributors_header">Outros colaboradores</string>
+    <string name="language_contributor_languages">%1$s. Idiomas: %2$s</string>
+    <plurals name="language_translator_words"><item quantity="one">%1$s, %2$s palavra traduzida</item><item quantity="other">%1$s, %2$s palavras traduzidas</item></plurals>
+    <plurals name="language_proofreader_words"><item quantity="one">%1$s, %2$s palavra aprovada</item><item quantity="other">%1$s, %2$s palavras aprovadas</item></plurals>
+    <!-- Time format options -->
+    <string name="time_format_system">Sistema</string>
+    <string name="time_format_12_hour">12 horas</string>
+    <string name="time_format_24_hour">24 horas</string>
+    <!-- Date format options -->
+    <string name="date_format_system">Sistema</string>
+    <string name="date_format_day_month_year">16 Jun 2026</string>
+    <string name="date_format_month_day_year">Jun 16, 2026</string>
+    <string name="date_format_year_month_day">2026–06–16</string>
+    <!-- Volume unit options -->
+    <string name="unit_millilitres">Métrico</string>
+    <string name="unit_ml_short">ml</string>
+    <string name="unit_us_fl_oz">Onças líquidas (EUA)</string>
+    <string name="unit_us_fl_oz_short">fl oz</string>
+    <string name="unit_imperial_fl_oz">Onças líquidas (imperial)</string>
+    <string name="unit_imperial_fl_oz_short">fl oz (UK)</string>
+    <!-- Display-only volume units (auto-scaling and call-site overrides) -->
+    <string name="unit_litre_short">L</string>
+    <string name="unit_kilolitre_short">kL</string>
+    <string name="unit_megalitre_short">ML</string>
+    <string name="unit_gigalitre_short">GL</string>
+    <string name="unit_us_pint_short">pt</string>
+    <string name="unit_us_quart_short">qt</string>
+    <string name="unit_us_gallon_short">gal</string>
+    <string name="unit_imperial_pint_short">pt</string>
+    <string name="unit_imperial_quart_short">qt</string>
+    <string name="unit_imperial_gallon_short">gal</string>
+    <!-- ============================================================================
+         Onboarding
+         Per-step title + description (shown above each step), plus step controls.
+         ============================================================================ -->
+    <string name="onboarding_welcome_title">Boas-vindas ao\nBebe Awa</string>
+    <string name="onboarding_welcome_description">Vamos deixar o app do seu jeito.</string>
+    <string name="onboarding_gender_title">Conte sobre você</string>
+    <string name="onboarding_gender_description">Escolha o que melhor descreve você.</string>
+    <string name="onboarding_age_title">Qual é a sua\nfaixa de idade?</string>
+    <string name="onboarding_age_description">Selecione sua faixa de idade.</string>
+    <string name="onboarding_activity_title">Como é a sua rotina?</string>
+    <string name="onboarding_activity_description">Em uma semana comum.</string>
+    <string name="onboarding_schedule_title">Qual é o seu horário?</string>
+    <string name="onboarding_schedule_description">Quando você acorda e dorme?</string>
+    <string name="onboarding_profile_title">Complete seu perfil</string>
+    <string name="onboarding_profile_description">Assim calculamos a sua meta.</string>
+    <string name="onboarding_goal_title">Sua meta</string>
+    <string name="onboarding_goal_description">Confira a meta calculada.</string>
+    <string name="onboarding_complete_title">Tudo pronto!</string>
+    <string name="onboarding_complete_description">Toque no botão para começar!</string>
+    <string name="onboarding_finish">Concluir</string>
+    <!-- Welcome step -->
+    <string name="onboarding_welcome_subtitle">Sua meta de água,\ndo seu jeito.</string>
+    <string name="onboarding_feature_goals_title">Metas personalizadas</string>
+    <string name="onboarding_feature_goals_desc">Pelo seu perfil e pelo clima</string>
+    <string name="onboarding_feature_reminders_title">Lembretes inteligentes</string>
+    <string name="onboarding_feature_reminders_desc">Só enquanto você está acordada</string>
+    <string name="onboarding_feature_progress_title">Acompanhamento</string>
+    <string name="onboarding_feature_progress_desc">Histórico e detalhes do seu consumo</string>
+    <string name="onboarding_get_started">Começar</string>
+    <!-- Schedule step -->
+    <string name="onboarding_wake_label">Hora de acordar</string>
+    <string name="onboarding_sleep_label">Hora de dormir</string>
+    <string name="onboarding_wake_picker_title">Hora de acordar</string>
+    <string name="onboarding_wake_picker_subtitle">Escolha quando você acorda</string>
+    <string name="onboarding_sleep_picker_title">Hora de dormir</string>
+    <string name="onboarding_sleep_picker_subtitle">Escolha quando você dorme</string>
+    <string name="time_picker_set">Definir horário</string>
+    <!-- Awake duration, e.g. "Awake for 16h 0m"; %1$d = hours, %2$d = minutes -->
+    <string name="onboarding_awake_duration">%1$dh%2$02d acordada</string>
+    <!-- Profile setup step -->
+    <string name="profile_add_photo">Adicionar foto</string>
+    <string name="profile_remove_photo">Remover foto</string>
+    <string name="profile_name_prompt">Como podemos te chamar?</string>
+    <string name="profile_name_label">Seu nome</string>
+    <string name="profile_name_placeholder">Digite seu nome</string>
+    <string name="profile_name_required">Informe o nome para continuar</string>
+    <string name="profile_select_photo">Foto de perfil</string>
+    <string name="profile_choose_gallery">Escolher da galeria</string>
+    <string name="profile_choose_gallery_desc">Usar uma foto existente</string>
+    <string name="profile_take_photo">Tirar foto</string>
+    <string name="profile_take_photo_desc">Usar a câmera para uma foto nova</string>
+    <!-- Goal step -->
+    <string name="goal_daily_water_goal">Meta diária de água</string>
+    <string name="goal_reminder_interval">Intervalo dos lembretes</string>
+    <string name="goal_activity_level">Nível de atividade</string>
+    <string name="goal_personalized_title">Como calculamos</string>
+    <string name="goal_personalized_body">Seu perfil define quanto beber.\nSeus horários definem os lembretes.</string>
+    <!-- Profile recap chips; %1$s = a time like 07:00 -->
+    <string name="goal_chip_wake">Acorda: %1$s</string>
+    <string name="goal_chip_sleep">Dorme: %1$s</string>
+    <!-- Reminder interval shown in the Goal step; pluralized on the minute count -->
+    <plurals name="reminder_interval_minutes"><item quantity="one">%1$d minuto</item><item quantity="other">%1$d minutos</item></plurals>
+    <!-- Complete step -->
+    <string name="complete_subtitle">Seu plano de hidratação está pronto.</string>
+    <string name="complete_daily_goal">Sua meta diária</string>
+    <string name="complete_start_button">Começar a beber água</string>
+    <!-- Abbreviated reminder interval, e.g. "60 min"; %1$d = minutes -->
+    <string name="reminder_interval_min_short">%1$d min</string>
+    <!-- ============================================================================
+         Beverages &amp; containers — shared bottom sheets
+         Add/edit custom beverages and container presets (presentation/common).
+         ============================================================================ -->
+    <!-- Shared -->
+    <string name="error_name_required">Informe o nome</string>
+    <string name="label_icon">Ícone</string>
+    <!-- Delete confirmation body; %1$s = the item name being deleted -->
+    <string name="delete_confirm_message">Excluir \"%1$s\"? Não dá para desfazer.</string>
+    <!-- Custom beverage sheet -->
+    <string name="beverage_add">Adicionar bebida</string>
+    <string name="beverage_edit_title">Editar bebida</string>
+    <string name="beverage_delete_title">Excluir bebida?</string>
+    <string name="beverage_show_in_quick_add">Mostrar nos atalhos</string>
+    <string name="beverage_hide_from_quick_add">Ocultar dos atalhos</string>
+    <!-- Preset effectiveness line, e.g. "150% hydration effectiveness"; %1$s = per cent value including the % sign -->
+    <string name="beverage_hydration_effectiveness">%1$s de hidratação</string>
+    <string name="beverage_name_label">Nome da bebida</string>
+    <string name="beverage_name_placeholder">ex.: vitamina</string>
+    <string name="beverage_effectiveness_label" formatted="false">Poder de hidratação (%)</string>
+    <string name="beverage_effectiveness_placeholder">ex.: 100</string>
+    <!-- Validation; %1$d = min, %2$d = max -->
+    <string name="beverage_effectiveness_error">Digite um valor entre %1$d e %2$d</string>
+    <string name="beverage_effectiveness_hint" formatted="false">100% conta a quantidade inteira na meta</string>
+    <!-- Container preset sheet -->
+    <string name="container_add_title">Adicionar recipiente</string>
+    <string name="container_edit_title">Editar recipiente</string>
+    <string name="container_name_label">Nome do recipiente</string>
+    <string name="container_name_placeholder">ex.: caneca</string>
+    <string name="container_volume_label">Volume (%1$s)</string>
+    <string name="container_volume_placeholder">e.g., 250</string>
+    <!-- %1$s = minimum valid amount, %2$s = maximum valid amount (both with unit) -->
+    <string name="container_volume_error">Digite um volume válido (%1$s–%2$s)</string>
+    <string name="container_icon_picker_hint">Toque num ícone para trocar o automático</string>
+    <string name="container_icon_preview_description">Ícone escolhido</string>
+    <string name="container_delete_title">Excluir recipiente?</string>
+    <!-- ============================================================================
+         Navigation &amp; top bars
+         ============================================================================ -->
+    <string name="nav_home">Início</string>
+    <string name="nav_history">Histórico</string>
+    <string name="nav_statistics">Estatísticas</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="nav_add_custom">Personalizado</string>
+    <string name="fab_menu_new_beverage">Nova bebida</string>
+    <string name="fab_menu_new_container">Novo recipiente</string>
+    <string name="fab_menu_add_past_entry">Registro anterior</string>
+    <string name="fab_menu_toggle_menu">Abrir ou fechar menu</string>
+    <!-- ============================================================================
+         Settings — hub
+         Screen titles are reused as both the hub row title and the screen's app-bar title.
+         ============================================================================ -->
+    <string name="screen_appearance_title">Aparência</string>
+    <string name="screen_hydration_title">Hidratação e saúde</string>
+    <string name="screen_quickadd_title">Atalhos de adição</string>
+    <string name="screen_notifications_title">Notificações</string>
+    <string name="screen_support_title">Apoiar o projeto</string>
+    <string name="screen_about_title">Sobre</string>
+    <string name="screen_developer_title">Opções de desenvolvedor</string>
+    <string name="settings_about_update_available">Sobre: atualização disponível</string>
+    <string name="settings_appearance_desc">Tema, cores e modo AMOLED</string>
+    <string name="settings_display_desc">Início da semana e região</string>
+    <string name="settings_hydration_desc">Cálculo da meta e Health Connect</string>
+    <string name="settings_quickadd_desc">Recipientes e tipos de bebida</string>
+    <string name="settings_notifications_desc">Lembretes e permissões</string>
+    <string name="settings_support_desc">Doar e apoiar o app</string>
+    <string name="settings_about_desc">Fontes, privacidade e licença</string>
+    <string name="settings_developer_desc">Ferramentas de teste</string>
+    <string name="screen_data_management_title">Seus dados</string>
+    <string name="settings_data_management_desc">Exportar, importar e apagar</string>
+    <string name="settings_detail_placeholder_title">Selecione um item</string>
+    <string name="settings_detail_placeholder_description">Escolha uma categoria na lista.</string>
+    <!-- ============================================================================
+         Settings — Appearance
+         ============================================================================ -->
+    <string name="appearance_theme_header">Tema</string>
+    <string name="appearance_theme_system">Sistema</string>
+    <string name="appearance_theme_light">Claro</string>
+    <string name="appearance_theme_dark">Escuro</string>
+    <string name="appearance_color_header">Cor</string>
+    <string name="appearance_amoled_title">Modo AMOLED</string>
+    <string name="appearance_amoled_desc">Fundo preto puro no modo escuro</string>
+    <string name="appearance_amoled_borders_title">Bordas</string>
+    <string name="appearance_amoled_borders_desc">Bordas sutis nos cartões no modo AMOLED</string>
+    <string name="appearance_font_header">Fonte</string>
+    <string name="appearance_navbar_header">Barra de navegação</string>
+    <string name="appearance_autohide_title">Ocultar ao rolar</string>
+    <string name="appearance_autohide_desc">Esconde a barra ao rolar para baixo</string>
+    <string name="appearance_labels_title">Rótulos</string>
+    <string name="appearance_home_header">Tela inicial</string>
+    <string name="appearance_feedback_header">Interação</string>
+    <string name="appearance_haptics_title">Vibração</string>
+    <string name="appearance_haptics_desc">Vibrar ao tocar em botões</string>
+    <string name="appearance_number_animation_title">Animação dos números</string>
+    <string name="appearance_number_animation_desc">Desligue para uma animação mais leve</string>
+    <string name="appearance_liquid_ripple_title">Efeito de ondas</string>
+    <string name="appearance_liquid_ripple_desc">Ondas na tela inteira em aparelhos compatíveis</string>
+    <string name="appearance_liquid_ripple_unsupported">Requer Android 13 ou mais novo</string>
+    <string name="appearance_edge_effect_title">Efeito nas bordas</string>
+    <string name="appearance_beverage_colors_title">Cores das bebidas</string>
+    <string name="appearance_beverage_colors_desc">Colore cartões e registros com a cor de cada bebida</string>
+    <!-- Sample data shown in the theme preview card -->
+    <string name="appearance_preview_amount">1,250 / 2,500 ml</string>
+    <string name="appearance_preview_entries">Registros</string>
+    <string name="appearance_preview_first">Primeiro</string>
+    <string name="appearance_preview_latest">Último</string>
+    <!-- ============================================================================
+         Settings — Widget (Appearance ▸ Widget)
+         ============================================================================ -->
+    <string name="appearance_widget_section_title">Widgets</string>
+    <string name="appearance_widget_title">Ajustes do widget</string>
+    <string name="appearance_widget_desc">Aparência e comportamento</string>
+    <string name="widget_settings_colours_header">Cores</string>
+    <string name="widget_settings_dynamic_title">Cores dinâmicas</string>
+    <string name="widget_settings_dynamic_desc">Cores do seu papel de parede</string>
+    <string name="widget_settings_background_header">Fundo</string>
+    <string name="widget_settings_transparent_title">Fundo transparente</string>
+    <string name="widget_settings_transparent_desc">Deixa o fundo do widget transparente</string>
+    <string name="widget_settings_pure_black_title">Fundo preto puro</string>
+    <string name="widget_settings_pure_black_desc">Preto puro no modo escuro</string>
+    <string name="widget_settings_pure_white_title">Fundo branco puro</string>
+    <string name="widget_settings_pure_white_desc">Branco puro no modo claro</string>
+    <string name="widget_settings_quickadd_title">Atalhos</string>
+    <string name="widget_settings_quickadd_desc">Escolha os três botões de adição</string>
+    <string name="screen_widget_quickadd_title">Atalhos do widget</string>
+    <string name="widget_quickadd_auto">Automático</string>
+    <string name="widget_quickadd_beverage_header">Bebida</string>
+    <string name="widget_quickadd_slot_section_title">Botões de adição</string>
+    <string name="widget_quickadd_container_sheet_title">Escolher recipiente</string>
+    <string name="widget_quickadd_beverage_sheet_title">Escolher bebida</string>
+    <string name="widget_quickadd_reset_all">Voltar tudo ao automático</string>
+    <!-- ============================================================================
+         Settings — Notifications
+         ============================================================================ -->
+    <string name="action_allow">Permitir</string>
+    <string name="notif_reminders_header">Lembretes</string>
+    <string name="notif_hydration_reminders">Lembretes para beber água</string>
+    <string name="notif_reminders_active">Lembretes ligados</string>
+    <string name="notif_reminders_paused">Lembretes pausados</string>
+    <string name="notif_fun_facts">Curiosidade do dia</string>
+    <string name="notif_fun_facts_active">Uma curiosidade por dia</string>
+    <string name="notif_fun_facts_paused">Curiosidades pausadas</string>
+    <string name="notif_sample_notification">Notificação de exemplo</string>
+    <string name="notif_fun_fact">Curiosidade</string>
+    <!-- Reminder-style descriptions shown in the preview card -->
+    <string name="notif_style_gentle_desc">Lembretes suaves e encorajadores</string>
+    <string name="notif_style_motivating_desc">Lembretes animados e focados na meta</string>
+    <string name="notif_style_minimal_desc">Lembretes simples e discretos</string>
+    <string name="notif_permissions_header">Permissões</string>
+    <string name="notif_permission_title">Permissão de notificação</string>
+    <string name="notif_permission_desc">Necessária para enviar lembretes</string>
+    <string name="notif_exact_alarm_title">Permissão de alarme exato</string>
+    <string name="notif_exact_alarm_desc">Necessária para lembrar na hora certa</string>
+    <string name="notif_battery_optimisation_title">Economia de bateria</string>
+    <string name="notif_battery_optimisation_desc">Libere o Bebe Awa para os lembretes não atrasarem</string>
+    <string name="notif_troubleshooting_title">Os lembretes não chegam?</string>
+    <string name="notif_troubleshooting_desc">Alguns aparelhos restringem apps; veja como resolver</string>
+    <string name="notif_reminder_style_header">Estilo do lembrete</string>
+    <!-- Short reminder-style labels shown on the toggle buttons -->
+    <string name="notif_style_gentle_short">Suave</string>
+    <string name="notif_style_motivating_short">Animado</string>
+    <string name="notif_style_minimal_short">Simples</string>
+    <string name="notif_active_hours_header">Horário ativo</string>
+    <string name="notif_wake_up">Acordar</string>
+    <string name="notif_sleep">Dormir</string>
+    <string name="notif_wake_up_time">Hora de acordar</string>
+    <string name="notif_sleep_time">Hora de dormir</string>
+    <string name="notif_schedule_header">Programação</string>
+    <string name="notif_configure_schedule">Configurar frequência</string>
+    <string name="notif_configure_schedule_desc">Mudar o modo ou definir um intervalo</string>
+    <string name="notif_reminder_interval">Intervalo dos lembretes</string>
+    <string name="notif_scheduled_for">Programado para</string>
+    <string name="notif_pause_reminders">Pausar lembretes hoje</string>
+    <string name="notif_pause_reminders_desc">Sem lembretes até amanhã</string>
+    <string name="notif_resume_reminders">Retomar lembretes</string>
+    <string name="notif_reminders_paused_desc">Lembretes pausados até amanhã</string>
+    <!-- Reminder cadence, e.g. "Every 60 minutes"; %1$d = minutes -->
+    <plurals name="every_x_minutes"><item quantity="one">A cada %1$d minuto</item><item quantity="other">A cada %1$d minutos</item></plurals>
+    <!-- ============================================================================
+         Settings — Reminder Schedule
+         ============================================================================ -->
+    <string name="screen_reminder_schedule_title">Frequência dos lembretes</string>
+    <string name="reminder_mode_header">Modo</string>
+    <string name="reminder_day_end_header">Fim do dia</string>
+    <string name="reminder_day_end_divider">Fim do dia</string>
+    <string name="reminder_mode_auto_explain">Os lembretes são distribuídos conforme sua meta e seu horário.</string>
+    <string name="reminder_mode_custom_explain">Os lembretes chegam no intervalo que você escolher, entre acordar e dormir.</string>
+    <string name="reminder_dayend_sleep_explain">O dia termina na hora de dormir, e o progresso zera aí.</string>
+    <string name="reminder_dayend_midnight_explain">O dia termina à meia-noite.</string>
+    <string name="reminder_slider_min">1 min</string>
+    <string name="reminder_slider_max">8 horas</string>
+    <!-- Cadence phrases used mid-sentence and standalone -->
+    <string name="interval_every_hour">a cada hora</string>
+    <string name="interval_every_h_m">a cada %1$dh %2$dmin</string>
+    <plurals name="interval_every_minutes"><item quantity="one">a cada %1$d minuto</item><item quantity="other">a cada %1$d minutos</item></plurals>
+    <plurals name="interval_every_hours"><item quantity="one">a cada %1$d hora</item><item quantity="other">a cada %1$d horas</item></plurals>
+    <!-- Schedule preview sentences; auto: %1$s=goal, %2$d=glasses, %3$d=hours, %4$d=minutes -->
+    <string name="reminder_preview_auto">Para a meta de %1$s, serão cerca de %2$d lembretes (um por copo) em %3$d horas. Mais ou menos a cada %4$d minutos.</string>
+    <!-- custom: %1$s=cadence phrase, %2$s=wake time, %3$s=sleep time -->
+    <string name="reminder_preview_custom">Você receberá um lembrete %1$s entre %2$s e %3$s.</string>
+    <!-- ============================================================================
+         Settings — Quick Add customization
+         ============================================================================ -->
+    <string name="quickadd_containers_header">Recipientes</string>
+    <string name="quickadd_containers_desc">Atalhos da tela inicial. Toque para editar, arraste para reordenar.</string>
+    <string name="quickadd_edit_containers">Editar recipientes</string>
+    <string name="quickadd_beverages_header">Tipos de bebida</string>
+    <string name="quickadd_beverages_desc">Bebidas dos atalhos. Arraste para reordenar ou para Ocultas.</string>
+    <string name="quickadd_edit_beverages">Editar bebidas</string>
+    <!-- Container presets list/editor -->
+    <string name="container_presets_screen_title">Recipientes</string>
+    <string name="container_reset_defaults_button">Restaurar padrão</string>
+    <string name="container_reset_title">Restaurar recipientes?</string>
+    <string name="container_reset_message">Remove os recipientes personalizados e volta aos originais. Não dá para desfazer.</string>
+    <!-- Snackbars; %1$s = container name -->
+    <string name="container_added">Recipiente \"%1$s\" adicionado</string>
+    <string name="container_updated">Recipiente \"%1$s\" atualizado</string>
+    <string name="container_deleted">Recipiente \"%1$s\" excluído</string>
+    <string name="container_reset_done">Recipientes restaurados</string>
+    <!-- Snackbars; %1$s = beverage name -->
+    <!-- Beverage types list/editor -->
+    <string name="screen_beverage_types_title">Tipos de bebida</string>
+    <string name="beverage_types_helper">Bebidas dos atalhos. Toque para editar, arraste para reordenar.</string>
+    <!-- e.g. "150% hydration"; %1$s = per cent value including the % sign -->
+    <string name="beverage_hydration_short">%1$s de hidratação</string>
+    <string name="beverage_reset_title">Restaurar bebidas?</string>
+    <string name="beverage_reset_message">Volta à ordem original, mostra todas e remove as personalizadas. Não dá para desfazer.</string>
+    <!-- ============================================================================
+         Settings — Hydration &amp; Health
+         ============================================================================ -->
+    <string name="hydration_baseline_intake">Consumo base diário</string>
+    <string name="hydration_calc_standard_header">Padrão de cálculo</string>
+    <string name="hydration_region_european">(Europa)</string>
+    <string name="hydration_region_us">(US)</string>
+    <string name="hydration_efsa_tag">Moderado</string>
+    <string name="hydration_iom_tag">Consumo maior</string>
+    <!-- Health Connect -->
+    <string name="hc_section_header">Health Connect</string>
+    <string name="hc_sync_title">Sincronizar com o Health Connect</string>
+    <string name="hc_sync_desc">Compartilha a hidratação com outros apps de saúde</string>
+    <string name="hc_data_title">Dados do Health Connect</string>
+    <string name="hc_data_desc">Ver o histórico sincronizado</string>
+    <string name="hc_restore">Restaurar do Health Connect</string>
+    <string name="hc_restore_confirm">Restaurar</string>
+    <string name="hc_grant_permissions">Permitir acesso</string>
+    <string name="hc_restore_message">Importar seus registros antigos do Health Connect. Escolha o período:</string>
+    <string name="hc_restore_all">Todo o histórico</string>
+    <string name="hc_restore_90days">Últimos 90 dias</string>
+    <!-- %1$d = imported count, %2$d = skipped duplicates -->
+    <string name="hc_restored_snackbar">%1$d registros restaurados, %2$d repetidos ignorados</string>
+    <string name="hc_no_data_title">Sem dados de água</string>
+    <string name="hc_no_data_desc">Nenhum registro de água encontrado.</string>
+    <!-- %1$s = volume, %2$s = container label -->
+    <string name="hc_amount_line">Quantidade: %1$s (%2$s)</string>
+    <!-- %1$s = beverage name, %2$s = effective amount with unit -->
+    <string name="hc_beverage_eff">Bebida: %1$s (%2$s)</string>
+    <string name="hc_beverage">Bebida: %1$s</string>
+    <string name="hc_badge_external">Externo</string>
+    <string name="hc_record_id">ID no Health Connect: %1$s</string>
+    <string name="hc_unhide_entry">Mostrar registro</string>
+    <!-- ============================================================================
+         Data-model enum labels
+         Resolved in the UI via stringResource(enum.labelResId). Grouped by enum.
+         ============================================================================ -->
+    <!-- Gender -->
+    <string name="gender_male">Masculino</string>
+    <string name="gender_female">Feminino</string>
+    <string name="gender_other">Prefiro não dizer</string>
+    <!-- Inclusive, encouraging greeting shown per gender -->
+    <string name="gender_greeting_male">Siga se hidratando!</string>
+    <string name="gender_greeting_female">Siga se hidratando!</string>
+    <string name="gender_greeting_other">Você consegue!</string>
+    <!-- Age group -->
+    <string name="age_group_young_adult">18–30 anos</string>
+    <string name="age_group_adult">31–50 anos</string>
+    <string name="age_group_middle_aged">51–60 anos</string>
+    <string name="age_group_senior">60+ anos</string>
+    <string name="age_motivation_young_adult">Água desde cedo</string>
+    <string name="age_motivation_adult">Água para a correria</string>
+    <string name="age_motivation_middle_aged">Água dá disposição</string>
+    <string name="age_motivation_senior">Água para o bem-estar</string>
+    <!-- Activity level -->
+    <string name="activity_sedentary">Sedentário</string>
+    <string name="activity_light">Atividade leve</string>
+    <string name="activity_moderate">Atividade moderada</string>
+    <string name="activity_active">Atividade intensa</string>
+    <string name="activity_very_active">Atividade muito intensa</string>
+    <string name="activity_desc_sedentary">Pouco ou nenhum exercício</string>
+    <string name="activity_desc_light">Exercício leve 1–3 dias por semana</string>
+    <string name="activity_desc_moderate" tools:ignore="TypographyDashes">Exercício moderado 3–5 dias por semana</string>
+    <string name="activity_desc_active">Exercício pesado 6–7 dias por semana</string>
+    <string name="activity_desc_very_active">Exercício muito pesado ou trabalho físico</string>
+    <string name="activity_tip_sedentary">Pouco ou nenhum exercício</string>
+    <string name="activity_tip_light">1 a 3 dias por semana</string>
+    <string name="activity_tip_moderate">3 a 5 dias por semana</string>
+    <string name="activity_tip_active">6 a 7 dias por semana</string>
+    <string name="activity_tip_very_active">Treino ou trabalho pesado</string>
+    <!-- Reminder style -->
+    <string name="reminder_style_gentle">Suave e carinhoso</string>
+    <string name="reminder_style_motivating">Animado e motivador</string>
+    <string name="reminder_style_minimal">Simples e limpo</string>
+    <!-- Hydration standard (acronyms are not translated) -->
+    <string name="hydration_standard_efsa_desc">Referência da autoridade europeia (EFSA)</string>
+    <string name="hydration_standard_iom_desc">Referência do Institute of Medicine (EUA)</string>
+    <!-- Day-end mode -->
+    <string name="day_end_sleep_time">Hora de dormir</string>
+    <string name="day_end_midnight">Meia-noite</string>
+    <!-- Reminder interval mode -->
+    <string name="reminder_interval_mode_automatic">Automático</string>
+    <string name="reminder_interval_mode_custom">Personalizado</string>
+    <!-- Dark mode preference -->
+    <string name="dark_mode_system">Padrão do sistema</string>
+    <string name="dark_mode_light">Modo claro</string>
+    <string name="dark_mode_dark">Modo escuro</string>
+    <!-- Colour source -->
+    <string name="color_source_hydro">Aquático</string>
+    <string name="color_source_dynamic">Cores dinâmicas</string>
+    <string name="color_source_dynamic_desc">Cores do seu papel de parede</string>
+    <!-- Week start day -->
+    <string name="weekday_sunday">Domingo</string>
+    <string name="weekday_monday">Segunda-feira</string>
+    <string name="weekday_tuesday">Terça-feira</string>
+    <string name="weekday_wednesday">Quarta-feira</string>
+    <string name="weekday_thursday">Quinta-feira</string>
+    <string name="weekday_friday">Sexta-feira</string>
+    <string name="weekday_saturday">Sábado</string>
+    <string name="week_start_system">Sistema</string>
+    <!-- App font (proper-noun font names are not translated) -->
+    <string name="font_system">Padrão do sistema</string>
+    <string name="font_xiaomi_warning">Em aparelhos Xiaomi (HyperOS/MIUI) as fontes podem não funcionar direito.</string>
+    <!-- Navigation-bar label mode -->
+    <string name="navbar_label_always">Sempre visíveis</string>
+    <string name="navbar_label_selected">Só no selecionado</string>
+    <string name="navbar_label_none">Off</string>
+    <!-- Home screen edge effect -->
+    <string name="edge_effect_transparent">Transparente</string>
+    <string name="edge_effect_blurred">Desfocado</string>
+    <string name="edge_effect_scrim">Sombreado</string>
+    <!-- Beverage types -->
+    <string name="beverage_water">Água</string>
+    <string name="beverage_coffee">Café</string>
+    <string name="beverage_tea">Chá</string>
+    <string name="beverage_soft_drink">Refrigerante</string>
+    <string name="beverage_energy_drink">Energético</string>
+    <string name="beverage_sports_drink">Isotônico</string>
+    <string name="beverage_ors">Soro de reidratação</string>
+    <string name="beverage_milk">Leite</string>
+    <string name="beverage_fruit_juice">Suco de fruta</string>
+    <string name="beverage_coconut_water">Água de coco</string>
+    <string name="beverage_zero_soft_drink">Refrigerante zero</string>
+    <string name="beverage_sparkling_water">Água com gás</string>
+    <string name="beverage_desc_water">A melhor escolha para o dia todo.</string>
+    <string name="beverage_desc_coffee">Hidrata; só fique de olho na cafeína se forem muitas xícaras.</string>
+    <string name="beverage_desc_tea">Hidrata; chá preto, verde e mate têm cafeína.</string>
+    <string name="beverage_desc_soft_drink">Hidrata, mas tem muito açúcar; no dia a dia, prefira água.</string>
+    <string name="beverage_desc_energy_drink">Hidrata, mas tem cafeína e muitas vezes açúcar; vá com calma.</string>
+    <string name="beverage_desc_sports_drink">Hidrata; tem açúcar e sal, útil em exercício longo.</string>
+    <string name="beverage_desc_ors">Indicado para diarreia, vômito ou orientação de saúde.</string>
+    <string name="beverage_desc_milk">Hidrata e ainda alimenta.</string>
+    <string name="beverage_desc_fruit_juice">Hidrata, mas tem bastante açúcar; a fruta inteira é melhor.</string>
+    <string name="beverage_desc_coconut_water">Hidrata; na caixinha, veja se tem açúcar adicionado.</string>
+    <string name="beverage_desc_zero_soft_drink">Hidrata sem açúcar, mas a água ainda é a melhor no dia a dia.</string>
+    <string name="beverage_desc_sparkling_water">Hidrata igual à água sem gás.</string>
+    <!-- ============================================================================
+         Data Management
+         ============================================================================ -->
+    <string name="data_management_backup_header">Importar e exportar</string>
+    <string name="data_management_delete_header">Apagar dados</string>
+    <string name="data_export_csv_title">Exportar CSV</string>
+    <string name="data_export_json_title">Exportar JSON</string>
+    <string name="data_import_title">Importar backup</string>
+    <string name="data_import_desc">Restaurar de um arquivo CSV ou JSON</string>
+    <string name="data_export_scope_desc">Exporta só os registros deste app.</string>
+    <string name="data_delete_before_date_title">Apagar antes de uma data</string>
+    <string name="data_delete_before_date_desc">Remove registros até a data escolhida</string>
+    <!-- %1$s = formatted cutoff date -->
+    <string name="data_delete_before_date_model_title">Apagar registros</string>
+    <string name="data_delete_health_connect_include">Incluir o Health Connect</string>
+    <string name="data_delete_no_entries_affected">Nenhum registro até essa data</string>
+    <!-- Number of entries that will be deleted for the selected cutoff date -->
+    <plurals name="data_delete_entries_affected"><item quantity="one">%1$d registro até %2$s será apagado para sempre.</item><item quantity="other">%1$d registros até %2$s serão apagados para sempre.</item></plurals>
+    <string name="data_delete_local_title">Apagar só os dados do aparelho</string>
+    <string name="data_delete_local_desc">Remove os dados do app neste aparelho</string>
+    <string name="data_delete_local_message">Apaga registros, resumos, recipientes, bebidas e seu perfil. Não dá para desfazer.</string>
+    <string name="data_delete_health_connect_title">Apagar só do Health Connect</string>
+    <string name="data_delete_health_connect_desc">Remove os registros deste app no Health Connect</string>
+    <string name="data_delete_health_connect_message">Apaga os registros deste app no Health Connect. Os de outros apps ficam. Não dá para desfazer.</string>
+    <string name="data_delete_everything_title">Apagar tudo</string>
+    <string name="data_delete_everything_desc">Remove os dados do aparelho e do Health Connect</string>
+    <string name="data_delete_everything_message">Apaga todos os dados locais e do Health Connect e zera o perfil. Não dá para desfazer.</string>
+    <!-- %1$d = number of entries exported -->
+    <string name="data_export_success">%1$d registros exportados</string>
+    <!-- %1$s = error message -->
+    <string name="data_export_failed">Falha ao exportar: %1$s</string>
+    <!-- %1$d = imported count, %2$d = skipped count -->
+    <string name="data_import_success">%1$d registros importados, %2$d repetidos ignorados</string>
+    <!-- %1$s = error message -->
+    <string name="data_import_failed">Falha ao importar: %1$s</string>
+    <string name="data_delete_success">Dados apagados</string>
+    <!-- %1$s = error message -->
+    <string name="data_delete_failed">Falha ao apagar: %1$s</string>
+    <!-- ============================================================================
+         Health Connect status & badges
+         ============================================================================ -->
+    <string name="hc_status_error">Erro: %1$s</string>
+    <string name="hc_badge_hidden">Oculto</string>
+    <!-- ============================================================================
+         About
+         ============================================================================ -->
+    <string name="app_tagline">Controle de água de código aberto.</string>
+    <string name="label_version">Versão: %1$s</string>
+    <string name="label_build_number">Número da compilação: %1$d</string>
+    <string name="about_section_contributors">Colaboradores</string>
+    <string name="about_contributor_role">Criador e mantenedor</string>
+    <string name="about_contributor_bio">Desenvolvedor Android independente, focado em apps limpos e que respeitam a privacidade.</string>
+    <string name="about_contributor_role_contributor">Colaborador</string>
+    <string name="cd_open_github_profile">Abrir perfil no GitHub</string>
+    <string name="about_section_information">Informações</string>
+    <string name="about_changelog">Novidades</string>
+    <string name="about_changelog_desc">O que mudou em cada versão</string>
+    <string name="about_sources">Fontes e pesquisas</string>
+    <string name="about_sources_desc">Base científica do app</string>
+    <string name="about_privacy_policy">Política de privacidade</string>
+    <string name="about_privacy_policy_desc">Como seus dados são tratados</string>
+    <string name="about_license">Licença</string>
+    <string name="about_license_desc">Licença de código aberto do HydroTracker, base deste app</string>
+    <string name="about_third_party_licenses">Licenças de terceiros</string>
+    <string name="about_third_party_licenses_desc">Bibliotecas de código aberto usadas</string>
+    <string name="toast_no_app_to_open_link">Nenhum app para abrir o link</string>
+    <!-- ============================================================================
+         Support Development
+         ============================================================================ -->
+    <string name="support_development_hero">O Bebe Awa é baseado no HydroTracker, feito por uma pessoa, sem anúncios nem rastreio. Se ajudou, apoie o autor original.</string>
+    <string name="support_section_support">Apoiar o desenvolvimento</string>
+    <string name="support_github_sponsors_blurb">Apoio contínuo</string>
+    <string name="support_paypal_blurb">Fazer uma doação</string>
+    <string name="support_buymeacoffee_blurb">Pagar um café</string>
+    <string name="support_section_other_ways">Outras formas de ajudar</string>
+    <string name="support_rate_play_store">Avaliar no Google Play</string>
+    <string name="support_rate_play_store_desc">Deixe uma nota na Play Store</string>
+    <string name="support_share_app">Compartilhar o app</string>
+    <string name="support_share_app_desc">Conte para alguém</string>
+    <string name="support_star_github">Estrela no GitHub</string>
+    <string name="support_star_github_desc">Dê uma estrela ao projeto</string>
+    <string name="share_chooser_title">Compartilhar</string>
+    <string name="toast_review_successful">Avaliação enviada</string>
+    <string name="toast_review_failed">Falha na avaliação</string>
+    <string name="toast_no_app_to_share">Nenhum app para compartilhar</string>
+    <!-- ============================================================================
+         Updates
+         ============================================================================ -->
+    <string name="screen_updates_title">Atualizações</string>
+    <string name="updates_section_auto_update">Atualização automática</string>
+    <string name="updates_toggle_auto_check">Verificar automaticamente</string>
+    <string name="updates_toggle_auto_check_desc">Procura atualizações uma vez por dia</string>
+    <string name="updates_section_status">Situação</string>
+    <string name="updates_status_checking">Checking for updates…</string>
+    <string name="updates_status_downloading">A baixar a atualização…</string>
+    <string name="updates_status_progress">%1$d%%</string>
+    <string name="updates_status_downloading_progress">Progresso • %1$d%%</string>
+    <string name="updates_status_installing">A instalar a atualização…</string>
+    <string name="updates_status_installing_desc">Confirme a instalação na caixa de diálogo do sistema Android.</string>
+    <string name="updates_status_verifying">A verificar a atualização transferida</string>
+    <string name="updates_status_verifying_desc">A verificar o APK transferido antes da instalação.</string>
+    <string name="updates_status_ready_title">Atualização pronta para instalar</string>
+    <string name="updates_status_ready_version">A versão %1$s foi transferida e verificada.</string>
+    <string name="updates_status_ready_to_install">A atualização foi transferida e verificada. Instale-a quando quiser.</string>
+    <string name="updates_status_permission_title">Permissão de instalação necessária</string>
+    <string name="updates_status_install_permission_required">O Android precisa de autorização para instalar a atualização transferida.</string>
+    <string name="updates_status_failed_title">Falha na atualização</string>
+    <string name="updates_notification_downloading_title">A baixar a atualização do HydroTracker</string>
+    <string name="updates_notification_downloading_text">Transferência em curso</string>
+    <string name="updates_notification_ready_text">Abra o HydroTracker para rever e instalar a atualização</string>
+    <string name="updates_live_updates_title">Atualizações em tempo real</string>
+    <string name="updates_live_updates_desc">Mostre o progresso da transferência em curso nas interfaces do sistema suportadas.</string>
+    <string name="updates_live_updates_disabled_desc">As atualizações em tempo real estão desativadas nas configurações do Android. Ative-as para utilizar esta funcionalidade.</string>
+    <string name="update_error_unknown">Não foi possível concluir a atualização. Tente novamente.</string>
+    <string name="update_error_check_failed">Não foi possível procurar atualizações. Verifique a sua ligação e tente novamente.</string>
+    <string name="update_error_start_failed">Não foi possível iniciar a atualização. Tente novamente.</string>
+    <string name="update_error_install_failed">O Android não conseguiu instalar a atualização. Tente novamente.</string>
+    <string name="update_error_no_downloaded_update">A atualização transferida já não está disponível. Transfira-a novamente.</string>
+    <string name="update_error_play_recheck_required">Verifique novamente o Google Play antes de atualizar.</string>
+    <string name="update_error_play_update_unavailable">O Google Play não disponibiliza atualmente nenhuma atualização para esta app.</string>
+    <string name="update_error_update_not_available">Não está disponível nenhuma atualização compatível.</string>
+    <string name="update_error_invalid_update_metadata">As informações da atualização estão incompletas ou são inválidas. Tente novamente mais tarde.</string>
+    <string name="update_error_download_failed">Não foi possível baixar a atualização. Verifique a sua ligação e tente novamente.</string>
+    <string name="update_error_verification_failed">Não foi possível verificar a atualização transferida. Transfira-a novamente a partir da versão oficial.</string>
+    <string name="update_error_install_confirmation_unavailable">O Android não conseguiu abrir a confirmação de instalação. Tente novamente.</string>
+    <string name="update_error_insecure_url">O URL da atualização tem de utilizar HTTPS.</string>
+    <string name="update_error_local_network_permission">É necessária a permissão de rede local do Android para o servidor de teste de atualizações.</string>
+    <string name="updates_status_failed">Não foi possível verificar</string>
+    <string name="updates_status_f_droid">Atualizações pelo F-Droid</string>
+    <string name="updates_status_f_droid_desc">Esta versão é atualizada instalando um APK novo.</string>
+    <string name="updates_status_up_to_date">Você está na versão mais recente</string>
+    <string name="updates_status_check_now">Verificar atualizações</string>
+    <string name="updates_last_checked_never">Nunca verificado</string>
+    <string name="updates_last_checked">Verificado em %1$s</string>
+    <string name="updates_button_check_now">Verificar agora</string>
+    <string name="updates_button_checking">Verificando…</string>
+    <string name="updates_button_restart_install">Reiniciar para instalar</string>
+    <string name="updates_button_continue_install">Continuar a instalação</string>
+    <string name="updates_available_title">Atualização disponível</string>
+    <string name="updates_available_play_desc">Há uma versão nova no Google Play</string>
+    <string name="updates_available_version">Versão %1$s</string>
+    <string name="updates_button_update">Atualizar</string>
+    <string name="updates_button_download">Baixar atualização</string>
+    <string name="label_version_simple">Versão</string>
+    <string name="label_build_simple">Compilação</string>
+    <string name="label_install_method">Instalação</string>
+    <string name="label_source">Origem</string>
+    <string name="install_source_manual">Manual</string>
+    <string name="install_source_debug">Teste</string>
+    <string name="install_source_github">GitHub</string>
+    <string name="toast_could_not_start_update">Não foi possível iniciar a atualização</string>
+    <!-- ============================================================================
+         Licenses
+         ============================================================================ -->
+    <string name="screen_licenses_title">Licenças de terceiros</string>
+    <string name="licenses_empty">Sem informações de licença.</string>
+    <!-- ============================================================================
+         What\'s New / Update Dialog
+         ============================================================================ -->
+    <string name="whats_new_title">Novidades</string>
+    <string name="whats_new_version">Versão %1$s</string>
+    <string name="update_dialog_title">Atualização disponível</string>
+    <string name="update_dialog_current_version">Versão atual</string>
+    <string name="update_dialog_new_version">Versão nova</string>
+    <string name="update_dialog_action_play">Abra o Google Play para atualizar.</string>
+    <string name="update_dialog_action_f_droid">Instale o APK novo para atualizar.</string>
+    <string name="update_dialog_action_github">Transfira o APK mais recente do GitHub e instale-o através do Android.</string>
+    <string name="update_button_later">Depois</string>
+    <string name="update_button_update">Atualizar</string>
+    <string name="update_button_install">Instalar atualização</string>
+    <string name="update_button_allow_install">Permitir instalação</string>
+    <string name="update_button_failed_retry">Tentar novamente</string>
+    <string name="update_button_failed_dismiss">Fechar</string>
+    <string name="update_cancel_download">Cancelar transferência</string>
+    <!-- ============================================================================
+         Markdown components
+         ============================================================================ -->
+    <string name="markdown_loading">Carregando…</string>
+    <string name="markdown_error_loading">Erro ao carregar %1$s: %2$s</string>
+    <string name="markdown_version_prefix">Versão %1$s</string>
+    <string name="markdown_section_added">Adicionado</string>
+    <string name="markdown_section_changed">Alterado</string>
+    <string name="markdown_section_fixed">Corrigido</string>
+    <!-- ============================================================================
+         Placeholder
+         ============================================================================ -->
+    <!-- ============================================================================
+         Health Connect Data screen
+         ============================================================================ -->
+    <!-- %1$s = beverage name, %2$s = effective amount with unit -->
+    <!-- %1$s = beverage name, %2$s = raw amount with unit, %3$s = effective amount with unit -->
+    <string name="health_connect_status_unavailable">Health Connect indisponível neste aparelho</string>
+    <string name="health_connect_status_update_required">Atualize o app Health Connect</string>
+    <string name="health_connect_status_no_permissions">Sem permissão para o Health Connect</string>
+    <string name="health_connect_status_ready">Health Connect pronto</string>
+    <string name="health_connect_imported_from">Importado de %1$s</string>
+    <!-- ============================================================================
+         Home
+         ============================================================================ -->
+    <!-- Snackbars -->
+    <string name="home_snackbar_add_failed">Falha ao adicionar água: %1$s</string>
+    <string name="home_snackbar_delete_failed">Falha ao excluir: %1$s</string>
+    <string name="home_snackbar_update_failed">Falha ao atualizar: %1$s</string>
+    <string name="home_update_available">Atualização disponível: %1$s</string>
+    <string name="home_snackbar_synced">%1$d registros sincronizados do Health Connect</string>
+    <string name="home_snackbar_sync_errors">Sincronizado com %1$d erros</string>
+    <string name="home_snackbar_up_to_date">Dados em dia</string>
+    <string name="home_snackbar_sync_failed">Falha na sincronização: %1$s</string>
+    <string name="home_snackbar_sync_disabled">Sincronização com o Health Connect desligada</string>
+    <string name="home_snackbar_container_added">Recipiente \"%1$s\" adicionado</string>
+    <string name="home_snackbar_container_updated">Recipiente \"%1$s\" atualizado</string>
+    <string name="home_snackbar_container_deleted">Recipiente \"%1$s\" excluído</string>
+    <!-- Dialogue labels -->
+    <string name="home_label_beverage_type">Tipo de bebida</string>
+    <string name="home_label_amount_ml">Quantidade (%1$s)</string>
+    <string name="home_label_container_type">Recipiente</string>
+    <string name="home_label_time">Horário</string>
+    <!-- %1$s = minimum valid amount, %2$s = maximum valid amount (both with unit) -->
+    <string name="home_error_amount_invalid">Digite uma quantidade válida (%1$s–%2$s)</string>
+    <string name="home_label_hydration_effectiveness">Poder de hidratação: %1$s</string>
+    <string name="home_label_effective_hydration">Hidratação real: %1$s</string>
+    <string name="home_option_custom">Personalizado</string>
+    <string name="home_beverage_effective_name">%1$s</string>
+    <string name="home_beverage_effective_amount">%1$s</string>
+    <!-- Content descriptions -->
+    <string name="cd_add_container">Adicionar recipiente</string>
+    <!-- Stats labels -->
+    <string name="home_label_daily_progress">Progresso do dia</string>
+    <string name="home_label_entries">Registros</string>
+    <string name="home_label_first_intake">Primeiro</string>
+    <string name="home_label_latest_intake">Último</string>
+    <string name="home_reminders_paused_hint">Lembretes pausados até amanhã</string>
+    <string name="home_section_recent_entries">Registros recentes</string>
+    <string name="home_recent_entries_empty_title">Nada por aqui ainda</string>
+    <string name="home_recent_entries_empty_description">O que você beber hoje aparece aqui.</string>
+    <!-- Dialogue titles -->
+    <string name="home_dialog_add_custom_amount">Outra quantidade</string>
+    <string name="home_dialog_edit_entry_title">Editar registro</string>
+    <string name="home_dialog_external_entry_title">Registro externo</string>
+    <string name="home_dialog_select_time">Escolher horário</string>
+    <string name="home_dialog_delete_message">Excluir este registro de %1$s %2$s?</string>
+    <string name="home_external_entry_title">Registro de outro app</string>
+    <string name="home_external_entry_message">Veio de outro app de saúde e não pode ser editado.</string>
+    <!-- Add Container Card -->
+    <string name="home_add_container_label">Novo</string>
+    <!-- Container preset names (stable English key kept for storage; these are display strings) -->
+    <string name="container_coffee_cup">Xícara de café</string>
+    <string name="container_tea_cup">Xícara de chá</string>
+    <string name="container_small_cup">Copo pequeno</string>
+    <string name="container_medium_glass">Copo médio</string>
+    <string name="container_large_glass">Copo grande</string>
+    <string name="container_water_bottle">Garrafinha</string>
+    <string name="container_large_bottle">Garrafa grande</string>
+    <!-- Hydration percentage label, e.g. "80% hydration"; %1$s = per cent value including the % sign -->
+    <string name="home_label_hydration_percentage">%1$s de hidratação</string>
+    <!-- Motivational messages -->
+    <string name="home_motivation_goal_achieved">Incrível! Você bateu a meta de hoje!</string>
+    <string name="home_motivation_almost_there">Muito bem! Falta pouco!</string>
+    <string name="home_motivation_halfway">Metade do caminho! Continue assim!</string>
+    <string name="home_motivation_good_start">Bom começo! Mantenha o ritmo!</string>
+    <!-- ============================================================================
+         Profile
+         ============================================================================ -->
+    <!-- Time-based greeting shown above the username; keep the trailing comma if the
+         language separates greeting and name with a comma. -->
+    <string name="profile_greeting_morning">Bom dia,</string>
+    <string name="profile_greeting_afternoon">Boa tarde,</string>
+    <string name="profile_greeting_evening">Boa noite,</string>
+    <string name="profile_greeting_default">Olá,</string>
+    <!-- Quick stats under the profile header -->
+    <string name="profile_stat_today_entries">Registros hoje</string>
+    <string name="profile_stat_days_tracked">Dias registrados</string>
+    <string name="profile_stat_today_goal">Meta de hoje</string>
+    <!-- Section titles on the Profile screen -->
+    <string name="profile_section_daily_goals">Metas diárias</string>
+    <string name="profile_section_personal">Pessoal</string>
+    <!-- Info-row labels -->
+    <string name="profile_label_gender">Sexo</string>
+    <string name="profile_label_daily_goal">Meta base de água</string>
+    <string name="profile_label_activity_level">Nível de atividade</string>
+    <!-- e.g. "07:00 - 23:00" -->
+    <!-- Profile photo sheet -->
+    <string name="profile_photo_sheet_title">Trocar foto</string>
+    <!-- Name edit dialogue -->
+    <string name="profile_name_dialog_title">Editar nome</string>
+    <string name="profile_name_error_empty">O nome não pode ficar vazio</string>
+    <string name="profile_name_error_too_long">Nome muito longo</string>
+    <!-- Daily goal bottom sheet -->
+    <string name="profile_goal_edit_title">Editar meta diária</string>
+    <string name="profile_goal_edit_description">Defina sua meta base de água. O clima ainda ajusta o valor do dia.</string>
+    <!-- %1$s = formatted amount in the user's volume unit -->
+    <!-- %1$s = minimum valid amount, %2$s = maximum valid amount (both with unit) -->
+    <!-- %1$s = minimum recommended amount, %2$s = maximum recommended amount (both with unit) -->
+    <!-- Activity level bottom sheet -->
+    <string name="profile_activity_title">Nível de atividade</string>
+    <!-- Schedule bottom sheet -->
+    <!-- Gender bottom sheet -->
+    <string name="profile_gender_title">Selecione o sexo</string>
+    <!-- Age group bottom sheet -->
+    <!-- Weight bottom sheet -->
+    <!-- Generic OK button for time pickers and similar dialogues -->
+    <!-- ============================================================================
+         History &amp; Analytics
+         ============================================================================ -->
+    <string name="history_period_weekly">Semana</string>
+    <string name="history_period_monthly">Mês</string>
+    <string name="history_period_yearly">Ano</string>
+    <!-- %1$s = period name, e.g. "Weekly" -->
+    <string name="cd_previous_period">%1$s anterior</string>
+    <string name="cd_next_period">Próximo: %1$s</string>
+    <string name="history_this_week">Esta semana</string>
+    <string name="history_last_week">Semana passada</string>
+    <string name="history_this_month">Este mês</string>
+    <string name="history_last_month">Mês passado</string>
+    <string name="history_this_year">Este ano</string>
+    <string name="history_last_year">Ano passado</string>
+    <string name="history_stat_total">Total</string>
+    <string name="history_stat_average">Média</string>
+    <string name="history_stat_best_day">Melhor dia</string>
+    <string name="history_stat_days_tracked">Dias registrados</string>
+    <string name="history_stat_goals_met">Metas batidas</string>
+    <string name="history_stat_success_rate">Aproveitamento</string>
+    <string name="history_stat_total_intake">Total consumido</string>
+    <string name="history_empty_week">Sem dados nesta semana</string>
+    <string name="history_empty_month">Sem dados nos últimos 30 dias</string>
+    <string name="history_empty_year">Sem dados neste ano</string>
+    <string name="history_empty_generic">Sem dados</string>
+    <string name="history_select_day_hint">Toque num dia do gráfico para ver os registros</string>
+    <string name="history_yearly_day_details_hint">Detalhes por dia aparecem em Semana e Mês.</string>
+    <string name="history_no_entries_for_day_title">Nenhum registro neste dia</string>
+    <string name="history_no_entries_for_day_description">Use o botão de adicionar para registrar.</string>
+    <!-- ============================================================================
+         Statistics
+         All-time insights shown on the dedicated Statistics tab.
+         ============================================================================ -->
+    <string name="statistics_empty_title">Ainda sem estatísticas</string>
+    <string name="statistics_empty_description">Registre o que você bebe para ver tendências.</string>
+    <!-- Section titles -->
+    <string name="statistics_section_overview">Visão geral</string>
+    <string name="statistics_section_beverages">Por bebida</string>
+    <string name="statistics_section_containers">Por recipiente</string>
+    <!-- Hero stats -->
+    <string name="statistics_hero_success_rate">Aproveitamento</string>
+    <string name="statistics_hero_days_tracked">Dias registrados</string>
+    <!-- Overview labels -->
+    <string name="statistics_label_current_streak">Sequência atual</string>
+    <string name="statistics_label_average_daily_intake">Média diária</string>
+    <string name="statistics_label_total_intake">Total consumido</string>
+    <string name="statistics_label_success_rate">Aproveitamento</string>
+    <string name="statistics_label_days_tracked">Dias registrados</string>
+    <plurals name="statistics_streak_days"><item quantity="one">%1$d dia</item><item quantity="other">%1$d dias</item></plurals>
+    <!-- Drinking pattern labels -->
+    <string name="statistics_label_first_drink">Primeira bebida</string>
+    <string name="statistics_label_last_drink">Última bebida</string>
+    <string name="statistics_label_average_interval">Intervalo médio</string>
+    <string name="statistics_label_average_drink_size">Dose média</string>
+    <string name="statistics_label_largest_drink">Maior dose</string>
+    <!-- Beverage breakdown -->
+    <!-- %1$d = drink count, %2$s = effective volume with unit -->
+    <!-- %1$s = effective volume with unit -->
+    <string name="statistics_beverage_effective_short">%1$s \nreal</string>
+    <!-- Container Usage -->
+    <string name="statistics_container_header_container">Recipiente</string>
+    <string name="statistics_container_header_volume">Volume</string>
+    <string name="statistics_container_header_uses">Usos</string>
+    <!-- Hydration multiplier -->
+    <!-- %1$s = signed percentage, e.g. "+5%" -->
+    <!-- Health Connect imports -->
+    <!-- %1$s = formatted goal amount -->
+    <!-- %1$d = percentage -->
+    <!-- Short weekday names for the monthly calendar header -->
+    <string name="weekday_short_sun">Sun</string>
+    <string name="weekday_short_mon">Mon</string>
+    <string name="weekday_short_tue">Tue</string>
+    <string name="weekday_short_wed">Wed</string>
+    <string name="weekday_short_thu">Thu</string>
+    <string name="weekday_short_fri">Fri</string>
+    <string name="weekday_short_sat">Sat</string>
+    <!-- ============================================================================
+         Notifications
+         ============================================================================ -->
+    <!-- %1$s = the random water fact -->
+    <string name="notification_fun_fact_title">Você sabia?</string>
+    <!-- %1$d = remaining milliliters -->
+    <string name="notification_minimal_remaining">Faltam %1$s</string>
+    <!-- %1$s = formatted amount with unit, e.g. "500 ml" -->
+    <string name="notification_action_add">+ %1$s</string>
+    <string name="notification_action_pause_today">Pausar hoje</string>
+    <string name="notification_quick_add_preset_name">Atalho</string>
+    <string name="notification_quick_add_note">Adicionado pela notificação</string>
+    <string name="notification_paused_confirmation">Lembretes pausados até amanhã</string>
+    <string name="notification_quick_add_feedback_title">%1$s adicionado</string>
+    <!-- %1$s = formatted current intake, %2$s = formatted daily goal -->
+    <string name="notification_quick_add_feedback_message">%1$s / %2$s</string>
+    <!-- Gentle reminder titles -->
+    <string-array name="notification_gentle_titles"><item>Lembrete com carinho</item><item>Hora da água</item><item>Seu corpo está chamando</item><item>Uma pausa para beber água</item><item>Recadinho do Bebe Awa</item><item>Um momento para você</item><item>Como vai a água?</item></string-array>
+    <!-- Gentle reminder messages: low progress (&lt; 25%) -->
+    <string-array name="notification_gentle_messages_low"><item>Um copo de água fresquinha cairia bem agora.</item><item>Que tal um golinho?</item><item>Cuide de você: beba um pouco de água.</item><item>Hora de dar ao corpo a água que ele merece.</item><item>Vamos começar esse hábito gostoso.</item><item>Começar o dia com água faz toda a diferença.</item><item>Um copo pequeno agora ajuda muito depois.</item><item>Suas células pedem um pouco de atenção.</item></string-array>
+    <!-- Gentle reminder messages: mid-progress (25–50%) -->
+    <string-array name="notification_gentle_messages_mid"><item>Você está indo muito bem! Continue.</item><item>Metade do caminho! Cada gole conta.</item><item>Muito bom! Hora de mais um pouquinho.</item><item>Sua hidratação está fluindo lindamente.</item><item>Ótimo trabalho! Mais um gole te espera.</item><item>Você pegou um bom ritmo hoje.</item><item>Constância é o melhor progresso.</item><item>Cada gole te aproxima da meta.</item></string-array>
+    <!-- Gentle reminder messages: high progress (50–75%) -->
+    <string-array name="notification_gentle_messages_high"><item>Quase lá! Você está ótima.</item><item>Sua dedicação é inspiradora.</item><item>Pertinho da meta! Siga em frente.</item><item>Seu corpo agradece o cuidado.</item><item>Lindo progresso! Só mais um pouco.</item><item>Sua constância está valendo a pena.</item><item>Você já foi tão longe: não pare agora.</item><item>A chegada está mais perto do que parece.</item></string-array>
+    <!-- Gentle reminder messages: final progress (&gt; 75%) -->
+    <string-array name="notification_gentle_messages_final"><item>Falta muito pouco para a meta de hoje!</item><item>Reta final! Que constância!</item><item>Quase na chegada! Você consegue.</item><item>Seu empenho hoje foi incrível.</item><item>Só mais um copo para comemorar.</item><item>Um pouquinho mais e a meta é sua.</item><item>Pode se orgulhar do dia de hoje.</item><item>A vitória está a poucos goles.</item></string-array>
+    <!-- Motivating reminder titles -->
+    <string-array name="notification_motivating_titles"><item>Hora de brilhar!</item><item>Alerta de água!</item><item>Recarregue com H2O!</item><item>Missão hidratação!</item><item>Abasteça o sucesso!</item><item>Hora de subir de nível!</item><item>Modo campeã ativado</item></string-array>
+    <!-- Motivating reminder messages: low progress -->
+    <string-array name="notification_motivating_messages_low"><item>Bora ARRASAR na meta de água!</item><item>O sucesso começa no próximo gole!</item><item>Quem vence se hidrata! Vamos?</item><item>Abasteça seu potencial com água!</item><item>Hidrate e suba de nível!</item><item>Primeiro passo: pegue um copo d’água!</item><item>Todo recorde começa pelo básico. Beba!</item><item>Nada de deixar para depois. Um gole agora!</item></string-array>
+    <!-- Motivating reminder messages: mid progress -->
+    <string-array name="notification_motivating_messages_mid"><item>Ninguém te segura! Que embalo!</item><item>Arrasando! Metade já foi!</item><item>Que progresso! Mantenha a energia!</item><item>Incrível! Você está voando hoje!</item><item>Foco total! Vamos em frente!</item><item>O ritmo está ótimo, continue!</item><item>Você é maior que a preguiça. Beba!</item><item>Sem desculpas, só água.</item></string-array>
+    <!-- Motivating reminder messages: high progress -->
+    <string-array name="notification_motivating_messages_high"><item>Que dedicação! A vitória está perto!</item><item>Excelente! Você está na frente!</item><item>Fenomenal! Só mais um quarto!</item><item>Show! Continue assim!</item><item>Persistência lendária! Quase no topo!</item><item>A chegada já está à vista!</item><item>Vamos com tudo. Beba!</item><item>Grandes conquistas vêm gole a gole.</item></string-array>
+    <!-- Motivating reminder messages: final progress -->
+    <string-array name="notification_motivating_messages_final"><item>ÚLTIMO esforço! A glória espera!</item><item>PERTINHO da vitória total!</item><item>Força máxima para o resultado máximo!</item><item>Termine com tudo!</item><item>Falta só completar a missão!</item><item>Feche o dia em grande estilo!</item><item>É aqui que o bom vira ótimo. Termine!</item><item>Só mais um. Você consegue!</item></string-array>
+    <!-- Minimal reminder titles -->
+    <string-array name="notification_minimal_titles"><item>Lembrete de água</item></string-array>
+    <!-- Minimal reminder messages -->
+    <string name="notification_minimal_message_low">Hora de se hidratar</string>
+    <string name="notification_minimal_message_mid">Continue se hidratando</string>
+    <string name="date_format_title">Formato de data</string>
+    <string name="week_start_format_title">Início da semana</string>
+    <string name="profile_photo_sheet_gallery_title">Escolher da galeria</string>
+    <string name="profile_photo_sheet_camera_title">Tirar foto</string>
+    <string name="profile_photo_sheet_delete">Remover foto</string>
+    <!-- Profile photo cropper -->
+    <string name="profile_crop_title">Recortar foto</string>
+    <string name="crop_save">Salvar</string>
+    <string name="crop_cancel">Cancelar</string>
+    <string name="crop_rotate_left">Girar 90 graus à esquerda</string>
+    <string name="crop_rotate_right">Girar 90 graus à direita</string>
+    <string name="crop_reset">Redefinir</string>
+    <string name="cd_crop_image">Foto para recortar</string>
+    <string name="error_saving_image">Não foi possível salvar a imagem</string>
+    <!-- Water facts shown with gentle reminders -->
+    <string-array name="notification_facts"><item>Seu cérebro é cerca de 75% água.</item><item>A água ajuda a regular a temperatura do corpo.</item><item>Boa hidratação melhora o humor e a concentração.</item><item>Seus músculos são cerca de 75% água.</item><item>A água leva nutrientes pelo corpo.</item><item>Hidratação ajuda a ter mais energia.</item><item>A água ajuda os rins a filtrar resíduos.</item><item>Hidratação ajuda a manter a pele saudável.</item><item>O plasma do sangue é cerca de 90% água.</item><item>A água ajuda a lubrificar as articulações.</item><item>Hidratação melhora o desempenho físico.</item><item>A água ajuda na digestão.</item><item>Hidratação ajuda a manter a pressão equilibrada.</item><item>Beber água ajuda a prevenir pedra nos rins.</item><item>O coração trabalha melhor com o corpo hidratado.</item><item>Desidratação pode causar dor de cabeça e cansaço.</item><item>Água antes das refeições ajuda a controlar a porção.</item><item>A água é essencial para a temperatura no exercício.</item><item>Até uma desidratação leve atrapalha o raciocínio.</item><item>Cerca de 60% do seu peso é água.</item></string-array>
+    <!-- Water puns shown with motivating reminders. These are language-dependent word
+         play, so they are not translated; each locale should provide its own if desired. -->
+    <string name="body_section">Corpo e clima</string>
+    <string name="body_weight_label">Peso (kg)</string>
+    <string name="body_height_label">Altura (cm)</string>
+    <string name="body_city_label">Cidade</string>
+    <string name="body_city_hint">Aumenta a meta em dias quentes</string>
+    <string name="body_not_set">Não informado</string>
+    <string name="body_weather_pending">%1$s: ainda sem dados do clima</string>
+    <string name="body_weather_today">%1$s · máx. %2$d °C · %3$+d ml hoje</string>
+</resources>

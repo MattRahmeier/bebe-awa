@@ -27,13 +27,13 @@ class PauseNotificationsReceiver : BroadcastReceiver() {
         if (intent.action != ACTION_PAUSE_NOTIFICATIONS) return
 
         Log.d(TAG, "Pause notifications action received")
-        CoroutineScope(Dispatchers.IO).launch {
+        runAsync {
             try {
                 val userRepository = UserRepository(context)
                 val userProfile = userRepository.userProfile.first()
                 if (userProfile == null) {
                     Log.w(TAG, "User profile not found, cannot pause reminders")
-                    return@launch
+                    return@runAsync
                 }
 
                 HydroNotificationScheduler.suspendRemindersUntilNextDay(context, userProfile)

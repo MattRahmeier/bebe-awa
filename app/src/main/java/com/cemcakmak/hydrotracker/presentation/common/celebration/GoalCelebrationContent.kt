@@ -20,6 +20,7 @@
 
 package com.cemcakmak.hydrotracker.presentation.common.celebration
 
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.animateFloat
@@ -40,11 +41,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -125,20 +124,6 @@ fun GoalCelebrationContent(
     } else {
         Offset.Unspecified
     }
-    val badgeRotation = if (fullMotion) {
-        rememberInfiniteTransition(label = "goalTrophyRotation").animateFloat(
-            initialValue = 0f,
-            targetValue = 360f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 4800, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "goalTrophyRotation"
-        ).value
-    } else {
-        0f
-    }
-
     LaunchedEffect(request) {
         haptics.performHapticFeedback(HapticFeedbackType.Confirm)
     }
@@ -207,11 +192,10 @@ fun GoalCelebrationContent(
                         badgeCentre = coordinates.boundsInRoot().center
                     }
                     .graphicsLayer {
-                        rotationZ = badgeRotation
                         scaleX = badgeScale.value
                         scaleY = badgeScale.value
                     },
-                shape = MaterialShapes.Cookie12Sided.toShape(),
+                shape = LogoShape,
                 color = MaterialTheme.extendedColorScheme.successContainer,
                 contentColor = MaterialTheme.extendedColorScheme.onSuccessContainer
             ) {
@@ -221,10 +205,6 @@ fun GoalCelebrationContent(
                         contentDescription = null,
                         modifier = Modifier
                             .size(60.dp)
-                            .graphicsLayer {
-                                // Cancel the badge rotation so the trophy remains upright.
-                                rotationZ = -badgeRotation
-                            }
                     )
                 }
             }
@@ -251,16 +231,6 @@ private fun MaterialShapeParticles(
 ) {
     val density = LocalDensity.current
     val specs = remember(eventId) { createParticleSpecs(eventId) }
-    val shapes = listOf(
-        MaterialShapes.Cookie9Sided.toShape(),
-        MaterialShapes.Sunny.toShape(),
-        MaterialShapes.Cookie12Sided.toShape(),
-        MaterialShapes.Circle.toShape(),
-        MaterialShapes.Diamond.toShape(),
-        MaterialShapes.Gem.toShape(),
-        MaterialShapes.Clover4Leaf.toShape(),
-        MaterialShapes.SoftBurst.toShape()
-    )
     val colours = listOf(
         MaterialTheme.colorScheme.primary,
         MaterialTheme.colorScheme.secondary,
@@ -327,7 +297,7 @@ private fun MaterialShapeParticles(
                             alpha = particleAlpha
                         }
                         .size(spec.sizeDp.dp)
-                        .background(colours[index % colours.size], shapes[index % shapes.size])
+                        .background(colours[index % colours.size], LogoShape)
                 )
             }
         }

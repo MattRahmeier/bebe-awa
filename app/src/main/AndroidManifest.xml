@@ -5,12 +5,18 @@
     <!-- Permissions needed for notifications -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="33" />
     <uses-permission
         android:name="android.permission.USE_EXACT_ALARM"
         tools:ignore="ExactAlarmPolicy,RestrictedPermission" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Full-screen reminder over the lock screen -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- Creates the optional water alarms in the phone's Clock app -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <!-- Lets the app show the native battery-optimization exemption dialogue so
          reminders stay reliable on devices with aggressive power management -->
     <uses-permission
@@ -79,6 +85,15 @@
             </intent-filter>
         </activity-alias>
 
+        <activity
+            android:name=".notifications.ReminderActivity"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:configChanges="uiMode|density|fontScale|locale|layoutDirection|screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden|navigation" />
+
         <!-- Notification receivers -->
         <receiver
             android:name=".notifications.HydroNotificationReceiver"
@@ -105,7 +120,7 @@
             android:enabled="true"
             android:exported="false" />
 
-        <!-- Boot receiver to reschedule notifications after device restart or app update -->
+        <!-- Reschedules after a restart, an app update or a clock/time-zone change -->
         <receiver
             android:name=".notifications.BootReceiver"
             android:enabled="true"
@@ -113,7 +128,8 @@
             <intent-filter android:priority="1000">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <data android:scheme="package" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
 

@@ -20,6 +20,7 @@
 
 package com.cemcakmak.hydrotracker.presentation.common.sheets
 
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.*
@@ -72,7 +73,8 @@ private fun EditContainerPresetSheetContent(
     val maxVolumeDisplay = VolumeUnitConverter.formatValue(maxVolumeMl, volumeUnit)
     val unitShortLabel = stringResource(volumeUnit.shortLabelResId)
 
-    var name by remember { mutableStateOf(preset.name) }
+    val initialName = if (preset.labelResId != 0) stringResource(preset.labelResId) else preset.name
+    var name by remember { mutableStateOf(initialName) }
     var volumeText by remember {
         mutableStateOf(VolumeUnitConverter.formatValue(preset.volume, volumeUnit))
     }
@@ -122,7 +124,7 @@ private fun EditContainerPresetSheetContent(
 
             // Icon preview
             Surface(
-                shape = MaterialShapes.Cookie12Sided.toShape(),
+                shape = LogoShape,
                 color = MaterialTheme.colorScheme.primaryContainer,
                 modifier = Modifier.size(66.dp)
             ) {
@@ -316,7 +318,7 @@ private fun EditContainerPresetSheetContent(
             },
             title = { Text(stringResource(R.string.container_delete_title)) },
             text = {
-                Text(stringResource(R.string.delete_confirm_message, preset.name))
+                Text(stringResource(R.string.delete_confirm_message, initialName))
             },
             confirmButton = {
                 val haptics = LocalHapticFeedback.current
@@ -552,7 +554,7 @@ private fun AddContainerPresetSheetContent(
 
             // Icon preview
             Surface(
-                shape = MaterialShapes.Cookie12Sided.toShape(),
+                shape = LogoShape,
                 color = MaterialTheme.colorScheme.primaryContainer,
                 modifier = Modifier.size(56.dp)
             ) {

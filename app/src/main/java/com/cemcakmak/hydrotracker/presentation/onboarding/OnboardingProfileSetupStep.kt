@@ -1,5 +1,6 @@
 package com.cemcakmak.hydrotracker.presentation.onboarding
 
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -10,7 +11,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -31,6 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.cemcakmak.hydrotracker.R
+import com.cemcakmak.hydrotracker.presentation.common.BodyFields
 import com.cemcakmak.hydrotracker.utils.ImageUtils
 import java.io.File
 
@@ -42,6 +43,12 @@ fun ProfileSetupStep(
     onNameChanged: (String) -> Unit,
     onImageSelected: (Uri?) -> Unit,
     onNavigateToCrop: (Uri) -> Unit,
+    weight: Double? = null,
+    heightCm: Double? = null,
+    city: String = "",
+    onWeightChanged: (Double?) -> Unit = {},
+    onHeightChanged: (Double?) -> Unit = {},
+    onCityChanged: (String) -> Unit = {},
     title: String,
     description: String
 ) {
@@ -129,7 +136,7 @@ fun ProfileSetupStep(
                         modifier = Modifier
                             .size(120.dp)
                             .clickable { showBottomSheet = true },
-                        shape = CircleShape,
+                        shape = LogoShape,
                         color = if (profileBitmap != null) Color.Transparent else MaterialTheme.colorScheme.primaryContainer,
                         border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
                     ) {
@@ -142,7 +149,7 @@ fun ProfileSetupStep(
                                     contentDescription = stringResource(R.string.cd_profile_photo),
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .clip(CircleShape),
+                                        .clip(LogoShape),
                                     contentScale = ContentScale.Crop
                                 )
                             } else {
@@ -219,6 +226,8 @@ fun ProfileSetupStep(
                     )
                 }
             }
+
+            BodyFields(weight, heightCm, city, onWeightChanged, onHeightChanged, onCityChanged)
         }
     }
     

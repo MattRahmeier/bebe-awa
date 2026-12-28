@@ -26,7 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cemcakmak.hydrotracker.R
 import com.cemcakmak.hydrotracker.data.database.entities.WaterIntakeEntry
-import com.cemcakmak.hydrotracker.data.models.ContainerPreset
+import com.cemcakmak.hydrotracker.data.models.containerLabelRes
 import com.cemcakmak.hydrotracker.data.models.UserProfile
 
 /**
@@ -46,14 +46,7 @@ fun DailyEntryDeleteDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val preset = remember(entry.containerType) {
-        ContainerPreset.getDefaultPresets().firstOrNull { it.name == entry.containerType }
-    }
-    val containerLabel = when {
-        preset?.labelResId != 0 && preset?.labelResId != null -> stringResource(preset.labelResId)
-        entry.containerType == "Custom" -> stringResource(R.string.home_option_custom)
-        else -> entry.containerType
-    }
+    val containerLabel = containerLabelRes(entry.containerType).let { if (it != 0) stringResource(it) else entry.containerType }
 
     AlertDialog(
         onDismissRequest = onDismiss,

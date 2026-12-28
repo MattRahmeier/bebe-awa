@@ -1,5 +1,7 @@
 package com.cemcakmak.hydrotracker.presentation.onboarding
 
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.cemcakmak.hydrotracker.presentation.common.LogoBadge
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -66,7 +68,7 @@ fun SelectionCard(
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    icon: String? = null
+    icon: ImageVector? = null
 ) {
     // Animation for selection state
     val animatedScale by animateFloatAsState(
@@ -113,29 +115,11 @@ fun SelectionCard(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             if (icon != null) {
-                Surface(
-                    modifier = Modifier.size(56.dp),
-                    shape = MaterialShapes.Circle.toShape(),
-                    color = if (isSelected) {
-                        MaterialTheme.colorScheme.surfaceContainerHighest
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainer
-                    },
-                    border = if (isSelected) {
-                        BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
-                    } else {
-                        null
-                    }
-                ) {
-                    Box(
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = icon,
-                            style = MaterialTheme.typography.headlineMedium
-                        )
-                    }
-                }
+                LogoBadge(
+                    icon = icon,
+                    size = 56.dp,
+                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer
+                )
             }
 
             Column(

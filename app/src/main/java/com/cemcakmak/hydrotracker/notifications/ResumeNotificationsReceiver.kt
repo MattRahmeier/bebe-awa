@@ -5,10 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.cemcakmak.hydrotracker.data.repository.UserRepository
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 
 /**
  * BroadcastReceiver triggered by the resume alarm at the start of the next user day.
@@ -25,7 +22,7 @@ class ResumeNotificationsReceiver : BroadcastReceiver() {
         if (intent.action != ACTION_RESUME_NOTIFICATIONS) return
 
         Log.d(TAG, "Resume notifications alarm received")
-        CoroutineScope(Dispatchers.IO).launch {
+        runAsync {
             try {
                 val userRepository = UserRepository(context)
                 val userProfile = userRepository.userProfile.first()
@@ -35,12 +32,13 @@ class ResumeNotificationsReceiver : BroadcastReceiver() {
 
                 if (userProfile != null && userProfile.isOnboardingCompleted) {
                     Log.d(TAG, "Resuming reminder schedule")
-                    HydroNotificationScheduler.startNotifications(context, userProfile)
+                    HydroNotificationScheduler.startNotifications(context, userProfile)?.join()
                 } else {
                     Log.d(TAG, "No completed profile, nothing to resume")
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error resuming notifications", e)
+                HydroNotificationScheduler.scheduleRetry(context)
             }
         }
     }

@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class WidgetPreferences(
-    val useDynamicColors: Boolean = true, // Material You colours; off = HYDRO_THEME palette
+    val useDynamicColors: Boolean = false, // Material You colours; off = HYDRO_THEME palette
     val useTransparentBackground: Boolean = false, // Fully transparent surface, header hidden
     val usePureBlack: Boolean = false, // Dark-mode surface -> Color.Black
     val usePureWhite: Boolean = false, // Light-mode surface -> Color.White

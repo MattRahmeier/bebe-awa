@@ -1,19 +1,14 @@
 // OnboardingGoalCompleteSteps.kt
 package com.cemcakmak.hydrotracker.presentation.onboarding
 
+import com.cemcakmak.hydrotracker.presentation.common.riseIn
+import com.cemcakmak.hydrotracker.presentation.common.LogoBadge
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.Celebration
@@ -25,7 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -67,7 +61,8 @@ fun GoalStep(
                 value = WaterCalculator.formatWaterAmount(context, userProfile.dailyWaterGoal, userProfile.volumeUnit),
                 accent = MaterialTheme.colorScheme.primary,
                 container = MaterialTheme.colorScheme.surface,
-                iconContainer = MaterialTheme.colorScheme.primaryContainer
+                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                index = 0
             )
 
             GoalInfoCard(
@@ -80,7 +75,8 @@ fun GoalStep(
                 ),
                 accent = MaterialTheme.colorScheme.tertiary,
                 container = MaterialTheme.colorScheme.surface,
-                iconContainer = MaterialTheme.colorScheme.tertiaryContainer
+                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                index = 1
             )
 
             GoalInfoCard(
@@ -89,7 +85,8 @@ fun GoalStep(
                 value = stringResource(userProfile.activityLevel.labelResId),
                 accent = MaterialTheme.colorScheme.secondary,
                 container = MaterialTheme.colorScheme.surface,
-                iconContainer = MaterialTheme.colorScheme.secondaryContainer
+                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                index = 2
             )
 
             ElevatedCard(
@@ -199,10 +196,11 @@ private fun GoalInfoCard(
     value: String,
     accent: Color,
     container: Color,
-    iconContainer: Color
+    iconContainer: Color,
+    index: Int
 ) {
     ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().riseIn(index),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.elevatedCardColors(containerColor = container)
     ) {
@@ -212,22 +210,7 @@ private fun GoalInfoCard(
                 .padding(18.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(iconContainer),
-                contentAlignment = Alignment.Center
-            ) {
-                val tint =
-                    when (iconContainer) {
-                        MaterialTheme.colorScheme.primaryContainer -> MaterialTheme.colorScheme.onPrimaryContainer
-                        MaterialTheme.colorScheme.secondaryContainer -> MaterialTheme.colorScheme.onSecondaryContainer
-                        MaterialTheme.colorScheme.tertiaryContainer -> MaterialTheme.colorScheme.onTertiaryContainer
-                        else -> MaterialTheme.colorScheme.onSurface
-                    }
-                Icon(imageVector = icon, contentDescription = null, tint = tint)
-            }
+            LogoBadge(icon, color = iconContainer)
             Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -252,28 +235,6 @@ fun CompleteStep(
     userProfile: UserProfile,
     onComplete: () -> Unit
 ) {
-    val angle by rememberInfiniteTransition(label = "rot")
-        .animateFloat(
-            initialValue = 0f,
-            targetValue = 360f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 5000, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "angle"
-        )
-
-    val angleReverse by rememberInfiniteTransition(label = "rot")
-        .animateFloat(
-            initialValue = 0f,
-            targetValue = -360f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 5000, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "angle"
-        )
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -281,30 +242,13 @@ fun CompleteStep(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Surface(
-            modifier = Modifier
-                .size(132.dp)
-                .rotate(angle),
-            shape = MaterialShapes.Cookie12Sided.toShape(),
-            color = MaterialTheme.colorScheme.primaryContainer,
-            tonalElevation = 3.dp
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    modifier = Modifier
-                        .size(54.dp)
-                        .rotate(angleReverse),
-                    imageVector = Icons.Rounded.Celebration,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
-        }
+        LogoBadge(Icons.Rounded.Celebration, Modifier.riseIn(0), size = 132.dp)
 
         Spacer(Modifier.height(28.dp))
 
         Text(
             text = stringResource(R.string.onboarding_complete_title),
+            modifier = Modifier.riseIn(1),
             style = MaterialTheme.typography.displaySmall,
             fontWeight = FontWeight.Black,
             textAlign = TextAlign.Center
@@ -322,7 +266,7 @@ fun CompleteStep(
         Spacer(Modifier.height(28.dp))
 
         ElevatedCard(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().riseIn(2),
             colors = CardDefaults.elevatedCardColors(
                 containerColor = MaterialTheme.colorScheme.primaryContainer
             ),

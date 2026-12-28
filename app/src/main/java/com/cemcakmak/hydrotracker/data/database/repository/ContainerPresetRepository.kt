@@ -3,6 +3,7 @@ package com.cemcakmak.hydrotracker.data.database.repository
 import com.cemcakmak.hydrotracker.data.database.dao.ContainerPresetDao
 import com.cemcakmak.hydrotracker.data.database.entities.ContainerPresetEntity
 import com.cemcakmak.hydrotracker.data.models.ContainerPreset
+import com.cemcakmak.hydrotracker.data.models.containerLabelRes
 import com.cemcakmak.hydrotracker.utils.ContainerIconMapper
 import com.cemcakmak.hydrotracker.utils.IconType
 import kotlinx.coroutines.flow.Flow
@@ -133,7 +134,7 @@ class ContainerPresetRepository(
                     iconType = IconType.DRAWABLE.name,
                     iconName = "local_cafe",
                     isDefault = true,
-                    displayOrder = 0
+                    displayOrder = 4
                 ),
                 ContainerPresetEntity(
                     name = "Tea Cup",
@@ -141,7 +142,7 @@ class ContainerPresetRepository(
                     iconType = IconType.DRAWABLE.name,
                     iconName = "glass_cup",
                     isDefault = true,
-                    displayOrder = 1
+                    displayOrder = 5
                 ),
                 ContainerPresetEntity(
                     name = "Small Cup",
@@ -149,7 +150,7 @@ class ContainerPresetRepository(
                     iconType = IconType.DRAWABLE.name,
                     iconName = "water_loss",
                     isDefault = true,
-                    displayOrder = 2
+                    displayOrder = 3
                 ),
                 ContainerPresetEntity(
                     name = "Medium Glass",
@@ -157,7 +158,7 @@ class ContainerPresetRepository(
                     iconType = IconType.DRAWABLE.name,
                     iconName = "water_medium",
                     isDefault = true,
-                    displayOrder = 3
+                    displayOrder = 0
                 ),
                 ContainerPresetEntity(
                     name = "Large Glass",
@@ -165,7 +166,7 @@ class ContainerPresetRepository(
                     iconType = IconType.DRAWABLE.name,
                     iconName = "water_full",
                     isDefault = true,
-                    displayOrder = 4
+                    displayOrder = 1
                 ),
                 ContainerPresetEntity(
                     name = "Water Bottle",
@@ -173,7 +174,7 @@ class ContainerPresetRepository(
                     iconType = IconType.DRAWABLE.name,
                     iconName = "water_bottle",
                     isDefault = true,
-                    displayOrder = 5
+                    displayOrder = 2
                 ),
                 ContainerPresetEntity(
                     name = "Large Bottle",
@@ -203,6 +204,7 @@ fun ContainerPresetEntity.toContainerPreset(): ContainerPreset {
         iconRes = containerIcon.checkedRes,
         iconType = containerIcon.type.name,
         iconName = containerIcon.name,
-        isCustom = !isDefault
+        isCustom = !isDefault,
+        labelResId = containerLabelRes(name)
     )
 }

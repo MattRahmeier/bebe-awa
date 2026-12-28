@@ -505,15 +505,15 @@ private fun formatVolumeText(millilitres: Double, volumeUnit: VolumeUnit): Strin
 }
 
 private fun ExtendedColorScheme.colorsFor(beverage: BeverageType): Pair<Color, Color> = when (beverage) {
-    BeverageType.WATER -> waterContainer to onWaterContainer
+    BeverageType.WATER, BeverageType.SPARKLING_WATER -> waterContainer to onWaterContainer
     BeverageType.COFFEE -> coffeeContainer to onCoffeeContainer
     BeverageType.TEA -> teaContainer to onTeaContainer
-    BeverageType.SOFT_DRINK -> softDrinkContainer to onSoftDrinkContainer
+    BeverageType.SOFT_DRINK, BeverageType.ZERO_SOFT_DRINK -> softDrinkContainer to onSoftDrinkContainer
     BeverageType.ENERGY_DRINK -> energyDrinkContainer to onEnergyDrinkContainer
     BeverageType.SPORTS_DRINK -> sportsDrinkContainer to onSportsDrinkContainer
     BeverageType.ORAL_REHYDRATION_SOLUTION -> oralRehydrationSolutionContainer to onOralRehydrationSolutionContainer
     BeverageType.MILK -> milkContainer to onMilkContainer
-    BeverageType.FRUIT_JUICE -> fruitJuiceContainer to onFruitJuiceContainer
+    BeverageType.FRUIT_JUICE, BeverageType.COCONUT_WATER -> fruitJuiceContainer to onFruitJuiceContainer
 }
 
 private fun slotRowShape(isLast: Boolean, isLeft: Boolean): Shape {

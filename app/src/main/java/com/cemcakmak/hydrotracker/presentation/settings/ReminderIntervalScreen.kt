@@ -514,7 +514,7 @@ private fun buildPreviewText(userProfile: UserProfile, themePreferences: ThemePr
                 userProfile.wakeUpTime,
                 userProfile.sleepTime
             )
-            val glasses = (userProfile.dailyWaterGoal / 300.0).toInt()
+            val glasses = (userProfile.dailyWaterGoal / 200.0).toInt()
             stringResource(
                 R.string.reminder_preview_auto,
                 VolumeUnitConverter.format(context, userProfile.dailyWaterGoal, userProfile.volumeUnit),

@@ -1,5 +1,6 @@
 package com.cemcakmak.hydrotracker.widgets
 
+import com.cemcakmak.hydrotracker.memes.Memes
 import android.content.Context
 import android.util.Log
 import androidx.datastore.preferences.core.MutablePreferences
@@ -14,6 +15,7 @@ import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.appwidget.state.updateAppWidgetState
 import com.cemcakmak.hydrotracker.data.database.DatabaseInitializer
 import com.cemcakmak.hydrotracker.data.database.dao.MostUsedQuickAddCombo
+import com.cemcakmak.hydrotracker.utils.AppLocale
 import com.cemcakmak.hydrotracker.data.models.BeverageType
 import com.cemcakmak.hydrotracker.data.models.PinnedQuickAddSlot
 import com.cemcakmak.hydrotracker.data.models.VolumeUnit
@@ -34,10 +36,13 @@ data class HydroWidgetState(
     val remainingAmount: Double,
     val volumeUnit: VolumeUnit,
     val quickAddSlots: List<WidgetQuickAddSlot?> = emptyList(),
-    val useDynamicColors: Boolean = true,
+    val useDynamicColors: Boolean = false,
     val useTransparentBackground: Boolean = false,
     val usePureBlack: Boolean = false,
     val usePureWhite: Boolean = false,
+    val reminderLine: String = "",
+    val memeKey: String = "",
+    val languageTag: String = "", // forces a live session to re-render when the app language changes
 ) {
     companion object {
         /** Safe fallback shown when the repository cannot be read (e.g. before onboarding). */
@@ -60,6 +65,10 @@ private val KEY_PROGRESS = floatPreferencesKey("hydro_widget_progress")
 private val KEY_GOAL_ACHIEVED = booleanPreferencesKey("hydro_widget_goal_achieved")
 private val KEY_REMAINING = doublePreferencesKey("hydro_widget_remaining")
 private val KEY_VOLUME_UNIT = stringPreferencesKey("hydro_widget_volume_unit")
+
+private val KEY_REMINDER = stringPreferencesKey("hydro_widget_reminder")
+private val KEY_MEME = stringPreferencesKey("hydro_widget_meme")
+private val KEY_LANGUAGE = stringPreferencesKey("hydro_widget_language")
 
 // Widget appearance flags mirrored from WidgetPreferences (see data/models/WidgetPreferences.kt).
 private val KEY_USE_DYNAMIC = booleanPreferencesKey("hydro_widget_use_dynamic")
@@ -88,6 +97,9 @@ fun HydroWidgetState.writeTo(prefs: MutablePreferences) {
     prefs[KEY_TRANSPARENT_BG] = useTransparentBackground
     prefs[KEY_PURE_BLACK] = usePureBlack
     prefs[KEY_PURE_WHITE] = usePureWhite
+    prefs[KEY_REMINDER] = reminderLine
+    prefs[KEY_MEME] = memeKey
+    prefs[KEY_LANGUAGE] = languageTag
     repeat(QUICK_ADD_SLOT_COUNT) { slot ->
         prefs.remove(quickAddVolumeKey(slot))
         prefs.remove(quickAddBeverageKey(slot))
@@ -130,6 +142,9 @@ fun Preferences.toHydroWidgetState(): HydroWidgetState {
         useTransparentBackground = this[KEY_TRANSPARENT_BG] ?: empty.useTransparentBackground,
         usePureBlack = this[KEY_PURE_BLACK] ?: empty.usePureBlack,
         usePureWhite = this[KEY_PURE_WHITE] ?: empty.usePureWhite,
+        reminderLine = this[KEY_REMINDER] ?: empty.reminderLine,
+        memeKey = this[KEY_MEME] ?: empty.memeKey,
+        languageTag = this[KEY_LANGUAGE] ?: empty.languageTag,
     )
 }
 
@@ -185,6 +200,15 @@ object HydroWidgetStateLoader {
             useTransparentBackground = widgetPrefs.useTransparentBackground,
             usePureBlack = widgetPrefs.usePureBlack,
             usePureWhite = widgetPrefs.usePureWhite,
+            memeKey = Memes.currentKey(context),
+            languageTag = AppLocale.currentTag(context).orEmpty(),
+            reminderLine = nextReminderLine(
+                AppLocale.wrap(context),
+                userProfile,
+                progress.isGoalAchieved,
+                userRepository.themePreferences.first().timeFormat,
+                waterRepository.getTodayStatistics().first().lastIntakeTime,
+            ),
         )
     } catch (e: Exception) {
         Log.w(TAG, "❌ Failed to load widget state, falling back to defaults", e)

@@ -3,6 +3,10 @@ package com.cemcakmak.hydrotracker.widgets
 import android.content.Context
 import android.os.Build
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.glance.LocalContext
+import com.cemcakmak.hydrotracker.utils.AppLocale
 import androidx.glance.GlanceComposable
 import androidx.glance.GlanceTheme
 import androidx.glance.color.ColorProvider
@@ -52,6 +56,7 @@ object HydroWidgetColors {
 @Composable
 fun HydroWidgetTheme(
     forceHydroColors: Boolean = false,
+    languageTag: String = "",
     content: @GlanceComposable @Composable () -> Unit,
 ) {
     GlanceTheme(
@@ -62,6 +67,9 @@ fun HydroWidgetTheme(
             HydroWidgetColors.hydroColors
         },
     ) {
-        content()
+        val context = LocalContext.current
+        CompositionLocalProvider(LocalContext provides remember(languageTag) { AppLocale.wrap(context) }) {
+            content()
+        }
     }
 }

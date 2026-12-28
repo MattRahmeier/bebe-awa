@@ -86,7 +86,6 @@ import com.cemcakmak.hydrotracker.R
 import com.cemcakmak.hydrotracker.data.database.repository.ContainerPresetRepository
 import com.cemcakmak.hydrotracker.data.database.repository.CustomBeverageRepository
 import com.cemcakmak.hydrotracker.data.database.repository.WaterIntakeRepository
-import com.cemcakmak.hydrotracker.data.database.repository.WaterProgress
 import com.cemcakmak.hydrotracker.data.models.ActivityLevel
 import com.cemcakmak.hydrotracker.data.models.AgeGroup
 import com.cemcakmak.hydrotracker.data.models.DarkModePreference
@@ -98,6 +97,7 @@ import com.cemcakmak.hydrotracker.data.update.UpdateRepository
 import com.cemcakmak.hydrotracker.health.HealthConnectManager
 import com.cemcakmak.hydrotracker.health.HealthConnectSyncManager
 import com.cemcakmak.hydrotracker.notifications.BatteryOptimisationManager
+import com.cemcakmak.hydrotracker.notifications.HydroNotificationReceiver
 import com.cemcakmak.hydrotracker.notifications.HydroNotificationScheduler
 import com.cemcakmak.hydrotracker.notifications.HydroNotificationService
 import com.cemcakmak.hydrotracker.notifications.NotificationPermissionManager
@@ -106,7 +106,6 @@ import com.cemcakmak.hydrotracker.utils.DateTimeFormatters
 import com.cemcakmak.hydrotracker.utils.SmartHaptics
 import com.cemcakmak.hydrotracker.utils.VolumeUnitConverter
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -566,28 +565,10 @@ fun DeveloperOptionsScreen(
                                 icon = ImageVector.vectorResource(R.drawable.notifications_filled)
                             ) {
                                 runWithToast("Send Test Notification") {
-                                    val profile = userProfile ?: fallbackProfile()
-                                    val progress = try {
-                                        waterIntakeRepository?.getTodayProgress()?.first() ?: fallbackProgress(profile)
-                                    } catch (cancellation: CancellationException) {
-                                        throw cancellation
-                                    } catch (_: Exception) {
-                                        fallbackProgress(profile)
-                                    }
-                                    val quickAddPresets = try {
-                                        waterIntakeRepository?.getQuickAddPresets()
-                                            ?.let { listOfNotNull(it.primary, it.secondary) }
-                                            ?: emptyList()
-                                    } catch (cancellation: CancellationException) {
-                                        throw cancellation
-                                    } catch (_: Exception) {
-                                        emptyList()
-                                    }
-                                    val nextIgnoredCount =
-                                        HydroNotificationScheduler.getConsecutiveIgnoredCount(context) + 1
-                                    val showPauseAction = nextIgnoredCount >=
-                                        HydroNotificationScheduler.AUTOMATIC_SUSPEND_IGNORED_COUNT
-                                    HydroNotificationService(context).showTestNotification(profile, progress, quickAddPresets, showPauseAction)
+                                    context.sendBroadcast(
+                                        Intent(context, HydroNotificationReceiver::class.java)
+                                            .setAction(HydroNotificationReceiver.ACTION_TEST)
+                                    )
                                     "Test notification sent"
                                 }
                             }
@@ -695,20 +676,6 @@ fun DeveloperOptionsScreen(
                                             HydroNotificationScheduler.suspendRemindersUntilNextDay(context, userProfile)
                                             "Reminders suspended until next day"
                                         }
-                                    }
-                                }
-                            )
-                            add(
-                                DevAction(
-                                    title = "Simulate Ignored Reminders",
-                                    description = "Set ignored count to 1 so the next notification is final and pauses future reminders",
-                                    icon = ImageVector.vectorResource(R.drawable.notification_add_filled)
-                                ) {
-                                    runWithToast("Simulate Ignored Reminders") {
-                                        repeat(HydroNotificationScheduler.AUTOMATIC_SUSPEND_IGNORED_COUNT - 1) {
-                                            HydroNotificationScheduler.incrementConsecutiveIgnoredCount(context)
-                                        }
-                                        "Ignored count set to ${HydroNotificationScheduler.AUTOMATIC_SUSPEND_IGNORED_COUNT - 1}"
                                     }
                                 }
                             )
@@ -1281,26 +1248,6 @@ private fun InjectSampleDataDialog(
         }
     )
 }
-
-private fun fallbackProfile(): UserProfile = UserProfile(
-    name = "Test User",
-    gender = Gender.MALE,
-    ageGroup = AgeGroup.ADULT_31_50,
-    activityLevel = ActivityLevel.MODERATE,
-    wakeUpTime = "07:00",
-    sleepTime = "23:00",
-    dailyWaterGoal = 2700.0,
-    reminderInterval = 120,
-    isOnboardingCompleted = true
-)
-
-private fun fallbackProgress(profile: UserProfile): WaterProgress = WaterProgress(
-    currentIntake = 1134.0,
-    dailyGoal = profile.dailyWaterGoal,
-    progress = 0.42f,
-    isGoalAchieved = false,
-    remainingAmount = (profile.dailyWaterGoal - 1134.0).coerceAtLeast(0.0)
-)
 
 @Preview(showBackground = true)
 @Composable

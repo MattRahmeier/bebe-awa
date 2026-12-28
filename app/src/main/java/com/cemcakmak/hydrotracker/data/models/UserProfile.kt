@@ -2,6 +2,7 @@ package com.cemcakmak.hydrotracker.data.models
 
 import androidx.annotation.StringRes
 import com.cemcakmak.hydrotracker.R
+import com.cemcakmak.hydrotracker.utils.WaterCalculator
 import kotlinx.serialization.Serializable
 
 /**
@@ -31,8 +32,30 @@ data class UserProfile(
     val customReminderInterval: Int = 60,
     val volumeUnit: VolumeUnit = VolumeUnit.MILLILITRES, // Display unit for hydration amounts
     val funFactsEnabled: Boolean = false, // Opt-in daily hydration fact notifications
-    val notificationsEnabled: Boolean = false // Opt-in master toggle for hydration reminder notifications
-)
+    val notificationsEnabled: Boolean = false, // Opt-in master toggle for hydration reminder notifications
+    val heightCm: Double? = null,
+    val city: String = "", // empty = no weather adjustment
+    val weatherPlace: String = "", // place name the city resolved to
+    val weatherDate: String = "", // yyyy-MM-dd the values below belong to
+    val weatherMaxC: Double = 0.0,
+    val weatherAdjustmentMl: Double = 0.0,
+    val weatherFetchedAt: Long = 0,
+    val weatherHumidity: Int = 0, // mean relative humidity (%) of weatherDate, 0 = unknown
+    val fullScreenAlarm: Boolean = true, // reminders ring as a full-screen alarm, not only a notification
+    val alertWithSound: Boolean = true,
+    val alertVibrate: Boolean = true,
+    val weatherForecast: String = "" // Open-Meteo "daily" JSON for the coming days, used when offline
+) {
+    /** Base goal plus the weather adjustment, when [date] is the day the weather was read. */
+    fun goalFor(date: String): Double =
+        if (date == weatherDate) (dailyWaterGoal + weatherAdjustmentMl).coerceIn(
+            WaterCalculator.MIN_GOAL_ML,
+            maxOf(WaterCalculator.MAX_GOAL_ML, dailyWaterGoal) // never lower a goal set by hand
+        )
+        else dailyWaterGoal
+
+    val goalToday: Double get() = goalFor(java.time.LocalDate.now().toString())
+}
 
 @Serializable
 enum class Gender(

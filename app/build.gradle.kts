@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.cemcakmak.hydrotracker"
+        applicationId = "br.com.bebeawa"
         minSdk = 26
         targetSdk = 37
         versionCode = configuredVersionCode

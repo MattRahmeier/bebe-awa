@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="memes_section_title">Memes</string>
+    <string name="memes_add_title">Agregar tus propios memes</string>
+    <string name="memes_add_description">Elige fotos del celular para que aparezcan a la hora del agua</string>
+    <string name="memes_thumbnail_description">Tu meme</string>
+    <string name="memes_remove">Quitar este meme</string>
+    <string name="memes_import_error">No se pudo agregar una de las fotos. Prueba con otra.</string>
+</resources>

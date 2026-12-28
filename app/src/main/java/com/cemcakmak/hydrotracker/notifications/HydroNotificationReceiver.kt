@@ -4,12 +4,29 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.cemcakmak.hydrotracker.widgets.HydroWidgetUpdater
 import com.cemcakmak.hydrotracker.data.database.DatabaseInitializer
+import com.cemcakmak.hydrotracker.data.database.repository.WaterProgress
 import com.cemcakmak.hydrotracker.data.repository.UserRepository
+import com.cemcakmak.hydrotracker.data.weather.Weather
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+
+/** Keeps the process alive until [block] is done; it must stay within the broadcast time limit (~10 s). */
+internal fun BroadcastReceiver.runAsync(block: suspend () -> Unit) {
+    val pending: BroadcastReceiver.PendingResult? = goAsync()
+    CoroutineScope(Dispatchers.IO).launch {
+        try {
+            block()
+        } catch (e: Exception) {
+            Log.e("HydroReceiver", "Receiver work failed", e)
+        } finally {
+            pending?.finish()
+        }
+    }
+}
 
 /**
  * BroadcastReceiver that handles scheduled notification alarms
@@ -19,123 +36,70 @@ class HydroNotificationReceiver : BroadcastReceiver() {
 
     companion object {
         private const val TAG = "HydroNotificationReceiver"
+
+        /** The alarm set by "snooze": rings even just outside the waking hours. */
+        const val ACTION_SNOOZED = "com.cemcakmak.hydrotracker.SNOOZED_REMINDER"
+
+        /** "Test now": always shows and leaves the schedule untouched. */
+        const val ACTION_TEST = "com.cemcakmak.hydrotracker.TEST_REMINDER"
     }
 
     override fun onReceive(context: Context, intent: Intent) {
         Log.d(TAG, "Notification alarm received")
-        // Handle the notification in a coroutine since we need to access database
-        CoroutineScope(Dispatchers.IO).launch {
-            handleNotificationTrigger(context)
-        }
+        runAsync { handleNotificationTrigger(context, intent.action) }
     }
 
-    private suspend fun handleNotificationTrigger(context: Context) {
-        try {
-            Log.d(TAG, "Handling notification trigger")
-            
-            // Initialize repositories
-            val userRepository = UserRepository(context)
-            val userProfile = userRepository.userProfile.first()
-
-            // Check if user profile exists and notifications should be sent
-            if (userProfile == null || !userProfile.isOnboardingCompleted) {
-                Log.w(TAG, "User profile not found or onboarding not completed")
-                return
-            }
-
-            if (!NotificationPermissionManager.hasNotificationPermission(context)) {
-                Log.w(TAG, "Notification permission not granted")
-                return
-            }
-
-            // If reminders are suspended, do not show anything. The resume alarm is already set.
-            if (HydroNotificationScheduler.isCurrentlySuspended(context)) {
-                Log.d(TAG, "Reminders are suspended, skipping notification display")
-                return
-            }
-
-            val waterIntakeRepository = DatabaseInitializer.getWaterIntakeRepository(
-                context = context,
-                userRepository = userRepository
-            )
-
-            // Get current progress
-            val currentProgress = waterIntakeRepository.getTodayProgress().first()
-            Log.d(TAG, "Current progress: ${currentProgress.progress}, goal achieved: ${currentProgress.isGoalAchieved}")
-
-            // Don't send notification if goal is already achieved
-            if (currentProgress.isGoalAchieved) {
-                Log.d(TAG, "Goal already achieved, not showing notification")
-                return
-            }
-
-            // Check if we're within waking hours (double-check)
-            if (!isWithinWakingHours(userProfile)) {
-                Log.d(TAG, "Outside waking hours, rescheduling for appropriate time")
-                // Schedule for next appropriate time using the improved scheduling method
-                HydroNotificationScheduler.scheduleNextFromTriggered(context, userProfile)
-                return
-            }
-
-            Log.d(TAG, "Showing hydration reminder notification")
-            // Count this reminder as ignored until the user logs water. The second consecutive
-            // reminder is the final one and includes a manual pause action.
-            val ignoredCount = HydroNotificationScheduler.incrementConsecutiveIgnoredCount(context)
-            val showPauseAction = ignoredCount >=
-                HydroNotificationScheduler.AUTOMATIC_SUSPEND_IGNORED_COUNT
-            val quickAddPresets = waterIntakeRepository.getQuickAddPresets()
-            val presetsForNotification = listOfNotNull(
-                quickAddPresets.primary,
-                quickAddPresets.secondary
-            )
-            Log.d(
-                TAG,
-                "Quick-add presets: primary=${quickAddPresets.primary?.let { "${it.name}/${it.volume}" } ?: "none"}, " +
-                    "secondary=${quickAddPresets.secondary?.let { "${it.name}/${it.volume}" } ?: "none"}, " +
-                    "ignoredCount=$ignoredCount, showPauseAction=$showPauseAction"
-            )
-
-            val notificationService = HydroNotificationService(context)
-            notificationService.showHydrationReminder(
-                userProfile,
-                currentProgress,
-                presetsForNotification,
-                showPauseAction
-            )
-
-            if (ignoredCount >= HydroNotificationScheduler.AUTOMATIC_SUSPEND_IGNORED_COUNT) {
-                Log.d(TAG, "Automatic reminder limit reached, suspending future reminders")
-                HydroNotificationScheduler.suspendRemindersUntilNextDay(
-                    context = context,
-                    userProfile = userProfile,
-                    cancelVisibleNotification = false
-                )
-                return
-            }
-
-            // Schedule the next reminder using the new method that ensures continuous operation
-            Log.d(TAG, "Scheduling next reminder from triggered time")
-            HydroNotificationScheduler.scheduleNextFromTriggered(context, userProfile)
-
+    internal suspend fun handleNotificationTrigger(context: Context, action: String?) {
+        val isTest = action == ACTION_TEST
+        val userRepository = UserRepository(context)
+        val userProfile = try {
+            userRepository.userProfile.first()
         } catch (e: Exception) {
-            Log.e(TAG, "Error handling notification trigger", e)
+            Log.e(TAG, "Could not read the profile", e)
+            HydroNotificationScheduler.scheduleRetry(context)
+            return
         }
-    }
 
-    private fun isWithinWakingHours(userProfile: com.cemcakmak.hydrotracker.data.models.UserProfile): Boolean {
-        return try {
-            val currentTime = java.time.LocalTime.now()
-            val wakeUpTime = java.time.LocalTime.parse(userProfile.wakeUpTime, java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
-            val sleepTime = java.time.LocalTime.parse(userProfile.sleepTime, java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+        if (userProfile == null || !userProfile.isOnboardingCompleted) return
 
-            val isInSleepHours = if (sleepTime.isAfter(wakeUpTime)) {
-                currentTime.isBefore(wakeUpTime) || currentTime.isAfter(sleepTime)
-            } else {
-                !currentTime.isBefore(sleepTime) && currentTime.isBefore(wakeUpTime)
-            }
-            !isInSleepHours
-        } catch (_: Exception) {
-            true // Default to allowing if parsing fails
+        if (!isTest) {
+            // While paused, the resume alarm is what restarts the reminders.
+            if (!userProfile.notificationsEnabled ||
+                HydroNotificationScheduler.isCurrentlySuspended(context)
+            ) return
+            // Set the next alarm first, so that nothing below can break the chain.
+            HydroNotificationScheduler.scheduleNext(context, userProfile, userRepository)
         }
+
+        if (!NotificationPermissionManager.hasNotificationPermission(context)) {
+            Log.w(TAG, "Notification permission not granted")
+            return
+        }
+
+        val waterIntakeRepository = DatabaseInitializer.getWaterIntakeRepository(context, userRepository)
+        val progress = try {
+            waterIntakeRepository.getTodayProgress().first()
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not read today's progress", e)
+            val goal = userProfile.goalToday
+            WaterProgress(0.0, goal, 0f, false, goal)
+        }
+
+        if (!isTest) {
+            if (progress.isGoalAchieved) return
+            if (action != ACTION_SNOOZED && !HydroNotificationScheduler.isWithinWakingHours(userProfile)) return
+        }
+
+        HydroNotificationService(context).showHydrationReminder(
+            userProfile,
+            progress,
+            QuickAddWaterReceiver.reminderPresets(context, waterIntakeRepository)
+        )
+
+        // Both refresh the widget, which shows the same meme.
+        if (isTest) HydroWidgetUpdater.refreshInBackground(context) else HydroNotificationScheduler.markReminderShown(context)
+
+        // Network only after the reminder is on screen, and without waiting for it.
+        Weather.refreshInBackground(context)
     }
 }

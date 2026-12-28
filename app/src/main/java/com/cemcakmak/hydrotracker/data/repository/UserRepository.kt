@@ -39,6 +39,11 @@ class UserRepository(context: Context) {
         }
     }
 
+    /** Read-modify-write, so a background refresh never overwrites a concurrent profile edit. */
+    suspend fun updateProfile(change: (UserProfile) -> UserProfile) {
+        dataStore.updateData { current -> current.copy(profile = current.profile?.let(change)) }
+    }
+
     suspend fun updateThemePreferences(themePreferences: ThemePreferences) {
         dataStore.updateData { it.copy(theme = themePreferences) }
     }

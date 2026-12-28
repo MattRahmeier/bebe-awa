@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarm_meme_description">Meme da água</string>
+    <string name="alarm_drunk_of_goal">Você já bebeu\n%1$s de %2$s</string>
+    <string name="alarm_remaining">Faltam %1$s</string>
+    <string name="alarm_goal_reached">Meta batida, que orgulho!</string>
+    <string name="alarm_drank">Bebi %1$s</string>
+    <string name="alarm_snooze">Adiar %1$d min</string>
+    <string name="alarm_dismiss">Dispensar</string>
+    <string name="alarm_log_failed">Não consegui salvar. Tenta de novo?</string>
+
+    <string name="alarm_fullscreen_title">Lembrete em tela cheia</string>
+    <string name="alarm_fullscreen_desc">Mostra o meme com o celular bloqueado</string>
+    <string name="alarm_test">Testar lembrete agora</string>
+    <string name="alarm_test_hint">Com a tela ligada ele aparece no topo; toque nele para abrir</string>
+    <string name="alarm_fsi_permission_title">Permissão de tela cheia</string>
+    <string name="alarm_fsi_permission_desc">Necessária para o alarme aparecer na tela bloqueada</string>
+
+    <string name="clock_alarms_header">Criar alarmes no app Relógio</string>
+    <string name="clock_alarms_desc">Alarmes diários chamados \"Bebe awa\", espalhados entre a hora de acordar e a de dormir. Toque num horário para mudar.</string>
+    <string name="clock_alarms_count">Quantos</string>
+    <string name="clock_alarms_remove">Tirar este horário</string>
+    <string name="clock_alarms_create">Criar no app Relógio</string>
+    <string name="clock_alarms_note">Esses alarmes ficam no app Relógio: para mudar ou apagar, é por lá.</string>
+    <string name="clock_alarms_done">Alarmes enviados para o app Relógio</string>
+    <string name="clock_alarms_missing">Nenhum app de Relógio deste celular aceita criar alarmes.</string>
+    <string name="alert_channel_name">Alerta do Bebe Awa</string>
+    <string name="alert_header">Alerta de água</string>
+    <string name="alert_sound_title">Som</string>
+    <string name="alert_sound_desc">Sino no volume de notificações</string>
+    <string name="alert_vibrate_title">Vibração</string>
+    <string name="alert_vibrate_desc">Vibra quando o alerta chega</string>
+    <string name="clock_alarms_open">Abrir o Relógio</string>
+</resources>

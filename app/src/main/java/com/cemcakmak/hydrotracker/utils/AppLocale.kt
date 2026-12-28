@@ -23,7 +23,7 @@ object AppLocale {
      * res/xml/locales_config.xml. A null/blank tag means "follow the system language".
      * Add a tag here when a values-XX/ translation lands.
      */
-    val SUPPORTED_TAGS: List<String> = listOf("de-DE", "en", "es-ES", "fr-FR", "pt-PT", "ru-RU", "tr-TR", "zh-CN")
+    val SUPPORTED_TAGS: List<String> = listOf("pt", "en", "es")
 
     private const val PREFS = "app_locale_prefs"
     private const val KEY_TAG = "language_tag"
@@ -64,7 +64,11 @@ object AppLocale {
     fun wrap(base: Context): Context {
         val tag = prefs(base).getString(KEY_TAG, null)
             ?.takeIf { it.isNotBlank() && isSupported(it) }
-            ?: return base
+            ?: run {
+                // Back to the phone's language: undo an earlier in-app choice in this process.
+                Locale.setDefault(base.resources.configuration.locales[0])
+                return base
+            }
 
         val locale = Locale.forLanguageTag(tag)
         // Synchronize the JVM default so that date/number formatting across the app matches

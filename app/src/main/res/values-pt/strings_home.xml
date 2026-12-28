@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_glass_goal">de %1$s</string>
+    <string name="home_glass_left">Faltam %1$s</string>
+    <string name="home_disclaimer">Valor aproximado, não substitui orientação médica.</string>
+    <string name="home_weather">Hoje faz até %1$d\u00A0°C em %2$s.</string>
+    <string name="home_weather_changed">Está calor, então ajustei sua meta em %1$s.</string>
+    <string name="home_weather_unchanged">Sua meta continua a mesma.</string>
+    <string name="home_reminder_at">Próxima pausa para água às %1$s</string>
+    <string name="home_reminder_tomorrow">Próxima pausa para água amanhã às %1$s</string>
+    <string name="home_reminder_due">Hora de beber água!</string>
+    <string name="home_widget_drank">Bebeu %1$s</string>
+    <string name="home_widget_left">Faltam %1$s</string>
+    <string name="appearance_aero_title">Frutiger Aero</string>
+    <string name="appearance_aero_desc">Céu, água e bolhas brilhantes, estilo anos 2000</string>
+    <string name="widget_add_to_home">Pôr widget na tela inicial</string>
+    <string name="home_break_title">Próxima pausa para água</string>
+    <string name="home_break_tomorrow">amanhã às %1$s</string>
+    <string name="home_break_in_minutes">em %1$d min</string>
+    <string name="home_break_in_hours">em %1$dh%2$02d</string>
+</resources>

@@ -109,3 +109,12 @@ data class ContainerPreset(
         }
     }
 }
+
+/** Localized label of a built-in container [name], or 0 when the user named it. */
+@StringRes
+fun containerLabelRes(name: String): Int = when (name) {
+    "Custom" -> R.string.home_option_custom
+    "Glass" -> R.string.widget_card_glass
+    "Bottle" -> R.string.widget_card_bottle
+    else -> ContainerPreset.getDefaultPresets().firstOrNull { it.name == name }?.labelResId ?: 0
+}

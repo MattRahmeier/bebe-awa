@@ -5,10 +5,8 @@ import androidx.annotation.StringRes
 import com.cemcakmak.hydrotracker.R
 
 /**
- * Beverage types with hydration effectiveness multipliers based on peer-reviewed research.
- *
- * Categories and multipliers are based on "Hydration Effects of Common Beverages in Healthy Adults"
- * research study and Beverage Hydration Index (BHI) data.
+ * Preset beverages. Every one counts by volume: see assets/sources.md ("Bebidas") for the evidence.
+ * "Hydrates" (the multiplier) is kept apart from "good everyday choice" (the description).
  */
 enum class BeverageType(
     // NOTE: displayName/description are the STABLE English identity used for DB lookup
@@ -22,103 +20,124 @@ enum class BeverageType(
     @param:StringRes val labelResId: Int,
     @param:StringRes val descriptionResId: Int
 ) {
-    // Water (baseline)
     WATER(
         displayName = "Water",
         hydrationMultiplier = 1.0,
         iconRes = R.drawable.water,
         iconResFilled = R.drawable.water_filled,
-        description = "Pure water - baseline hydration",
+        description = "The best choice all day long.",
         labelResId = R.string.beverage_water,
         descriptionResId = R.string.beverage_desc_water
     ),
 
-    // Coffee (1.0x)
+    SPARKLING_WATER(
+        displayName = "Sparkling Water",
+        hydrationMultiplier = 1.0,
+        iconRes = R.drawable.water,
+        iconResFilled = R.drawable.water_filled,
+        description = "Hydrates the same as still water.",
+        labelResId = R.string.beverage_sparkling_water,
+        descriptionResId = R.string.beverage_desc_sparkling_water
+    ),
+
     COFFEE(
         displayName = "Coffee",
         hydrationMultiplier = 1.0,
         iconRes = R.drawable.coffee,
         iconResFilled = R.drawable.coffee_filled,
-        description = "Coffee - equivalent to water",
+        description = "Hydrates; mind the caffeine if you have many cups.",
         labelResId = R.string.beverage_coffee,
         descriptionResId = R.string.beverage_desc_coffee
     ),
 
-    // Tea (1.0x)
     TEA(
         displayName = "Tea",
         hydrationMultiplier = 1.0,
         iconRes = R.drawable.tea,
         iconResFilled = R.drawable.tea_filled,
-        description = "Tea - equivalent to water",
+        description = "Hydrates; black, green and mate tea contain caffeine.",
         labelResId = R.string.beverage_tea,
         descriptionResId = R.string.beverage_desc_tea
     ),
 
-    // Soft Drink (1.0x)
     SOFT_DRINK(
         displayName = "Soft Drink",
         hydrationMultiplier = 1.0,
         iconRes = R.drawable.soft_drink,
         iconResFilled = R.drawable.soft_drink_filled,
-        description = "Soft drink - equivalent to water",
+        description = "Hydrates, but has a lot of sugar; prefer water day to day.",
         labelResId = R.string.beverage_soft_drink,
         descriptionResId = R.string.beverage_desc_soft_drink
     ),
 
-    // Energy Drink (1.0x)
+    ZERO_SOFT_DRINK(
+        displayName = "Zero Soft Drink",
+        hydrationMultiplier = 1.0,
+        iconRes = R.drawable.soft_drink,
+        iconResFilled = R.drawable.soft_drink_filled,
+        description = "Hydrates without sugar, but water is still the best everyday choice.",
+        labelResId = R.string.beverage_zero_soft_drink,
+        descriptionResId = R.string.beverage_desc_zero_soft_drink
+    ),
+
     ENERGY_DRINK(
         displayName = "Energy Drink",
         hydrationMultiplier = 1.0,
         iconRes = R.drawable.energy_drink,
         iconResFilled = R.drawable.energy_drink_filled,
-        description = "Energy drink - equivalent to water",
+        description = "Hydrates, but has caffeine and often sugar; go easy.",
         labelResId = R.string.beverage_energy_drink,
         descriptionResId = R.string.beverage_desc_energy_drink
     ),
 
-    // Sports Drink (1.1x)
     SPORTS_DRINK(
         displayName = "Sports Drink",
-        hydrationMultiplier = 1.1,
+        hydrationMultiplier = 1.0,
         iconRes = R.drawable.sports_drink,
         iconResFilled = R.drawable.sports_drink_filled,
-        description = "Sports drink - slightly enhanced hydration",
+        description = "Hydrates; has sugar and salt, useful for long exercise.",
         labelResId = R.string.beverage_sports_drink,
         descriptionResId = R.string.beverage_desc_sports_drink
     ),
 
-    // Oral Rehydration Solution (1.5x)
     ORAL_REHYDRATION_SOLUTION(
         displayName = "ORS",
-        hydrationMultiplier = 1.5,
+        hydrationMultiplier = 1.0,
         iconRes = R.drawable.oral_rehydration_solution,
         iconResFilled = R.drawable.oral_rehydration_solution_filled,
-        description = "Oral rehydration solution - superior hydration",
+        description = "Meant for diarrhoea, vomiting or medical advice.",
         labelResId = R.string.beverage_ors,
         descriptionResId = R.string.beverage_desc_ors
     ),
 
-    // Milk (1.5x)
     MILK(
         displayName = "Milk",
-        hydrationMultiplier = 1.5,
+        hydrationMultiplier = 1.0,
         iconRes = R.drawable.milk,
         iconResFilled = R.drawable.milk_filled,
-        description = "Milk - superior hydration",
+        description = "Hydrates and is also food.",
         labelResId = R.string.beverage_milk,
         descriptionResId = R.string.beverage_desc_milk
     ),
 
-    // Fruit Juice (1.3x)
     FRUIT_JUICE(
         displayName = "Fruit Juice",
-        hydrationMultiplier = 1.3,
+        hydrationMultiplier = 1.0,
         iconRes = R.drawable.fruit_juice,
         iconResFilled = R.drawable.fruit_juice_filled,
-        description = "Fruit juice - enhanced hydration",
+        description = "Hydrates, but has a lot of sugar; whole fruit is better.",
         labelResId = R.string.beverage_fruit_juice,
         descriptionResId = R.string.beverage_desc_fruit_juice
+    ),
+
+    COCONUT_WATER(
+        displayName = "Coconut Water",
+        hydrationMultiplier = 1.0,
+        iconRes = R.drawable.fruit_juice,
+        iconResFilled = R.drawable.fruit_juice_filled,
+        description = "Hydrates; in cartons, check for added sugar.",
+        labelResId = R.string.beverage_coconut_water,
+        descriptionResId = R.string.beverage_desc_coconut_water
     );
 
     companion object {
@@ -160,9 +179,9 @@ enum class BeverageType(
                 "MILK_WHOLE", "MILK_SKIM" -> MILK
                 "COFFEE_REGULAR", "COFFEE_DECAF" -> COFFEE
                 "TEA_BLACK", "TEA_GREEN", "TEA_OOLONG", "TEA_HERBAL" -> TEA
-                "SODA_COLA", "SODA_REGULAR", "SODA_CAFFEINE_FREE", "SODA_DIET_COLA", "SODA_DIET", "SODA_ZERO" -> SOFT_DRINK
+                "SODA_COLA", "SODA_REGULAR", "SODA_CAFFEINE_FREE" -> SOFT_DRINK
+                "SODA_DIET_COLA", "SODA_DIET", "SODA_ZERO" -> ZERO_SOFT_DRINK
                 "JUICE_ORANGE", "JUICE_APPLE", "JUICE_FRUIT" -> FRUIT_JUICE
-                "ENERGY_DRINK", "COCONUT_WATER", "FLAVORED_WATER", "SPARKLING_WATER" -> WATER // These are removed, default to water
                 else -> WATER
             }
         }

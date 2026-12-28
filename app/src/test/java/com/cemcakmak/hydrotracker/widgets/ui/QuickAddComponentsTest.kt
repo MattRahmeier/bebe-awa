@@ -49,7 +49,7 @@ class QuickAddComponentsTest {
         )
         val legacyWater = slotCardModel(
             context,
-            WidgetQuickAddSlot(200.0, "COCONUT_WATER", "Glass"),
+            WidgetQuickAddSlot(200.0, "FLAVORED_WATER", "Glass"),
             useDynamicColors = false,
         )
 

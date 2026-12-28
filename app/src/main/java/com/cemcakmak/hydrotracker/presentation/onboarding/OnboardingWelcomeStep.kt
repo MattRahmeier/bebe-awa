@@ -1,10 +1,14 @@
 package com.cemcakmak.hydrotracker.presentation.onboarding
 
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Alarm
+import androidx.compose.material.icons.Icons
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.cemcakmak.hydrotracker.presentation.common.LogoBadge
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -39,28 +43,7 @@ fun WelcomeStep(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // App icon with spring animation
-        Card(
-            shape = MaterialShapes.Cookie12Sided.toShape(),
-            modifier = Modifier
-                .size(120.dp)
-                .scale(logoScale),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.primary
-            )
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.WaterDrop,
-                    contentDescription = stringResource(R.string.cd_water_drop),
-                    tint = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(64.dp)
-                )
-            }
-        }
+        KittenSipping(Modifier.size(200.dp).scale(logoScale))
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -103,7 +86,7 @@ fun WelcomeStep(
         // Features
         Column(modifier = Modifier.fillMaxWidth()) {
             FeatureItem(
-                emoji = "🎯",
+                icon = Icons.Rounded.WaterDrop,
                 title = stringResource(R.string.onboarding_feature_goals_title),
                 description = stringResource(R.string.onboarding_feature_goals_desc),
                 isVisible = isVisible,
@@ -113,7 +96,7 @@ fun WelcomeStep(
             Spacer(modifier = Modifier.height(16.dp))
 
             FeatureItem(
-                emoji = "⏰",
+                icon = Icons.Rounded.Alarm,
                 title = stringResource(R.string.onboarding_feature_reminders_title),
                 description = stringResource(R.string.onboarding_feature_reminders_desc),
                 isVisible = isVisible,
@@ -123,7 +106,7 @@ fun WelcomeStep(
             Spacer(modifier = Modifier.height(16.dp))
 
             FeatureItem(
-                emoji = "📊",
+                icon = Icons.Rounded.BarChart,
                 title = stringResource(R.string.onboarding_feature_progress_title),
                 description = stringResource(R.string.onboarding_feature_progress_desc),
                 isVisible = isVisible,
@@ -178,7 +161,7 @@ fun WelcomeStepPreview() {
 @Composable
 fun FeatureItemPreview() {
     FeatureItem(
-        emoji = "🎯",
+        icon = Icons.Rounded.WaterDrop,
         title = "Personalized Goals",
         description = "Based on scientific research and your profile",
         isVisible = true,
@@ -189,7 +172,7 @@ fun FeatureItemPreview() {
 
 @Composable
 private fun FeatureItem(
-    emoji: String,
+    icon: ImageVector,
     title: String,
     description: String,
     isVisible: Boolean = true,
@@ -209,10 +192,7 @@ private fun FeatureItem(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = emoji,
-                style = MaterialTheme.typography.headlineMedium
-            )
+            LogoBadge(icon)
 
             Spacer(modifier = Modifier.width(16.dp))
 

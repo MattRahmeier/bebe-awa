@@ -20,15 +20,25 @@
 
 package com.cemcakmak.hydrotracker.presentation.settings
 
+import androidx.compose.material3.TextButton
+import android.provider.AlarmClock
+import androidx.annotation.StringRes
 import android.app.Activity
 import android.app.Application
+import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.text.format.DateFormat
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.ManagedActivityResultLauncher
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterExitState
@@ -45,6 +55,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
@@ -64,6 +76,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
@@ -73,6 +86,8 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -98,6 +113,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -130,6 +146,9 @@ import com.cemcakmak.hydrotracker.data.models.ReminderStyle
 import com.cemcakmak.hydrotracker.data.models.ThemePreferences
 import com.cemcakmak.hydrotracker.data.models.UserProfile
 import com.cemcakmak.hydrotracker.data.update.UpdateRepository
+import com.cemcakmak.hydrotracker.memes.MemeSettingsSection
+import com.cemcakmak.hydrotracker.notifications.ClockAlarms
+import com.cemcakmak.hydrotracker.notifications.HydroNotificationReceiver
 import com.cemcakmak.hydrotracker.notifications.BatteryOptimisationManager
 import com.cemcakmak.hydrotracker.notifications.HydroNotificationScheduler
 import com.cemcakmak.hydrotracker.notifications.NotificationContentProvider
@@ -141,6 +160,7 @@ import com.cemcakmak.hydrotracker.utils.DateTimeFormatters
 import com.cemcakmak.hydrotracker.utils.WaterCalculator
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import java.time.LocalTime
 import java.util.Locale
 
 private const val URL_DO_NOT_KILL_MY_APP = "https://dontkillmyapp.com"
@@ -207,6 +227,35 @@ fun NotificationsScreen(
         mutableStateOf(isPreview || BatteryOptimisationManager.isIgnoringBatteryOptimisations(context))
     }
 
+    var canUseFullScreen by remember { mutableStateOf(isPreview || canUseFullScreenIntent(context)) }
+
+    // A granted permission means she wants reminders. A refusal that Android no longer asks
+    // about can only be undone in the system settings, so go there.
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            userProfile?.let {
+                val updated = it.copy(notificationsEnabled = true)
+                onUserProfileUpdate(updated)
+                HydroNotificationScheduler.startNotifications(context, updated)
+            }
+        } else {
+            openSettings(
+                context,
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+            )
+        }
+        refreshTrigger++
+    }
+    val requestNotificationPermission = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            notificationPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+    val needsFullScreenPermission = userProfile?.fullScreenAlarm == true && !canUseFullScreen
+
     // Hard permissions only — battery exemption is a recommendation and must
     // not block enabling reminders (see the reminders toggle below)
     val allPermissionsGranted = hasNotificationPermission && hasExactAlarmPermission
@@ -246,6 +295,7 @@ fun NotificationsScreen(
             hasNotificationPermission = NotificationPermissionManager.hasNotificationPermission(context)
             hasExactAlarmPermission = NotificationPermissionManager.hasExactAlarmPermission(context)
             isBatteryExempt = BatteryOptimisationManager.isIgnoringBatteryOptimisations(context)
+            canUseFullScreen = canUseFullScreenIntent(context)
             updateRepository?.refreshLiveUpdatesSystemAllowed()
         }
     }
@@ -277,7 +327,7 @@ fun NotificationsScreen(
                 }
 
                 // Permission status banner
-                if (!allPermissionsGranted || !isBatteryExempt ||
+                if (!allPermissionsGranted || !isBatteryExempt || needsFullScreenPermission ||
                     (liveUpdatesSupported && !liveUpdatesSystemAllowed)
                 ) {
                     PermissionStatusBanner(
@@ -286,7 +336,19 @@ fun NotificationsScreen(
                         isBatteryExempt = isBatteryExempt,
                         liveUpdatesSupported = liveUpdatesSupported,
                         liveUpdatesSystemAllowed = liveUpdatesSystemAllowed,
-                        onRequestNotificationPermission = onRequestNotificationPermission,
+                        needsFullScreenPermission = needsFullScreenPermission,
+                        onRequestNotificationPermission = requestNotificationPermission,
+                        onRequestFullScreenPermission = {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                                openSettings(
+                                    context,
+                                    Intent(
+                                        Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                                        "package:${context.packageName}".toUri()
+                                    )
+                                )
+                            }
+                        },
                         onRequestExactAlarmPermission = {
                             NotificationPermissionManager.requestExactAlarmPermission(context)
                         },
@@ -368,7 +430,7 @@ fun NotificationsScreen(
                                                 // Request the missing permissions first; the toggle
                                                 // stays off until they have been granted
                                                 if (!hasNotificationPermission) {
-                                                    onRequestNotificationPermission()
+                                                    requestNotificationPermission()
                                                 }
                                                 if (!hasExactAlarmPermission) {
                                                     NotificationPermissionManager.requestExactAlarmPermission(context)
@@ -479,6 +541,58 @@ fun NotificationsScreen(
                         }
                     }
 
+                    Column {
+                        SettingsSectionHeader(stringResource(R.string.alert_header))
+                        Spacer(Modifier.height(12.dp))
+                        AlertSwitch(0, R.string.alert_sound_title, R.string.alert_sound_desc, userProfile.alertWithSound) {
+                            onUserProfileUpdate(userProfile.copy(alertWithSound = it))
+                        }
+                        AlertSwitch(1, R.string.alert_vibrate_title, R.string.alert_vibrate_desc, userProfile.alertVibrate) {
+                            onUserProfileUpdate(userProfile.copy(alertVibrate = it))
+                        }
+                        AlertSwitch(2, R.string.alarm_fullscreen_title, R.string.alarm_fullscreen_desc, userProfile.fullScreenAlarm) {
+                            onUserProfileUpdate(userProfile.copy(fullScreenAlarm = it))
+                        }
+                        SettingsGroupCard(
+                            index = 3,
+                            size = ALERT_ROWS,
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                                if (hasNotificationPermission) {
+                                    context.sendBroadcast(
+                                        Intent(context, HydroNotificationReceiver::class.java)
+                                            .setAction(HydroNotificationReceiver.ACTION_TEST)
+                                    )
+                                } else {
+                                    requestNotificationPermission()
+                                }
+                            }
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 16.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.alarm_test),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = stringResource(R.string.alarm_test_hint),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+
+                    ClockAlarmsSection(
+                        wakeUpTime = userProfile.wakeUpTime,
+                        sleepTime = userProfile.sleepTime,
+                        themePreferences = themePreferences
+                    )
+
                     // Reminder style
                     ReminderStyleSection(
                         currentStyle = userProfile.reminderStyle,
@@ -532,6 +646,8 @@ fun NotificationsScreen(
                             onNavigateToReminderInterval()
                         }
                     )
+
+                    MemeSettingsSection()
                 }
             }
         }
@@ -853,7 +969,21 @@ private fun LiveUpdatesSettingsSection(
     }
 }
 
-private enum class MissingPermission { NOTIFICATION, EXACT_ALARM, BATTERY_OPTIMISATION, LIVE_UPDATES }
+private enum class MissingPermission { NOTIFICATION, FULL_SCREEN, EXACT_ALARM, BATTERY_OPTIMISATION, LIVE_UPDATES }
+
+private fun canUseFullScreenIntent(context: Context): Boolean =
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
+        context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
+
+private fun openSettings(context: Context, intent: Intent) {
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        context.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
+        )
+    }
+}
 
 @Composable
 private fun PermissionStatusBanner(
@@ -862,7 +992,9 @@ private fun PermissionStatusBanner(
     isBatteryExempt: Boolean,
     liveUpdatesSupported: Boolean,
     liveUpdatesSystemAllowed: Boolean,
+    needsFullScreenPermission: Boolean,
     onRequestNotificationPermission: () -> Unit,
+    onRequestFullScreenPermission: () -> Unit,
     onRequestExactAlarmPermission: () -> Unit,
     onRequestBatteryOptimisation: () -> Unit,
     onOpenLiveUpdatesSettings: () -> Unit
@@ -870,6 +1002,7 @@ private fun PermissionStatusBanner(
     // Collected in display order so the group shapes adapt to 1–3 cards
     val missing = buildList {
         if (!hasNotificationPermission) add(MissingPermission.NOTIFICATION)
+        if (needsFullScreenPermission) add(MissingPermission.FULL_SCREEN)
         if (!hasExactAlarmPermission) add(MissingPermission.EXACT_ALARM)
         if (!isBatteryExempt) add(MissingPermission.BATTERY_OPTIMISATION)
         if (liveUpdatesSupported && !liveUpdatesSystemAllowed) add(MissingPermission.LIVE_UPDATES)
@@ -890,6 +1023,13 @@ private fun PermissionStatusBanner(
                             title = stringResource(R.string.notif_permission_title),
                             description = stringResource(R.string.notif_permission_desc),
                             onAction = onRequestNotificationPermission
+                        )
+                        MissingPermission.FULL_SCREEN -> MissingPermissionRow(
+                            icon = ImageVector.vectorResource(R.drawable.notifications_filled),
+                            tint = MaterialTheme.colorScheme.error,
+                            title = stringResource(R.string.alarm_fsi_permission_title),
+                            description = stringResource(R.string.alarm_fsi_permission_desc),
+                            onAction = onRequestFullScreenPermission
                         )
                         MissingPermission.EXACT_ALARM -> MissingPermissionRow(
                             icon = ImageVector.vectorResource(R.drawable.schedule_filled),
@@ -973,6 +1113,155 @@ private fun openUrl(context: Context) {
         context.startActivity(Intent(Intent.ACTION_VIEW, URL_DO_NOT_KILL_MY_APP.toUri()))
     } catch (_: ActivityNotFoundException) {
         Toast.makeText(context, context.getString(R.string.toast_no_app_to_open_link), Toast.LENGTH_SHORT).show()
+    }
+}
+
+/**
+ * Alarms in the phone's own Clock app: a safety net that does not depend on this app.
+ * The intents are sent one at a time, each after the previous one returns, because several
+ * in a row can be dropped.
+ */
+@Composable
+private fun ClockAlarmsSection(
+    wakeUpTime: String,
+    sleepTime: String,
+    themePreferences: ThemePreferences
+) {
+    val context = LocalContext.current
+    var count by rememberSaveable { mutableIntStateOf(6) }
+    // Times as minutes of the day.
+    var times by rememberSaveable(wakeUpTime, sleepTime, count) {
+        mutableStateOf(
+            ArrayList(
+                runCatching {
+                    ClockAlarms.spread(LocalTime.parse(wakeUpTime), LocalTime.parse(sleepTime), count)
+                }.getOrDefault(emptyList()).map { it.hour * 60 + it.minute }
+            )
+        )
+    }
+    var editing by remember { mutableStateOf<Int?>(null) }
+    var queue by rememberSaveable { mutableStateOf(ArrayList<Int>()) }
+
+    fun label(minutes: Int) = String.format(Locale.ROOT, "%02d:%02d", minutes / 60, minutes % 60)
+    fun toast(message: Int) = Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+
+    var launcher: ManagedActivityResultLauncher<Intent, ActivityResult>? = null
+    fun sendNext() {
+        val minutes = queue.firstOrNull() ?: return
+        queue = ArrayList(queue.drop(1))
+        try {
+            launcher?.launch(
+                ClockAlarms.setAlarmIntent(LocalTime.of(minutes / 60, minutes % 60), "Bebe awa")
+            )
+        } catch (_: ActivityNotFoundException) {
+            queue = ArrayList()
+            toast(R.string.clock_alarms_missing)
+        } catch (_: SecurityException) {
+            queue = ArrayList()
+            toast(R.string.clock_alarms_missing)
+        }
+    }
+    launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (queue.isEmpty()) toast(R.string.clock_alarms_done) else sendNext()
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        SettingsSectionHeader(stringResource(R.string.clock_alarms_header))
+
+        Column {
+            SettingsGroupCard(index = 0, size = times.size + 1) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.clock_alarms_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = stringResource(R.string.clock_alarms_count),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        (4..8).forEach { option ->
+                            FilterChip(
+                                selected = count == option,
+                                onClick = { count = option },
+                                label = { Text(option.toString()) }
+                            )
+                        }
+                    }
+                }
+            }
+            times.forEachIndexed { index, minutes ->
+                SettingsGroupCard(index = index + 1, size = times.size + 1, onClick = { editing = index }) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = DateTimeFormatters.formatTimeString(
+                                context, label(minutes), themePreferences.timeFormat
+                            ),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(onClick = { times = ArrayList(times.filterIndexed { i, _ -> i != index }) }) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = stringResource(R.string.clock_alarms_remove)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        Button(
+            onClick = {
+                queue = ArrayList(times)
+                sendNext()
+            },
+            enabled = times.isNotEmpty(),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(stringResource(R.string.clock_alarms_create))
+        }
+        TextButton(
+            onClick = {
+                runCatching { context.startActivity(Intent(AlarmClock.ACTION_SHOW_ALARMS)) }
+                    .onFailure { toast(R.string.clock_alarms_missing) }
+            },
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+        ) {
+            Text(stringResource(R.string.clock_alarms_open))
+        }
+        Text(
+            text = stringResource(R.string.clock_alarms_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+
+    editing?.let { index ->
+        TimePickerBottomSheet(
+            title = stringResource(R.string.clock_alarms_header),
+            initialTime = label(times.getOrElse(index) { 0 }),
+            onConfirm = { newTime ->
+                val (hour, minute) = newTime.split(":").map { it.toInt() }
+                times = ArrayList(times.mapIndexed { i, old -> if (i == index) hour * 60 + minute else old })
+                editing = null
+            },
+            onDismiss = { editing = null }
+        )
     }
 }
 
@@ -1605,6 +1894,40 @@ fun SleepTimePickerPreview() {
                     onDismiss = {}
                 )
             }
+        }
+    }
+}
+
+private const val ALERT_ROWS = 4
+
+@Composable
+private fun AlertSwitch(
+    index: Int,
+    @StringRes title: Int,
+    @StringRes description: Int,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit
+) {
+    val haptics = LocalHapticFeedback.current
+    SettingsGroupCard(index = index, size = ALERT_ROWS) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(stringResource(title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                Text(stringResource(description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(
+                checked = checked,
+                onCheckedChange = {
+                    haptics.performHapticFeedback(if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff)
+                    onChange(it)
+                }
+            )
         }
     }
 }

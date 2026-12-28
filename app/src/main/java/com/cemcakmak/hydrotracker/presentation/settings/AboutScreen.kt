@@ -63,6 +63,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.cemcakmak.hydrotracker.data.update.UpdateStatus
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -148,6 +149,12 @@ fun AboutScreen(
         openDoc = doc
     }
 
+    val sourcesFile = when (LocalConfiguration.current.locales[0].language) {
+        "pt" -> "sources-pt.md"
+        "es" -> "sources-es.md"
+        else -> "sources.md"
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Box(modifier = Modifier.fillMaxSize().blur(blur)) {
             SettingsDetailScaffold(
@@ -221,7 +228,7 @@ fun AboutScreen(
                             icon = ImageVector.vectorResource(R.drawable.science_filled),
                             title = stringResource(R.string.about_sources),
                             description = stringResource(R.string.about_sources_desc),
-                            onClick = { openSheet(DocSheet(R.string.about_sources, "sources.md")) }
+                            onClick = { openSheet(DocSheet(R.string.about_sources, sourcesFile)) }
                         )
                         AboutRow(
                             index = 2,

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drink_filling">Hidratando…</string>
+    <string name="drink_filled">¡Listo!</string>
+    <string name="drink_amount_added">+%1$s</string>
+    <string name="drink_goal_percent">%1$d%% de tu meta</string>
+    <string name="drink_continue">Continuar</string>
+    <string name="drink_next_tip">Ver otro consejo</string>
+    <string name="drink_scene_description">%1$s llenándose de agua, %2$d%% de tu meta</string>
+    <string name="drink_vessel_glass">Vaso</string>
+    <string name="drink_vessel_bottle">Botella deportiva</string>
+    <string name="drink_vessel_gallon">Garrafón de agua</string>
+    <string name="drink_vessel_mug">Taza</string>
+    <string name="drink_vessel_carafe">Jarra</string>
+
+    <string-array name="drink_tips_silly">
+        <item>¿Sabías que beber agua refresca?</item>
+        <item>¿Sabías que beber agua quita la sed?</item>
+        <item>Para beber el agua, inclina el vaso hacia la boca.</item>
+        <item>Un vaso lleno tiene más agua que uno vacío.</item>
+        <item>El agua es compatible con la mayoría de los vasos.</item>
+        <item>Consejo experto: el agua va por dentro de la botella.</item>
+        <item>Una botella abierta es mucho más fácil de beber.</item>
+        <item>El agua de hoy está tan mojada como la de ayer.</item>
+        <item>El agua no tiene pantalla de carga. Solo este vaso.</item>
+        <item>Tener un vaso cerca ayuda a acordarse.</item>
+        <item>El hielo es agua tomando un descanso.</item>
+        <item>Este traguito se guardó con éxito.</item>
+        <item>¡Logro desbloqueado: bebiste agua!</item>
+        <item>Tus plantitas estarían orgullosas de ti.</item>
+        <item>Aviso: este juego contiene agua.</item>
+        <item>No se desperdició ni una gota al cargar esta pantalla.</item>
+        <item>El agua combina con el desayuno, el almuerzo, la cena y contigo.</item>
+        <item>La botellita no se bebe sola.</item>
+        <item>Giro inesperado: era agua todo el tiempo.</item>
+        <item>Eres la protagonista, y las protagonistas beben agua.</item>
+        <item>Agua: ahora disponible en versión líquida.</item>
+        <item>Traguito a traguito se llega a la meta.</item>
+        <item>Alguien que te quiere desea que bebas agua.</item>
+        <item>Puedes leer este consejo mientras das otro traguito.</item>
+        <item>El agua no pide contraseña. Solo hay que beberla.</item>
+        <item>Buena jugada. El agua lo aprueba.</item>
+    </string-array>
+
+    <string-array name="drink_tips_facts">
+        <item>El agua cubre cerca del 71% de la superficie de la Tierra.</item>
+        <item>Solo cerca del 2,5% del agua de la Tierra es dulce.</item>
+        <item>El agua alcanza su mayor densidad cerca de los 4 °C.</item>
+        <item>El hielo flota porque es menos denso que el agua líquida.</item>
+        <item>El agua es la única sustancia común que se encuentra naturalmente como sólido, líquido y gas.</item>
+        <item>El agua pura tiene un ligero color azulado.</item>
+        <item>Los insectos zapateros caminan sobre el agua gracias a la tensión superficial y a sus patas que repelen el agua.</item>
+        <item>El sonido viaja más de cuatro veces más rápido en el agua que en el aire.</item>
+        <item>El agua necesita mucha energía para calentarse, por eso se calienta y se enfría despacio.</item>
+        <item>El agua disuelve tantas cosas que la llaman el disolvente universal.</item>
+        <item>El cuerpo gelatinoso de una medusa es cerca de 95% agua.</item>
+        <item>En promedio, más de la mitad del cuerpo de un adulto es agua.</item>
+        <item>El Amazonas es el río más caudaloso del mundo.</item>
+        <item>El lago Baikal, en Siberia, es el lago más profundo del mundo.</item>
+        <item>El lago Baikal guarda cerca de una quinta parte del agua dulce superficial del planeta.</item>
+        <item>Si el Everest estuviera en el punto más hondo de la Fosa de las Marianas, su cima seguiría a más de 2 km bajo el agua.</item>
+        <item>El waterpolo fue uno de los primeros deportes de equipo de los Juegos Olímpicos modernos, en 1900.</item>
+        <item>El waterpolo femenino es olímpico desde el año 2000.</item>
+        <item>La natación artística se llamaba nado sincronizado hasta 2017.</item>
+        <item>Los hombres compitieron por primera vez en natación artística olímpica en 2024.</item>
+        <item>El surf debutó en los Juegos Olímpicos en 2021, y el brasileño Ítalo Ferreira ganó el primer oro masculino.</item>
+        <item>El esquí acuático lo inventó en 1922 Ralph Samuelson, que usó una cuerda de tender ropa para que lo remolcaran.</item>
+        <item>El hockey subacuático se inventó en Inglaterra en 1954 y se llamaba Octopush.</item>
+        <item>Las nutrias marinas a veces duermen tomadas de las patitas para no separarse.</item>
+        <item>Las nutrias marinas usan piedras para abrir conchas.</item>
+        <item>Los tardígrados, los diminutos \"osos de agua\", pueden sobrevivir a la desecación.</item>
+    </string-array>
+    <string name="drink_music_invite">¿Qué tal un sonido para hidratar el alma?</string>
+</resources>

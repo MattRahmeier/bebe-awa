@@ -1,11 +1,11 @@
 package com.cemcakmak.hydrotracker.presentation.common.sheets
 
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -533,7 +533,7 @@ private fun BeverageFormFields(
             val selected = option.key == iconKey
             Surface(
                 onClick = { onIconKeyChange(option.key) },
-                shape = CircleShape,
+                shape = LogoShape,
                 color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
                 border = if (selected) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
                 modifier = Modifier.size(48.dp)

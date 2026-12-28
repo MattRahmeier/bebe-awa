@@ -20,6 +20,10 @@
 
 package com.cemcakmak.hydrotracker.presentation.home
 
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
@@ -102,6 +106,13 @@ import com.cemcakmak.hydrotracker.presentation.common.celebration.GoalCelebratio
 import com.cemcakmak.hydrotracker.presentation.common.celebration.GoalCelebrationRequest
 import com.cemcakmak.hydrotracker.presentation.common.celebration.shouldCelebrateGoal
 import com.cemcakmak.hydrotracker.presentation.common.toOption
+import com.cemcakmak.hydrotracker.presentation.drink.DrinkScene
+import com.cemcakmak.hydrotracker.ui.theme.LocalAero
+import com.cemcakmak.hydrotracker.ui.theme.aeroGloss
+import com.cemcakmak.hydrotracker.ui.theme.homeBackground
+import com.cemcakmak.hydrotracker.widgets.nextReminderLine
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.cemcakmak.hydrotracker.presentation.common.DailyEntriesSection
 import com.cemcakmak.hydrotracker.presentation.common.dialogs.CustomWaterDialog
 import com.cemcakmak.hydrotracker.presentation.common.dialogs.EditWaterDialog
@@ -132,7 +143,6 @@ import com.cemcakmak.hydrotracker.presentation.common.EntryAnimationDefaults
 import com.cemcakmak.hydrotracker.presentation.common.shapes.PillShape
 import com.cemcakmak.hydrotracker.presentation.common.shapes.SquircleShape
 import com.cemcakmak.hydrotracker.presentation.common.shouldUseTwoPaneLayout
-import com.cemcakmak.hydrotracker.presentation.common.timeBasedGreeting
 import com.cemcakmak.hydrotracker.ui.theme.extendedColorScheme
 import kotlinx.coroutines.delay
 import java.time.Instant
@@ -174,7 +184,11 @@ fun HomeScreen(
     var activeGoalCelebrationUsesFullMotion by remember { mutableStateOf(true) }
     var nextGoalCelebrationEventId by remember { mutableIntStateOf(0) }
     val isGoalAchieved = todayProgress?.isGoalAchieved
-    LaunchedEffect(isGoalAchieved) {
+    // Set from the tap until the drink scene closes, so the goal celebration waits its turn.
+    var drinkInProgress by remember { mutableStateOf(false) }
+    var drinkScene by remember { mutableStateOf<DrinkSceneRequest?>(null) }
+    LaunchedEffect(isGoalAchieved, drinkInProgress) {
+        if (drinkInProgress) return@LaunchedEffect
         val wasGoalAchieved = previousGoalAchieved
         val progress = todayProgress
         if (isGoalAchieved == null) return@LaunchedEffect
@@ -209,7 +223,7 @@ fun HomeScreen(
             firstIntakeTime = null,
             lastIntakeTime = null,
             isGoalAchieved = false,
-            remainingAmount = userProfile.dailyWaterGoal
+            remainingAmount = userProfile.goalToday
         )
     )
 
@@ -258,6 +272,9 @@ fun HomeScreen(
 
     // Function to add water intake to database
     fun addWaterIntake(amount: Double, containerName: String) {
+        val before = todayProgress
+        val beverage = selectedBeverage
+        drinkInProgress = true
         coroutineScope.launch {
             val containerPreset = presets.find { it.name == containerName }
                 ?: ContainerPreset.getDefaultPresets().find { it.name == containerName }
@@ -271,14 +288,25 @@ fun HomeScreen(
             val result = waterIntakeRepository.addWaterIntake(
                 amount = amount,
                 containerPreset = containerPreset,
-                beverageKey = selectedBeverage.storageKey,
-                beverageMultiplier = selectedBeverage.storedMultiplier
+                beverageKey = beverage.storageKey,
+                beverageMultiplier = beverage.storedMultiplier
             )
 
             result.onSuccess {
+                if (before != null) {
+                    val after = before.currentIntake + amount * beverage.hydrationMultiplier
+                    drinkScene = DrinkSceneRequest(
+                        amountMl = amount,
+                        progressBefore = before.progress,
+                        progressAfter = (after / before.dailyGoal).toFloat().coerceIn(0f, 1f)
+                    )
+                } else {
+                    drinkInProgress = false
+                }
                 // Reschedule the next reminder using a dynamically calculated interval.
                 HydroNotificationScheduler.onWaterEntryAdded(context, userProfile)
             }.onFailure { error ->
+                drinkInProgress = false
                 Toast.makeText(
                     context,
                     addFailedMessageTemplate.format(error.message ?: ""),
@@ -419,10 +447,23 @@ fun HomeScreen(
 
     // Animate the progress value
     val animatedProgress by animateFloatAsState(
-        targetValue = todayProgress?.progress ?: 0f,
-        animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+        // The drink scene covers this glass, so its water rises once the scene closes.
+        targetValue = drinkScene?.progressBefore ?: todayProgress?.progress ?: 0f,
+        animationSpec = tween(durationMillis = 1800),
         label = "progress_animation"
     )
+
+    // Re-read on a slow tick: the alarm is rescheduled in the background after each drink.
+    var reminderLine by remember { mutableStateOf("") }
+    LaunchedEffect(todayProgress, todayStatistics, userProfile, themePreferences.timeFormat) {
+        while (true) {
+            reminderLine = nextReminderLine(
+                context, userProfile, todayProgress?.isGoalAchieved == true,
+                themePreferences.timeFormat, todayStatistics.lastIntakeTime, countdown = true
+            )
+            delay(5_000.milliseconds)
+        }
+    }
 
     val edgeEffectStyle = themePreferences.edgeEffect.let {
         if (it == EdgeEffect.BLURRED && Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
@@ -456,6 +497,7 @@ fun HomeScreen(
             todayStatistics = todayStatistics,
             animatedProgress = animatedProgress,
             isSuspended = isSuspended,
+            reminderLine = reminderLine,
             activeGoalCelebration = activeGoalCelebration,
             activeGoalCelebrationUsesFullMotion = activeGoalCelebrationUsesFullMotion,
             onCelebrationFinished = { celebration ->
@@ -507,7 +549,12 @@ fun HomeScreen(
         )
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    val aero = LocalAero.current
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(if (aero) Modifier.homeBackground() else Modifier)
+    ) {
         if (useTwoPaneLayout) {
             AdaptiveHomeLayout(
                 windowAdaptiveInfo = windowAdaptiveInfo,
@@ -518,7 +565,7 @@ fun HomeScreen(
                         if (edgeEffectStyle == EdgeEffect.BLURRED) {
                             Modifier
                                 .backdropSource(backdropState)
-                                .background(MaterialTheme.colorScheme.background)
+                                .homeBackground()
                         } else {
                             Modifier
                         }
@@ -526,7 +573,7 @@ fun HomeScreen(
                 progressPane = {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
-                        color = MaterialTheme.colorScheme.background
+                        color = if (aero) Color.Transparent else MaterialTheme.colorScheme.background
                     ) {
                         HomeRefreshContainer(
                             state = pullToRefreshState,
@@ -545,7 +592,7 @@ fun HomeScreen(
                                 quickAddContent(Modifier.padding(top = 24.dp))
                                 Spacer(
                                     modifier = Modifier.height(
-                                        paddingValues.calculateBottomPadding() + 24.dp
+                                        paddingValues.calculateBottomPadding() + DISCLAIMER_SPACE
                                     )
                                 )
                             }
@@ -555,7 +602,7 @@ fun HomeScreen(
                 recentEntriesPane = {
                     Surface(
                         modifier = Modifier.fillMaxSize(),
-                        color = MaterialTheme.colorScheme.surface,
+                        color = if (aero) Color.Transparent else MaterialTheme.colorScheme.surface,
                         tonalElevation = 0.dp
                     ) {
                         Column(
@@ -593,7 +640,7 @@ fun HomeScreen(
                             if (edgeEffectStyle == EdgeEffect.BLURRED) {
                                 Modifier
                                     .backdropSource(backdropState)
-                                    .background(MaterialTheme.colorScheme.background)
+                                    .homeBackground()
                             } else {
                                 Modifier
                             }
@@ -608,17 +655,23 @@ fun HomeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .fillMaxHeight()
-                            .padding(top = 24.dp),
+                            .padding(top = 8.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.surfaceContainer
                         ),
                         shape = MaterialTheme.shapes.extraLargeIncreased
                     ) {
-                        quickAddContent(Modifier)
-                        recentEntriesContent(false, entryTonalElevation)
+                        Column(Modifier.fillMaxWidth().aeroGloss()) {
+                            quickAddContent(Modifier)
+                            recentEntriesContent(false, entryTonalElevation)
+                        }
                     }
 
-                    Spacer(modifier = Modifier.height(paddingValues.calculateBottomPadding()))
+                    Spacer(
+                        modifier = Modifier.height(
+                            paddingValues.calculateBottomPadding() + DISCLAIMER_SPACE
+                        )
+                    )
                 }
             }
         }
@@ -628,6 +681,38 @@ fun HomeScreen(
             backdropState = backdropState,
             modifier = Modifier.align(Alignment.TopCenter)
         )
+
+        // End padding keeps it clear of the add button.
+        HomeDisclaimer(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(
+                    start = 8.dp,
+                    end = 96.dp,
+                    bottom = paddingValues.calculateBottomPadding() + 4.dp
+                )
+        )
+    }
+
+    drinkScene?.let { scene ->
+        val close = {
+            drinkScene = null
+            drinkInProgress = false
+        }
+        Dialog(
+            onDismissRequest = close,
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                decorFitsSystemWindows = false
+            )
+        ) {
+            DrinkScene(
+                amountMl = scene.amountMl,
+                progressBefore = scene.progressBefore,
+                progressAfter = scene.progressAfter,
+                onDismiss = close
+            )
+        }
     }
 
     // Custom Water Entry Dialogue
@@ -724,6 +809,15 @@ fun HomeScreen(
     }
 }
 
+private data class DrinkSceneRequest(
+    val amountMl: Double,
+    val progressBefore: Float,
+    val progressAfter: Float
+)
+
+/** Room under the scrolling content for the pinned disclaimer. */
+private val DISCLAIMER_SPACE = 56.dp
+
 @Composable
 private fun DailyProgressSection(
     modifier: Modifier = Modifier,
@@ -733,6 +827,7 @@ private fun DailyProgressSection(
     todayStatistics: TodayStatistics,
     animatedProgress: Float,
     isSuspended: Boolean,
+    reminderLine: String,
     activeGoalCelebration: GoalCelebrationRequest?,
     activeGoalCelebrationUsesFullMotion: Boolean,
     onCelebrationFinished: (GoalCelebrationRequest) -> Unit,
@@ -751,24 +846,7 @@ private fun DailyProgressSection(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Text(
-                modifier = Modifier.fillMaxWidth(),
-                text = timeBasedGreeting() + " " + userProfile.name,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodyMedium
-            )
-            Text(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.home_label_daily_progress),
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.displaySmallEmphasized
-            )
-        }
+        HomeHeader(userProfile)
 
         val fadeSpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
         val scaleSpec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
@@ -797,8 +875,12 @@ private fun DailyProgressSection(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    if (todayProgress != null) {
-                        Row(verticalAlignment = Alignment.Bottom) {
+                    // Same distance to the text above and below; the parent already adds 16 dp on both sides.
+                    WaterGlass(
+                        progress = { animatedProgress },
+                        modifier = Modifier.padding(top = 16.dp, bottom = 20.dp)
+                    ) {
+                        if (todayProgress != null) {
                             AnimatedNumber(
                                 targetValue = todayProgress.currentIntake,
                                 formatValue = { value ->
@@ -808,56 +890,49 @@ private fun DailyProgressSection(
                                         userProfile.volumeUnit
                                     )
                                 },
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = MaterialTheme.typography.displaySmallEmphasized,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 animateEntry = false,
                                 hapticsEnabled = true
                             )
                             Text(
-                                text = " / ${VolumeUnitConverter.format(
-                                    context,
-                                    todayProgress.dailyGoal,
-                                    userProfile.volumeUnit
-                                )}",
-                                style = MaterialTheme.typography.headlineMedium,
+                                text = stringResource(
+                                    R.string.home_glass_goal,
+                                    VolumeUnitConverter.format(
+                                        context,
+                                        todayProgress.dailyGoal,
+                                        userProfile.volumeUnit
+                                    )
+                                ),
+                                style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
+                            Text(
+                                text = if (todayProgress.isGoalAchieved) {
+                                    stringResource(R.string.widget_goal_reached)
+                                } else {
+                                    stringResource(
+                                        R.string.home_glass_left,
+                                        VolumeUnitConverter.format(
+                                            context,
+                                            todayProgress.remainingAmount,
+                                            userProfile.volumeUnit
+                                        )
+                                    )
+                                },
+                                style = MaterialTheme.typography.titleLargeEmphasized,
+                                textAlign = TextAlign.Center,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        } else {
+                            CircularWavyProgressIndicator(modifier = Modifier.size(32.dp))
                         }
-                    } else {
-                        CircularWavyProgressIndicator(
-                            modifier = Modifier.size(32.dp),
-                            color = MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.primaryContainer,
-                            stroke = WavyProgressIndicatorDefaults.circularIndicatorStroke,
-                            gapSize = WavyProgressIndicatorDefaults.CircularIndicatorTrackGapSize
-                        )
                     }
 
-                    LinearWavyProgressIndicator(
-                        modifier = Modifier
-                            .fillMaxWidth(0.5f)
-                            .scale(scaleX = 2f, scaleY = 2f)
-                            .padding(vertical = 16.dp),
-                        progress = { animatedProgress },
-                        color = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.primaryContainer,
-                        stroke = WavyProgressIndicatorDefaults.linearIndicatorStroke,
-                        trackStroke = WavyProgressIndicatorDefaults.linearTrackStroke,
-                        gapSize = WavyProgressIndicatorDefaults.LinearIndicatorTrackGapSize,
-                        amplitude = WavyProgressIndicatorDefaults.indicatorAmplitude,
-                        wavelength = WavyProgressIndicatorDefaults.LinearIndeterminateWavelength,
-                        waveSpeed = WavyProgressIndicatorDefaults.LinearIndeterminateWavelength
-                    )
-
-                    Text(
-                        text = getMotivationalMessage(
-                            todayProgress?.progress ?: 0f,
-                            userProfile,
-                            todayProgress?.isGoalAchieved ?: false
-                        ),
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    // Paused reminders already have their own chip below.
+                    if (reminderLine.isNotEmpty() && !isSuspended) {
+                        NextBreakCard(reminderLine)
+                    }
 
                     if (todayStatistics.entryCount > 0) {
                         Row(
@@ -921,6 +996,30 @@ private fun DailyProgressSection(
                         SuspendedReminderIndicator(modifier = Modifier.padding(top = 8.dp))
                     }
                 }
+            }
+        }
+    }
+}
+
+/** [line] is a title, optionally followed by a second line with the time and the countdown. */
+@Composable
+private fun NextBreakCard(line: String) {
+    val title = line.substringBefore('\n')
+    val time = line.substringAfter('\n', "")
+    Surface(
+        shape = LogoShape,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(ImageVector.vectorResource(R.drawable.alarm_on_filled), contentDescription = null)
+            Column {
+                Text(title, style = if (time.isEmpty()) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge)
+                if (time.isNotEmpty()) Text(time, style = MaterialTheme.typography.titleLargeEmphasized)
             }
         }
     }
@@ -1182,6 +1281,7 @@ fun CarouselWaterCard(
         modifier = modifier
             .clip(SquircleShape())
             .background(containerColor)
+            .aeroGloss()
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongPress
@@ -1267,6 +1367,7 @@ fun AddContainerCard(
         modifier = modifier
             .clip(SquircleShape())
             .background(containerColor)
+            .aeroGloss()
             .clickable { onClick() },
         contentAlignment = Alignment.Center,
     ) {
@@ -1458,7 +1559,11 @@ private fun EffectiveHydrationCardContent(
                     modifier = Modifier.size(18.dp)
                 )
 
-                AnimatedNumber(
+                // Presets always count 100%, so say what the drink is good for instead.
+                if (safeSelected.hasDescriptionRes) Text(
+                    text = stringResource(safeSelected.descriptionResId),
+                    style = MaterialTheme.typography.bodyMedium
+                ) else AnimatedNumber(
                     targetValue = (safeSelected.hydrationMultiplier * 100),
                     formatValue = { value ->
                         stringResource(R.string.home_label_effective_hydration, "${value.toInt()}%")
@@ -1511,16 +1616,6 @@ private fun ChartStatItem(
     }
 }
 
-@Composable
-private fun getMotivationalMessage(progress: Float, userProfile: UserProfile, isGoalAchieved: Boolean): String {
-    return when {
-        isGoalAchieved -> stringResource(R.string.home_motivation_goal_achieved)
-        progress >= 0.75f -> stringResource(R.string.home_motivation_almost_there)
-        progress >= 0.5f -> stringResource(R.string.home_motivation_halfway)
-        progress >= 0.25f -> stringResource(R.string.home_motivation_good_start)
-        else -> stringResource(userProfile.activityLevel.hydrationTipResId)
-    }
-}
 //region Preview
 
 /** Static user profile used by the HomeScreen preview. */

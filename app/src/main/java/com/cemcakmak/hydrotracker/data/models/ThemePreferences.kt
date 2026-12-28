@@ -33,9 +33,9 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 data class ThemePreferences(
-    val useDynamicColor: Boolean = true, // Default to dynamic colours
+    val useDynamicColor: Boolean = false,
     val darkMode: DarkModePreference = DarkModePreference.SYSTEM,
-    val colorSource: ColorSource = ColorSource.DYNAMIC_COLOR,
+    val colorSource: ColorSource = ColorSource.HYDRO_THEME,
     val weekStartDay: WeekStartDay = WeekStartDay.SYSTEM,
     val timeFormat: TimeFormat = TimeFormat.SYSTEM, // 12/24-hour display preference
     val dateFormat: DateFormatPattern = DateFormatPattern.SYSTEM, // Date display pattern preference
@@ -65,6 +65,7 @@ enum class ColorSource(
 ) {
     HYDRO_THEME(R.string.color_source_hydro),    // Our default water-themed colours
     DYNAMIC_COLOR(R.string.color_source_dynamic),  // Material You dynamic colours from wallpaper
+    AERO(R.string.appearance_aero_title),       // Glossy sky-and-water look
 }
 
 @Serializable

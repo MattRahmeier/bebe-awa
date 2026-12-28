@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_glass_goal">of %1$s</string>
+    <string name="home_glass_left">%1$s to go</string>
+    <string name="home_disclaimer">Approximate value, not medical advice.</string>
+    <string name="home_weather">It is up to %1$d\u00A0°C today in %2$s.</string>
+    <string name="home_weather_changed">It is hot, so I raised your goal by %1$s.</string>
+    <string name="home_weather_unchanged">Your goal stays the same.</string>
+    <string name="home_reminder_at">Next water break at %1$s</string>
+    <string name="home_reminder_tomorrow">Next water break tomorrow at %1$s</string>
+    <string name="home_reminder_due">Time to drink water!</string>
+    <string name="home_widget_drank">Drank %1$s</string>
+    <string name="home_widget_left">%1$s to go</string>
+    <string name="appearance_aero_title">Frutiger Aero</string>
+    <string name="appearance_aero_desc">Glossy 2000s sky, water and bubbles</string>
+    <string name="widget_add_to_home">Add widget to home screen</string>
+    <string name="home_break_title">Next water break</string>
+    <string name="home_break_tomorrow">tomorrow at %1$s</string>
+    <string name="home_break_in_minutes">in %1$d min</string>
+    <string name="home_break_in_hours">in %1$dh%2$02d</string>
+</resources>

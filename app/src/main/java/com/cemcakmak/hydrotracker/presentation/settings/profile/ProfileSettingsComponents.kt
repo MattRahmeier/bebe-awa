@@ -20,6 +20,7 @@
 
 package com.cemcakmak.hydrotracker.presentation.settings.profile
 
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -45,7 +46,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -309,7 +309,7 @@ fun ProfileAvatar(
             .let { mod ->
                 onClick?.let { mod.clickable { it() } } ?: mod
             },
-        shape = CircleShape,
+        shape = LogoShape,
         color = if (profileBitmap != null) {
             MaterialTheme.colorScheme.surface
         } else {
@@ -328,7 +328,7 @@ fun ProfileAvatar(
                     contentDescription = stringResource(R.string.cd_profile_photo),
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(CircleShape),
+                        .clip(LogoShape),
                     contentScale = ContentScale.Crop
                 )
             } ?: run {

@@ -46,35 +46,26 @@ class HydroNotificationEngagementTest {
     }
 
     @Test
-    fun `second consecutive reminder reaches the automatic suspension threshold`() {
-        val firstCount = HydroNotificationScheduler.incrementConsecutiveIgnoredCount(context)
-        val secondCount = HydroNotificationScheduler.incrementConsecutiveIgnoredCount(context)
-
-        assertTrue(firstCount < HydroNotificationScheduler.AUTOMATIC_SUSPEND_IGNORED_COUNT)
-        assertEquals(HydroNotificationScheduler.AUTOMATIC_SUSPEND_IGNORED_COUNT, secondCount)
-    }
-
-    @Test
-    @Suppress("DEPRECATION")
-    fun `automatic suspension preserves the final reminder and only schedules resume`() {
+    fun `pause for today only leaves the resume alarm`() {
         scheduleHydrationAlarm()
-        showReminderNotification()
-        assertTrue(isReminderVisible())
 
-        HydroNotificationScheduler.suspendRemindersUntilNextDay(
-            context = context,
-            userProfile = testProfile(),
-            cancelVisibleNotification = false
-        )
+        HydroNotificationScheduler.suspendRemindersUntilNextDay(context, testProfile())
 
-        assertTrue(isReminderVisible())
         assertTrue(HydroNotificationScheduler.isCurrentlySuspended(context))
         assertNotNull(HydroNotificationScheduler.getSuspendUntilMillis(context))
-        assertEquals(0, HydroNotificationScheduler.getConsecutiveIgnoredCount(context))
-
         val scheduledAlarms = shadowOf(alarmManager).scheduledAlarms
         assertEquals(1, scheduledAlarms.size)
         assertEquals(createResumePendingIntent(), scheduledAlarms.single().operation)
+    }
+
+    @Test
+    fun `snooze survives the normal reminders being stopped`() {
+        HydroNotificationScheduler.snooze(context, 10)
+        scheduleHydrationAlarm()
+
+        HydroNotificationScheduler.stopNotifications(context)
+
+        assertEquals(1, shadowOf(alarmManager).scheduledAlarms.size)
     }
 
     @Test
@@ -87,31 +78,21 @@ class HydroNotificationEngagementTest {
     }
 
     @Test
-    fun `engagement reset clears the ignored count suspension and resume alarm`() {
-        HydroNotificationScheduler.incrementConsecutiveIgnoredCount(context)
-        HydroNotificationScheduler.suspendRemindersUntilNextDay(
-            context = context,
-            userProfile = testProfile(),
-            cancelVisibleNotification = false
-        )
+    fun `engagement reset clears the suspension and resume alarm`() {
+        HydroNotificationScheduler.suspendRemindersUntilNextDay(context, testProfile())
 
         HydroNotificationScheduler.resetNotificationEngagementState(context)
 
         assertFalse(HydroNotificationScheduler.isCurrentlySuspended(context))
-        assertEquals(0, HydroNotificationScheduler.getConsecutiveIgnoredCount(context))
         assertTrue(shadowOf(alarmManager).scheduledAlarms.isEmpty())
     }
 
     @Test
-    fun `observable suspension state follows automatic and manual state changes`() {
+    fun `observable suspension state follows manual state changes`() {
         val state = HydroNotificationScheduler.getSuspensionState(context)
         assertFalse(state.value)
 
-        HydroNotificationScheduler.suspendRemindersUntilNextDay(
-            context = context,
-            userProfile = testProfile(),
-            cancelVisibleNotification = false
-        )
+        HydroNotificationScheduler.suspendRemindersUntilNextDay(context, testProfile())
         assertTrue(state.value)
 
         HydroNotificationScheduler.resetNotificationEngagementState(context)
@@ -120,11 +101,7 @@ class HydroNotificationEngagementTest {
 
     @Test
     fun `triggered scheduling cannot re-arm hydration alarms while suspended`() {
-        HydroNotificationScheduler.suspendRemindersUntilNextDay(
-            context = context,
-            userProfile = testProfile(),
-            cancelVisibleNotification = false
-        )
+        HydroNotificationScheduler.suspendRemindersUntilNextDay(context, testProfile())
         val alarmsBefore = shadowOf(alarmManager).scheduledAlarms.size
 
         HydroNotificationScheduler.scheduleNextFromTriggered(

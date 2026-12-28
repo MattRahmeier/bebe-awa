@@ -20,6 +20,7 @@
 
 package com.cemcakmak.hydrotracker.presentation.settings
 
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -34,7 +35,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilledIconButton
@@ -117,7 +117,7 @@ internal fun SettingsDetailPlaceholder(modifier: Modifier = Modifier) {
         ) {
             Surface(
                 modifier = Modifier.size(72.dp),
-                shape = CircleShape,
+                shape = LogoShape,
                 color = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             ) {

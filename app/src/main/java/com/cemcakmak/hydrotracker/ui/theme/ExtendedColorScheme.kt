@@ -174,7 +174,7 @@ fun ExtendedColorScheme.beverageColorRoles(
             containerColor = colorScheme.primaryContainer,
             onContainerColor = colorScheme.onPrimaryContainer
         )
-        beverage == BeverageType.WATER -> BeverageColorRoles(
+        beverage == BeverageType.WATER || beverage == BeverageType.SPARKLING_WATER -> BeverageColorRoles(
             color = water,
             onColor = onWater,
             containerColor = waterContainer,
@@ -192,7 +192,7 @@ fun ExtendedColorScheme.beverageColorRoles(
             containerColor = teaContainer,
             onContainerColor = onTeaContainer
         )
-        beverage == BeverageType.SOFT_DRINK -> BeverageColorRoles(
+        beverage == BeverageType.SOFT_DRINK || beverage == BeverageType.ZERO_SOFT_DRINK -> BeverageColorRoles(
             color = softDrink,
             onColor = onSoftDrink,
             containerColor = softDrinkContainer,
@@ -222,7 +222,7 @@ fun ExtendedColorScheme.beverageColorRoles(
             containerColor = milkContainer,
             onContainerColor = onMilkContainer
         )
-        beverage == BeverageType.FRUIT_JUICE -> BeverageColorRoles(
+        beverage == BeverageType.FRUIT_JUICE || beverage == BeverageType.COCONUT_WATER -> BeverageColorRoles(
             color = fruitJuice,
             onColor = onFruitJuice,
             containerColor = fruitJuiceContainer,

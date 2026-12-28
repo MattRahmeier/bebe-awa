@@ -122,7 +122,7 @@ fun ContainerPresetsScreen(
             ContainerLeadingIcon(preset)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = preset.name,
+                    text = if (preset.labelResId != 0) stringResource(preset.labelResId) else preset.name,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )

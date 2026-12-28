@@ -5,10 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import com.cemcakmak.hydrotracker.data.repository.UserRepository
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 
 /**
  * BroadcastReceiver that handles device boot completion and app updates
@@ -23,15 +20,20 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED,
-            Intent.ACTION_MY_PACKAGE_REPLACED -> {
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED -> {
                 Log.d(TAG, "Received ${intent.action}, rescheduling notifications")
-                rescheduleNotifications(context)
+                // A changed clock makes the stored time meaningless.
+                val keepTime = intent.action == Intent.ACTION_BOOT_COMPLETED ||
+                    intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
+                rescheduleNotifications(context, keepTime)
             }
         }
     }
 
-    private fun rescheduleNotifications(context: Context) {
-        CoroutineScope(Dispatchers.IO).launch {
+    private fun rescheduleNotifications(context: Context, keepTime: Boolean) {
+        runAsync {
             try {
                 val userRepository = UserRepository(context)
                 val userProfile = userRepository.userProfile.first()
@@ -39,7 +41,9 @@ class BootReceiver : BroadcastReceiver() {
                 if (userProfile != null && userProfile.isOnboardingCompleted) {
                     if (NotificationPermissionManager.hasNotificationPermission(context)) {
                         Log.d(TAG, "Rescheduling notifications for user")
-                        HydroNotificationScheduler.startNotifications(context, userProfile)
+                        if (!keepTime || !HydroNotificationScheduler.restoreStoredReminder(context, userProfile)) {
+                            HydroNotificationScheduler.startNotifications(context, userProfile)?.join()
+                        }
                         if (userProfile.funFactsEnabled) {
                             HydroNotificationScheduler.scheduleFunFact(context, userProfile)
                         }
@@ -51,6 +55,7 @@ class BootReceiver : BroadcastReceiver() {
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error rescheduling notifications after boot", e)
+                HydroNotificationScheduler.scheduleRetry(context)
             }
         }
     }

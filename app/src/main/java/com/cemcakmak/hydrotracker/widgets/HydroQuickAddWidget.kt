@@ -19,6 +19,16 @@ import com.cemcakmak.hydrotracker.widgets.ui.QuickAddWidgetContent
 
 /** Receiver for the standalone, adaptive quick-actions widget. */
 class HydroQuickAddWidget : GlanceAppWidgetReceiver() {
+
+    override fun onUpdate(
+        context: android.content.Context,
+        appWidgetManager: android.appwidget.AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds)
+        com.cemcakmak.hydrotracker.data.weather.Weather.refreshInBackground(context)
+        HydroWidgetUpdater.refreshInBackground(context)
+    }
     override val glanceAppWidget: GlanceAppWidget = HydroQuickAddGlanceWidget()
 }
 
@@ -45,7 +55,7 @@ class HydroQuickAddGlanceWidget : GlanceAppWidget() {
             } else {
                 preferences.toHydroWidgetState()
             }
-            HydroWidgetTheme(forceHydroColors = !state.useDynamicColors) {
+            HydroWidgetTheme(forceHydroColors = !state.useDynamicColors, languageTag = state.languageTag) {
                 QuickAddWidgetContent(state)
             }
         }
@@ -54,7 +64,7 @@ class HydroQuickAddGlanceWidget : GlanceAppWidget() {
     override suspend fun providePreview(context: Context, widgetCategory: Int) {
         val state = HydroWidgetStateLoader.load(context)
         provideContent {
-            HydroWidgetTheme(forceHydroColors = !state.useDynamicColors) {
+            HydroWidgetTheme(forceHydroColors = !state.useDynamicColors, languageTag = state.languageTag) {
                 QuickAddWidgetContent(state)
             }
         }

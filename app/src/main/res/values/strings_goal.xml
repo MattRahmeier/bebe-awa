@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hydration_total_water_label">Total water per day, food included</string>
+</resources>

@@ -78,6 +78,7 @@ import com.cemcakmak.hydrotracker.data.database.entities.WaterIntakeEntry
 import com.cemcakmak.hydrotracker.data.models.ActivityLevel
 import com.cemcakmak.hydrotracker.data.models.AgeGroup
 import com.cemcakmak.hydrotracker.data.models.BeverageType
+import com.cemcakmak.hydrotracker.data.models.containerLabelRes
 import com.cemcakmak.hydrotracker.data.models.Gender
 import com.cemcakmak.hydrotracker.data.models.ThemePreferences
 import com.cemcakmak.hydrotracker.data.models.UserProfile
@@ -292,10 +293,7 @@ fun DailyEntryItem(
         ContainerIconMapper.getIconByName(entry.iconType, entry.iconName)
             ?: ContainerIconMapper.getIconForVolume(entry.containerVolume)
     }
-    val containerLabel = when {
-        entry.containerType == "Custom" -> stringResource(R.string.home_option_custom)
-        else -> entry.containerType
-    }
+    val containerLabel = containerLabelRes(entry.containerType).let { if (it != 0) stringResource(it) else entry.containerType }
     val beverageEnum = remember(entry.beverageType) {
         BeverageType.entries.find { it.name == entry.beverageType }
     }

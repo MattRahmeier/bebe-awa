@@ -31,7 +31,7 @@ object WidgetPreviewPublisher {
      * that published an older revision re-publish once; the revision is only persisted on
      * success, so rate-limited attempts are retried on a later app launch.
      */
-    private const val PREVIEW_REVISION = 3
+    private const val PREVIEW_REVISION = 4
 
     private val receivers: List<KClass<out GlanceAppWidgetReceiver>> = listOf(
         HydroLargeWidget::class,

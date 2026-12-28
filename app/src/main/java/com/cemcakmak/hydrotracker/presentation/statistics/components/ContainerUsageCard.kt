@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cemcakmak.hydrotracker.R
+import com.cemcakmak.hydrotracker.data.models.containerLabelRes
 import com.cemcakmak.hydrotracker.data.models.VolumeUnit
 import com.cemcakmak.hydrotracker.presentation.statistics.ContainerUsageItem
 import com.cemcakmak.hydrotracker.ui.theme.HydroTrackerTheme
@@ -206,7 +207,7 @@ fun ContainerUsageCard(
                                     velocity = 20.dp,
                                     spacing = MarqueeSpacing.fractionOfContainer(0.2f)
                                 ),
-                            text = item.name,
+                            text = containerLabelRes(item.name).let { if (it != 0) stringResource(it) else item.name },
                             style = MaterialTheme.typography.bodyLargeEmphasized,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis

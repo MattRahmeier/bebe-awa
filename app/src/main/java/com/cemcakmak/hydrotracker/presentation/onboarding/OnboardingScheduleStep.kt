@@ -1,9 +1,11 @@
 package com.cemcakmak.hydrotracker.presentation.onboarding
 
+import com.cemcakmak.hydrotracker.presentation.common.riseIn
+import com.cemcakmak.hydrotracker.presentation.common.LogoBadge
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.WbSunny
@@ -72,7 +74,8 @@ fun ScheduleStep(
             label = stringResource(R.string.onboarding_wake_label),
             time = wakeUpTime,
             icon = Icons.Default.WbSunny,
-            themePreferences = themePreferences
+            themePreferences = themePreferences,
+            modifier = Modifier.riseIn(0)
         ) { showWakeUpPicker = true }
 
         // Sleep Card
@@ -80,7 +83,8 @@ fun ScheduleStep(
             label = stringResource(R.string.onboarding_sleep_label),
             time = sleepTime,
             icon = Icons.Default.Bedtime,
-            themePreferences = themePreferences
+            themePreferences = themePreferences,
+            modifier = Modifier.riseIn(1)
         ) { showSleepPicker = true }
 
         // Preview Timeline
@@ -142,11 +146,12 @@ fun TimeSelectionCard(
     time: String,
     icon: ImageVector,
     themePreferences: ThemePreferences = ThemePreferences(),
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     val context = LocalContext.current
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(80.dp)
             .clickable { onClick() }
@@ -188,12 +193,7 @@ fun TimeSelectionCard(
             }
 
             // Icon on the right
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(32.dp)
-            )
+            LogoBadge(icon, size = 48.dp)
         }
     }
 }
@@ -341,7 +341,7 @@ private fun ExpressiveTimePickerDialog(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Surface(
-                    shape = CircleShape,
+                    shape = LogoShape,
                     color = accentColor.copy(alpha = 0.15f),
                     modifier = Modifier.size(48.dp)
                 ) {

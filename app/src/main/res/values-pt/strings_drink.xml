@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drink_filling">Hidratando…</string>
+    <string name="drink_filled">Prontinho!</string>
+    <string name="drink_amount_added">+%1$s</string>
+    <string name="drink_goal_percent">%1$d%% da meta</string>
+    <string name="drink_continue">Continuar</string>
+    <string name="drink_next_tip">Ver outra dica</string>
+    <string name="drink_scene_description">%1$s enchendo de água, %2$d%% da meta</string>
+    <string name="drink_vessel_glass">Copo</string>
+    <string name="drink_vessel_bottle">Garrafinha</string>
+    <string name="drink_vessel_gallon">Galão de água</string>
+    <string name="drink_vessel_mug">Caneca</string>
+    <string name="drink_vessel_carafe">Jarra</string>
+
+    <string-array name="drink_tips_silly">
+        <item>Sabia que beber água refresca?</item>
+        <item>Sabia que beber água mata a sede?</item>
+        <item>Para beber a água, incline o copo na direção da boca.</item>
+        <item>Um copo cheio tem mais água do que um copo vazio.</item>
+        <item>A água é compatível com a maioria dos copos.</item>
+        <item>Dica de mestre: a água vai do lado de dentro da garrafa.</item>
+        <item>Garrafa aberta é bem mais fácil de beber.</item>
+        <item>A água de hoje é tão molhada quanto a de ontem.</item>
+        <item>Água não tem tela de carregamento. Só este copo aqui.</item>
+        <item>Deixar um copo por perto ajuda a lembrar.</item>
+        <item>Gelo é água descansando.</item>
+        <item>Este golinho foi salvo com sucesso.</item>
+        <item>Conquista desbloqueada: você bebeu água!</item>
+        <item>Suas plantinhas teriam orgulho de você.</item>
+        <item>Aviso: este jogo contém água.</item>
+        <item>Nenhuma gota foi desperdiçada ao carregar esta tela.</item>
+        <item>Água combina com café da manhã, almoço, jantar e com você.</item>
+        <item>A garrafinha não se bebe sozinha.</item>
+        <item>Reviravolta: era água o tempo todo.</item>
+        <item>Você é a protagonista, e protagonista bebe água.</item>
+        <item>Água: agora disponível em versão líquida.</item>
+        <item>Um gole de cada vez e a meta chega.</item>
+        <item>Alguém que te ama quer que você beba água.</item>
+        <item>Dá para ler esta dica enquanto toma mais um golinho.</item>
+        <item>Água não pede senha. É só beber.</item>
+        <item>Boa jogada. A água aprovou.</item>
+    </string-array>
+
+    <string-array name="drink_tips_facts">
+        <item>A água cobre cerca de 71% da superfície da Terra.</item>
+        <item>Só cerca de 2,5% da água da Terra é doce.</item>
+        <item>A água é mais densa perto dos 4 °C.</item>
+        <item>O gelo boia porque é menos denso que a água líquida.</item>
+        <item>A água é a única substância comum encontrada naturalmente nos estados sólido, líquido e gasoso.</item>
+        <item>A água pura tem uma leve cor azulada.</item>
+        <item>Os insetos gerrídeos andam sobre a água graças à tensão superficial e a pernas que repelem água.</item>
+        <item>O som viaja mais de quatro vezes mais rápido na água do que no ar.</item>
+        <item>A água precisa de muita energia para esquentar, por isso aquece e esfria devagar.</item>
+        <item>A água dissolve tanta coisa que é chamada de solvente universal.</item>
+        <item>O corpo gelatinoso da água-viva é cerca de 95% água.</item>
+        <item>Em média, mais da metade do corpo de um adulto é água.</item>
+        <item>O Amazonas é o rio que mais leva água no mundo.</item>
+        <item>O lago Baikal, na Sibéria, é o lago mais profundo do mundo.</item>
+        <item>O lago Baikal guarda cerca de um quinto da água doce superficial do planeta.</item>
+        <item>Se o Everest fosse colocado no ponto mais fundo da Fossa das Marianas, o pico ainda ficaria a mais de 2 km debaixo d\'água.</item>
+        <item>O polo aquático esteve entre os primeiros esportes coletivos das Olimpíadas modernas, em 1900.</item>
+        <item>O polo aquático feminino é olímpico desde 2000.</item>
+        <item>O nado artístico se chamava nado sincronizado até 2017.</item>
+        <item>Os homens entraram no nado artístico olímpico pela primeira vez em 2024.</item>
+        <item>O surfe estreou nas Olimpíadas em 2021, e o brasileiro Ítalo Ferreira levou o primeiro ouro masculino.</item>
+        <item>O esqui aquático foi inventado em 1922 por Ralph Samuelson, que usou um varal como corda.</item>
+        <item>O hóquei subaquático foi inventado na Inglaterra em 1954 e se chamava Octopush.</item>
+        <item>As lontras-marinhas às vezes dormem de patinhas dadas para não se afastarem.</item>
+        <item>As lontras-marinhas usam pedras para abrir conchas.</item>
+        <item>Os tardígrados, os pequeninos \"ursos-d\'água\", sobrevivem até ao ressecamento.</item>
+    </string-array>
+    <string name="drink_music_invite">Que tal um som para hidratar a alma?</string>
+</resources>

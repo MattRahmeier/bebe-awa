@@ -133,7 +133,7 @@ internal val HydroDarkColorScheme = darkColorScheme(
 )
 
 // Seed colours for the extended palettes.
-private val SuccessSeed = Color(0xFF1E8E3E)
+private val SuccessSeed = Color(0xFF4F8A78)
 private val WarningSeed = Color(0xFFFF9500)
 private val WaterSeed = Color(0xFF00B4D8)
 private val CoffeeSeed = Color(0xFF5D4037)
@@ -340,6 +340,10 @@ fun HydroTrackerTheme(
             ColorSource.HYDRO_THEME -> {
                 if (darkTheme) HydroDarkColorScheme else HydroLightColorScheme
             }
+
+            ColorSource.AERO -> {
+                if (darkTheme) AeroDarkColorScheme else AeroLightColorScheme
+            }
         }
 
         // Apply pure black mode override if enabled and in dark theme
@@ -391,7 +395,8 @@ fun HydroTrackerTheme(
 
     CompositionLocalProvider(
         LocalExtendedColorScheme provides extendedColors,
-        LocalThemePreferences provides themePreferences
+        LocalThemePreferences provides themePreferences,
+        LocalAero provides (themePreferences.colorSource == ColorSource.AERO)
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

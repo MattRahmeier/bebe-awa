@@ -20,6 +20,11 @@
 
 package com.cemcakmak.hydrotracker.presentation.settings.profile
 
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.cemcakmak.hydrotracker.presentation.common.BodyFields
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -85,6 +90,7 @@ fun ProfileSettingsScreen(
     var showGenderSheet by remember { mutableStateOf(false) }
     var showActivitySheet by remember { mutableStateOf(false) }
     var showGoalSheet by remember { mutableStateOf(false) }
+    var showBodyDialog by remember { mutableStateOf(false) }
     var showPhotoSheet by remember { mutableStateOf(false) }
     var showUsernameDialog by remember { mutableStateOf(false) }
 
@@ -151,6 +157,50 @@ fun ProfileSettingsScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SettingsSectionHeader(
+                stringResource(R.string.body_section)
+            )
+
+            SettingsGroupCard(
+                index = 0,
+                size = 1,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
+                    showBodyDialog = true
+                }
+            ) {
+                val notSet = stringResource(R.string.body_not_set)
+                val body = listOfNotNull(
+                    userProfile.weight?.let { "${it.toString().removeSuffix(".0")} kg" },
+                    userProfile.heightCm?.let { "${it.toInt()} cm" }
+                ).joinToString(" · ").ifEmpty { notSet }
+                val weather = when {
+                    userProfile.city.isBlank() -> notSet
+                    userProfile.weatherDate != java.time.LocalDate.now().toString() ->
+                        stringResource(R.string.body_weather_pending, userProfile.city)
+                    else -> stringResource(
+                        R.string.body_weather_today,
+                        userProfile.weatherPlace,
+                        userProfile.weatherMaxC.toInt(),
+                        userProfile.weatherAdjustmentMl.toInt()
+                    )
+                }
+                ProfileSettingRow(
+                    icon = {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(R.drawable.health_and_safety_filled),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    },
+                    title = body,
+                    value = weather
+                )
+            }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            SettingsSectionHeader(
                 stringResource(R.string.profile_section_daily_goals)
             )
 
@@ -211,12 +261,7 @@ fun ProfileSettingsScreen(
             currentGender = userProfile.gender,
             onGenderChange = { newGender ->
                 if (newGender != userProfile.gender) {
-                    val newGoal = WaterCalculator.calculateDailyWaterGoal(
-                        gender = newGender,
-                        activityLevel = userProfile.activityLevel,
-                        weight = userProfile.weight,
-                        hydrationStandard = userProfile.hydrationStandard
-                    )
+                    val newGoal = WaterCalculator.calculateDailyWaterGoal(userProfile.copy(gender = newGender))
                     saveProfile(
                         userProfile.copy(
                             gender = newGender,
@@ -234,12 +279,7 @@ fun ProfileSettingsScreen(
             currentLevel = userProfile.activityLevel,
             onActivityLevelChange = { newLevel ->
                 if (newLevel != userProfile.activityLevel) {
-                    val newGoal = WaterCalculator.calculateDailyWaterGoal(
-                        gender = userProfile.gender,
-                        activityLevel = newLevel,
-                        weight = userProfile.weight,
-                        hydrationStandard = userProfile.hydrationStandard
-                    )
+                    val newGoal = WaterCalculator.calculateDailyWaterGoal(userProfile.copy(activityLevel = newLevel))
                     saveProfile(
                         userProfile.copy(
                             activityLevel = newLevel,
@@ -262,6 +302,42 @@ fun ProfileSettingsScreen(
                 }
             },
             onDismiss = { showGoalSheet = false }
+        )
+    }
+
+    if (showBodyDialog) {
+        var weight by remember { mutableStateOf(userProfile.weight) }
+        var height by remember { mutableStateOf(userProfile.heightCm) }
+        var city by remember { mutableStateOf(userProfile.city) }
+        AlertDialog(
+            onDismissRequest = { showBodyDialog = false },
+            title = { Text(stringResource(R.string.body_section)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    BodyFields(weight, height, city, { weight = it }, { height = it }, { city = it })
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    var updated = userProfile.copy(weight = weight, heightCm = height, city = city.trim())
+                    // Only recalculate when the body changed, so a manually set goal survives a city edit.
+                    if (weight != userProfile.weight || height != userProfile.heightCm) {
+                        updated = updated.copy(
+                            dailyWaterGoal = WaterCalculator.calculateDailyWaterGoal(updated)
+                        )
+                    }
+                    if (updated.city != userProfile.city) {
+                        updated = updated.copy(weatherDate = "", weatherPlace = "", weatherFetchedAt = 0, weatherForecast = "")
+                    }
+                    saveProfile(updated)
+                    showBodyDialog = false
+                }) { Text(stringResource(android.R.string.ok)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showBodyDialog = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            }
         )
     }
 

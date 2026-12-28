@@ -1,5 +1,20 @@
 package com.cemcakmak.hydrotracker.presentation.onboarding
 
+import androidx.compose.ui.Modifier
+import com.cemcakmak.hydrotracker.presentation.common.riseIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.DirectionsRun
+import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.FitnessCenter
+import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
+import androidx.compose.material.icons.rounded.Chair
+import androidx.compose.material.icons.rounded.LocalFlorist
+import androidx.compose.material.icons.rounded.Spa
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Woman
+import androidx.compose.material.icons.rounded.Man
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
@@ -21,16 +36,17 @@ fun GenderStep(
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Gender.entries.forEach { gender ->
+            Gender.entries.forEachIndexed { index, gender ->
                 SelectionCard(
+                    modifier = Modifier.riseIn(index),
                     title = stringResource(gender.labelResId),
                     description = stringResource(gender.greetingResId),
                     isSelected = selectedGender == gender,
                     onClick = { onGenderSelected(gender) },
                     icon = when (gender) {
-                        Gender.MALE -> "👨"
-                        Gender.FEMALE -> "👩"
-                        Gender.OTHER -> "👤"
+                        Gender.MALE -> Icons.Rounded.Man
+                        Gender.FEMALE -> Icons.Rounded.Woman
+                        Gender.OTHER -> Icons.Rounded.Person
                     }
                 )
             }
@@ -67,17 +83,18 @@ fun AgeStep(
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            AgeGroup.entries.forEach { ageGroup ->
+            AgeGroup.entries.forEachIndexed { index, ageGroup ->
                 SelectionCard(
+                    modifier = Modifier.riseIn(index),
                     title = stringResource(ageGroup.labelResId),
                     description = stringResource(ageGroup.motivationResId),
                     isSelected = selectedAgeGroup == ageGroup,
                     onClick = { onAgeGroupSelected(ageGroup) },
                     icon = when (ageGroup) {
-                        AgeGroup.YOUNG_ADULT_18_30 -> "🌟"
-                        AgeGroup.ADULT_31_50 -> "💪"
-                        AgeGroup.MIDDLE_AGED_51_60 -> "🌿"
-                        AgeGroup.SENIOR_60_PLUS -> "🌸"
+                        AgeGroup.YOUNG_ADULT_18_30 -> Icons.Rounded.Star
+                        AgeGroup.ADULT_31_50 -> Icons.Rounded.Favorite
+                        AgeGroup.MIDDLE_AGED_51_60 -> Icons.Rounded.Spa
+                        AgeGroup.SENIOR_60_PLUS -> Icons.Rounded.LocalFlorist
                     }
                 )
             }
@@ -113,18 +130,19 @@ fun ActivityStep(
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            ActivityLevel.entries.forEach { activityLevel ->
+            ActivityLevel.entries.forEachIndexed { index, activityLevel ->
                 SelectionCard(
+                    modifier = Modifier.riseIn(index),
                     title = stringResource(activityLevel.labelResId),
                     description = stringResource(activityLevel.hydrationTipResId),
                     isSelected = selectedActivityLevel == activityLevel,
                     onClick = { onActivityLevelSelected(activityLevel) },
                     icon = when (activityLevel) {
-                        ActivityLevel.SEDENTARY -> "🪑"
-                        ActivityLevel.LIGHT -> "🚶"
-                        ActivityLevel.MODERATE -> "🏃"
-                        ActivityLevel.ACTIVE -> "🏋️"
-                        ActivityLevel.VERY_ACTIVE -> "🏃‍♂️"
+                        ActivityLevel.SEDENTARY -> Icons.Rounded.Chair
+                        ActivityLevel.LIGHT -> Icons.AutoMirrored.Rounded.DirectionsWalk
+                        ActivityLevel.MODERATE -> Icons.AutoMirrored.Rounded.DirectionsRun
+                        ActivityLevel.ACTIVE -> Icons.Rounded.FitnessCenter
+                        ActivityLevel.VERY_ACTIVE -> Icons.Rounded.LocalFireDepartment
                     }
                 )
             }

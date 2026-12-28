@@ -98,9 +98,9 @@ class LegacySharedPrefsMigration(private val context: Context) : DataMigration<A
  */
 internal fun mapLegacyPrefs(prefs: SharedPreferences, current: AppPreferences): AppPreferences {
     val theme = ThemePreferences(
-        useDynamicColor = prefs.getBoolean("use_dynamic_color", true),
+        useDynamicColor = prefs.getBoolean("use_dynamic_color", false),
         darkMode = prefs.getString("dark_mode", null).toEnumOrDefault(DarkModePreference.SYSTEM),
-        colorSource = prefs.getString("color_source", null).toEnumOrDefault(ColorSource.DYNAMIC_COLOR),
+        colorSource = prefs.getString("color_source", null).toEnumOrDefault(ColorSource.HYDRO_THEME),
         weekStartDay = prefs.getString("week_start_day", null).toEnumOrDefault(WeekStartDay.SYSTEM),
         usePureBlack = prefs.getBoolean("use_pure_black", false),
         appFont = prefs.getString("app_font", null).toEnumOrDefault(AppFont.GOOGLE_SANS_FLEX),

@@ -20,6 +20,16 @@ import com.cemcakmak.hydrotracker.data.models.VolumeUnit
 import com.cemcakmak.hydrotracker.widgets.ui.HydrationWidgetContent
 
 class HydroLargeWidget : GlanceAppWidgetReceiver() {
+
+    override fun onUpdate(
+        context: android.content.Context,
+        appWidgetManager: android.appwidget.AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds)
+        com.cemcakmak.hydrotracker.data.weather.Weather.refreshInBackground(context)
+        HydroWidgetUpdater.refreshInBackground(context)
+    }
     override val glanceAppWidget: GlanceAppWidget = HydroLargeGlanceWidget()
 }
 
@@ -51,7 +61,7 @@ class HydroLargeGlanceWidget : GlanceAppWidget() {
             } else {
                 preferences.toHydroWidgetState()
             }
-            HydroWidgetTheme(forceHydroColors = !state.useDynamicColors) {
+            HydroWidgetTheme(forceHydroColors = !state.useDynamicColors, languageTag = state.languageTag) {
                 HydrationWidgetContent(state)
             }
         }
@@ -60,7 +70,7 @@ class HydroLargeGlanceWidget : GlanceAppWidget() {
     override suspend fun providePreview(context: Context, widgetCategory: Int) {
         val state = HydroWidgetStateLoader.load(context)
         provideContent {
-            HydroWidgetTheme(forceHydroColors = !state.useDynamicColors) {
+            HydroWidgetTheme(forceHydroColors = !state.useDynamicColors, languageTag = state.languageTag) {
                 HydrationWidgetContent(state)
             }
         }

@@ -5,7 +5,7 @@
          Branding & non-translatable values
          App / brand names, acronyms and platform names must NOT be translated.
          ============================================================================ -->
-    <string name="app_name" translatable="false">HydroTracker</string>
+    <string name="app_name" translatable="false">Bebe Awa</string>
 
     <!-- ============================================================================
          Common actions
@@ -23,7 +23,7 @@
     <string name="action_continue">Continue</string>
 
     <!-- Loading -->
-    <string name="loading_hydrotracker">Loading HydroTracker…</string>
+    <string name="loading_hydrotracker">Loading Bebe Awa…</string>
     <string name="loading_hydration_data">Checking your hydration data</string>
 
     <!-- ============================================================================
@@ -65,9 +65,9 @@
          android:label value shown in the home-screen widget picker, plus the text
          rendered inside the Glance widget.
          ============================================================================ -->
-    <string name="widget_large_label">HydroTracker</string>
+    <string name="widget_large_label">Bebe Awa</string>
     <string name="widget_large_description">Adaptive hydration progress and quick-add actions</string>
-    <string name="widget_quick_add_label">HydroTracker Quick Add</string>
+    <string name="widget_quick_add_label">Bebe Awa Quick Add</string>
     <string name="widget_quick_add_description">Resizable buttons for adding water with one tap</string>
     <string name="widget_of_goal_format">%1$s of %2$s</string>
     <string name="widget_goal_reached">Goal reached!</string>
@@ -155,30 +155,30 @@
          Onboarding
          Per-step title + description (shown above each step), plus step controls.
          ============================================================================ -->
-    <string name="onboarding_welcome_title">Welcome to HydroTracker</string>
+    <string name="onboarding_welcome_title">Welcome to\nBebe Awa</string>
     <string name="onboarding_welcome_description">We\'ll personalize the app for you.</string>
     <string name="onboarding_gender_title">Tell us about yourself</string>
-    <string name="onboarding_gender_description">Choose the option that best describes you.</string>
+    <string name="onboarding_gender_description">Pick what describes you best.</string>
     <string name="onboarding_age_title">What\'s your age group?</string>
     <string name="onboarding_age_description">Select your age range.</string>
     <string name="onboarding_activity_title">How active are you?</string>
-    <string name="onboarding_activity_description">Pick your general daily activity level.</string>
+    <string name="onboarding_activity_description">On an ordinary week.</string>
     <string name="onboarding_schedule_title">When are you awake?</string>
-    <string name="onboarding_schedule_description">Tell us your wake and sleep times.</string>
+    <string name="onboarding_schedule_description">When do you wake up and sleep?</string>
     <string name="onboarding_profile_title">Complete Your Profile</string>
-    <string name="onboarding_profile_description">Add your name and a profile photo to personalize your experience.</string>
-    <string name="onboarding_goal_title">Your personalized goal</string>
+    <string name="onboarding_profile_description">So we can work out your goal.</string>
+    <string name="onboarding_goal_title">Your personal goal</string>
     <string name="onboarding_goal_description">Review your calculated goal.</string>
     <string name="onboarding_complete_title">You\'re all set!</string>
     <string name="onboarding_complete_description">Tap the button to start hydrating!</string>
     <string name="onboarding_finish">Finish</string>
 
     <!-- Welcome step -->
-    <string name="onboarding_welcome_subtitle">Let\'s set up your personalized water intake goal based on your lifestyle and preferences.</string>
+    <string name="onboarding_welcome_subtitle">Your water goal,\nmade for you.</string>
     <string name="onboarding_feature_goals_title">Personalized Goals</string>
-    <string name="onboarding_feature_goals_desc">Based on scientific research and your profile</string>
+    <string name="onboarding_feature_goals_desc">Based on you and the weather</string>
     <string name="onboarding_feature_reminders_title">Smart Reminders</string>
-    <string name="onboarding_feature_reminders_desc">Gentle nudges during your active hours</string>
+    <string name="onboarding_feature_reminders_desc">Only while you are awake</string>
     <string name="onboarding_feature_progress_title">Progress Tracking</string>
     <string name="onboarding_feature_progress_desc">Detailed insights and history</string>
     <string name="onboarding_get_started">Get Started</string>
@@ -192,7 +192,7 @@
     <string name="onboarding_sleep_picker_subtitle">Choose your sleep time</string>
     <string name="time_picker_set">Set Time</string>
     <!-- Awake duration, e.g. "Awake for 16h 0m"; %1$d = hours, %2$d = minutes -->
-    <string name="onboarding_awake_duration">Awake for %1$dh %2$dm</string>
+    <string name="onboarding_awake_duration">Awake for %1$dh%2$02d</string>
 
     <!-- Profile setup step -->
     <string name="profile_add_photo">Add Photo</string>
@@ -212,7 +212,7 @@
     <string name="goal_reminder_interval">Reminder Interval</string>
     <string name="goal_activity_level">Activity Level</string>
     <string name="goal_personalized_title">How we personalized this</string>
-    <string name="goal_personalized_body">Your goal considers your profile and schedule. These factors influence total intake and notification cadence.</string>
+    <string name="goal_personalized_body">Your profile sets how much to drink.\nYour hours set the reminders.</string>
     <!-- Profile recap chips; %1$s = a time like 07:00 -->
     <string name="goal_chip_wake">Wake: %1$s</string>
     <string name="goal_chip_sleep">Sleep: %1$s</string>
@@ -391,7 +391,7 @@
     <string name="notif_exact_alarm_title">Exact alarm permission</string>
     <string name="notif_exact_alarm_desc">Required for precise reminder timing</string>
     <string name="notif_battery_optimisation_title">Battery optimisation</string>
-    <string name="notif_battery_optimisation_desc">Exempt HydroTracker so reminders aren\'t delayed or stopped</string>
+    <string name="notif_battery_optimisation_desc">Exempt Bebe Awa so reminders aren\'t delayed or stopped</string>
     <string name="notif_troubleshooting_title">Not receiving reminders?</string>
     <string name="notif_troubleshooting_desc">Some devices restrict apps aggressively, see device-specific fixes</string>
     <string name="notif_reminder_style_header">Reminder style</string>
@@ -496,7 +496,7 @@
     <string name="hc_restore">Restore from Health Connect</string>
     <string name="hc_restore_confirm">Restore</string>
     <string name="hc_grant_permissions">Grant Permissions</string>
-    <string name="hc_restore_message">Import your past HydroTracker entries from Health Connect. Choose a time range:</string>
+    <string name="hc_restore_message">Import your past Bebe Awa entries from Health Connect. Choose a time range:</string>
     <string name="hc_restore_all">All history</string>
     <string name="hc_restore_90days">Last 90 days</string>
     <!-- %1$d = imported count, %2$d = skipped duplicates -->
@@ -522,8 +522,8 @@
     <string name="gender_female">Female</string>
     <string name="gender_other">Prefer not to say</string>
     <!-- Inclusive, encouraging greeting shown per gender -->
-    <string name="gender_greeting_male">Stay hydrated, champion!</string>
-    <string name="gender_greeting_female">Keep glowing with hydration!</string>
+    <string name="gender_greeting_male">Stay hydrated!</string>
+    <string name="gender_greeting_female">Stay hydrated!</string>
     <string name="gender_greeting_other">You\'ve got this!</string>
 
     <!-- Age group -->
@@ -531,10 +531,10 @@
     <string name="age_group_adult">31–50 years</string>
     <string name="age_group_middle_aged">51–60 years</string>
     <string name="age_group_senior">60+ years</string>
-    <string name="age_motivation_young_adult">Your body is building its foundation - keep it hydrated!</string>
-    <string name="age_motivation_adult">Hydration is your energy source - fuel your busy life!</string>
-    <string name="age_motivation_middle_aged">Stay refreshed and vibrant with proper hydration!</string>
-    <string name="age_motivation_senior">Hydration supports your wellness journey every day!</string>
+    <string name="age_motivation_young_adult">Water from the start</string>
+    <string name="age_motivation_adult">Water for a busy life</string>
+    <string name="age_motivation_middle_aged">Water brings energy</string>
+    <string name="age_motivation_senior">Water for your well-being</string>
 
     <!-- Activity level -->
     <string name="activity_sedentary">Sedentary</string>
@@ -547,11 +547,11 @@
     <string name="activity_desc_moderate" tools:ignore="TypographyDashes">Moderate exercise 3–5 days/week</string>
     <string name="activity_desc_active">Heavy exercise 6–7 days/week</string>
     <string name="activity_desc_very_active">Very heavy exercise or physical job</string>
-    <string name="activity_tip_sedentary">Even at rest, your body needs consistent hydration!</string>
-    <string name="activity_tip_light">Light activity still means you need extra hydration support!</string>
-    <string name="activity_tip_moderate">Regular exercise requires regular hydration - you\'re doing great!</string>
-    <string name="activity_tip_active">Your active lifestyle deserves premium hydration care!</string>
-    <string name="activity_tip_very_active">High performance demands high hydration - you\'re a champion!</string>
+    <string name="activity_tip_sedentary">Little or no exercise</string>
+    <string name="activity_tip_light">1 to 3 days a week</string>
+    <string name="activity_tip_moderate">3 to 5 days a week</string>
+    <string name="activity_tip_active">6 to 7 days a week</string>
+    <string name="activity_tip_very_active">Heavy training or work</string>
 
     <!-- Reminder style -->
     <string name="reminder_style_gentle">Gentle &amp; Caring</string>
@@ -578,7 +578,7 @@
     <string name="dark_mode_dark">Dark Mode</string>
 
     <!-- Colour source -->
-    <string name="color_source_hydro">HydroTracker Blue</string>
+    <string name="color_source_hydro">Aquatic</string>
     <string name="color_source_dynamic">Dynamic Colors</string>
     <string name="color_source_dynamic_desc">Colors from your wallpaper</string>
 
@@ -623,18 +623,24 @@
     <string name="beverage_soft_drink">Soft Drink</string>
     <string name="beverage_energy_drink">Energy Drink</string>
     <string name="beverage_sports_drink">Sports Drink</string>
-    <string name="beverage_ors">ORS</string>
+    <string name="beverage_ors">Rehydration salts</string>
     <string name="beverage_milk">Milk</string>
     <string name="beverage_fruit_juice">Fruit Juice</string>
-    <string name="beverage_desc_water">Pure water - baseline hydration</string>
-    <string name="beverage_desc_coffee">Coffee - equivalent to water</string>
-    <string name="beverage_desc_tea">Tea - equivalent to water</string>
-    <string name="beverage_desc_soft_drink">Soft drink - equivalent to water</string>
-    <string name="beverage_desc_energy_drink">Energy drink - equivalent to water</string>
-    <string name="beverage_desc_sports_drink">Sports drink - slightly enhanced hydration</string>
-    <string name="beverage_desc_ors">Oral rehydration solution - superior hydration</string>
-    <string name="beverage_desc_milk">Milk - superior hydration</string>
-    <string name="beverage_desc_fruit_juice">Fruit juice - enhanced hydration</string>
+    <string name="beverage_coconut_water">Coconut Water</string>
+    <string name="beverage_zero_soft_drink">Zero Soft Drink</string>
+    <string name="beverage_sparkling_water">Sparkling Water</string>
+    <string name="beverage_desc_water">The best choice all day long.</string>
+    <string name="beverage_desc_coffee">Hydrates; mind the caffeine if you have many cups.</string>
+    <string name="beverage_desc_tea">Hydrates; black, green and mate tea contain caffeine.</string>
+    <string name="beverage_desc_soft_drink">Hydrates, but has a lot of sugar; prefer water day to day.</string>
+    <string name="beverage_desc_energy_drink">Hydrates, but has caffeine and often sugar; go easy.</string>
+    <string name="beverage_desc_sports_drink">Hydrates; has sugar and salt, useful for long exercise.</string>
+    <string name="beverage_desc_ors">Meant for diarrhoea, vomiting or medical advice.</string>
+    <string name="beverage_desc_milk">Hydrates and is also food.</string>
+    <string name="beverage_desc_fruit_juice">Hydrates, but has a lot of sugar; whole fruit is better.</string>
+    <string name="beverage_desc_coconut_water">Hydrates; in cartons, check for added sugar.</string>
+    <string name="beverage_desc_zero_soft_drink">Hydrates without sugar, but water is still the best everyday choice.</string>
+    <string name="beverage_desc_sparkling_water">Hydrates the same as still water.</string>
 
     <!-- ============================================================================
          Data Management
@@ -645,7 +651,7 @@
     <string name="data_export_json_title">Export as JSON</string>
     <string name="data_import_title">Import backup</string>
     <string name="data_import_desc">Restore entries from a CSV or JSON file</string>
-    <string name="data_export_scope_desc">Exports only HydroTracker entries. Entries imported from other health apps are excluded.</string>
+    <string name="data_export_scope_desc">Exports only Bebe Awa entries. Entries imported from other health apps are excluded.</string>
     <string name="data_delete_before_date_title">Delete entries before date</string>
     <string name="data_delete_before_date_desc">Remove intake entries on or before a chosen date</string>
     <!-- %1$s = formatted cutoff date -->
@@ -661,11 +667,11 @@
     <string name="data_delete_local_desc">Remove all app data stored on this device</string>
     <string name="data_delete_local_message">This will delete all water intake entries, daily summaries, container presets, custom beverages, and your profile. This action cannot be undone.</string>
     <string name="data_delete_health_connect_title">Delete Health Connect data only</string>
-    <string name="data_delete_health_connect_desc">Remove HydroTracker records from Health Connect</string>
-    <string name="data_delete_health_connect_message">This will delete HydroTracker records from Health Connect. Entries from other apps will not be affected. This action cannot be undone.</string>
+    <string name="data_delete_health_connect_desc">Remove Bebe Awa records from Health Connect</string>
+    <string name="data_delete_health_connect_message">This will delete Bebe Awa records from Health Connect. Entries from other apps will not be affected. This action cannot be undone.</string>
     <string name="data_delete_everything_title">Delete everything</string>
     <string name="data_delete_everything_desc">Remove all local and Health Connect data</string>
-    <string name="data_delete_everything_message">This will delete all local data and all HydroTracker records from Health Connect, then reset your profile. This action cannot be undone.</string>
+    <string name="data_delete_everything_message">This will delete all local data and all Bebe Awa records from Health Connect, then reset your profile. This action cannot be undone.</string>
     <!-- %1$d = number of entries exported -->
     <string name="data_export_success">Exported %1$d entries</string>
     <!-- %1$s = error message -->
@@ -1100,7 +1106,7 @@
         <item>Time for Some Water</item>
         <item>Your Body is Calling</item>
         <item>Gentle Hydration Break</item>
-        <item>Soft Reminder from HydroTracker</item>
+        <item>Soft Reminder from Bebe Awa</item>
         <item>A Moment for Hydration</item>
         <item>Water Wellness Check</item>
     </string-array>
@@ -1263,4 +1269,12 @@
     <!-- Water puns shown with motivating reminders. These are language-dependent word
          play, so they are not translated; each locale should provide its own if desired. -->
 
+    <string name="body_section">Body and weather</string>
+    <string name="body_weight_label">Weight (kg)</string>
+    <string name="body_height_label">Height (cm)</string>
+    <string name="body_city_label">City</string>
+    <string name="body_city_hint">Raises the goal on hot days</string>
+    <string name="body_not_set">Not set</string>
+    <string name="body_weather_pending">%1$s: no weather data yet</string>
+    <string name="body_weather_today">%1$s · high %2$d °C · %3$+d ml today</string>
 </resources>

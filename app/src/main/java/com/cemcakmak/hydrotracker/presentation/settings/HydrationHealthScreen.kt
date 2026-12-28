@@ -207,7 +207,7 @@ private fun CalculationStandardSection(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = stringResource(R.string.hydration_baseline_intake),
+                            text = stringResource(R.string.hydration_total_water_label),
                             style = MaterialTheme.typography.bodyMedium
                         )
 

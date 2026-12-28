@@ -6,25 +6,57 @@ import com.cemcakmak.hydrotracker.data.models.ActivityLevel
 import com.cemcakmak.hydrotracker.data.models.Gender
 import com.cemcakmak.hydrotracker.data.models.HydrationStandard
 import com.cemcakmak.hydrotracker.data.models.ReminderIntervalMode
+import com.cemcakmak.hydrotracker.data.models.UserProfile
 import com.cemcakmak.hydrotracker.data.models.VolumeUnit
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import kotlin.math.max
 import kotlin.math.roundToInt
 
 /**
- * Utility class for calculating daily water intake goals based on scientific research
- *
- * Based on:
- * - European Food Safety Authority (EFSA) guidelines (default)
- * - Institute of Medicine (IOM) recommendations (optional)
- * - Activity level adjustments from sports medicine research
- * - Evidence-based discrete activity additions
+ * Daily goal for what is *drunk* (water and other beverages), in ml. Sources and limits: assets/sources.md.
  */
 object WaterCalculator {
 
-    // Weight-based calculation factor (0.67 * weight in pounds converted to kg)
-    private const val WEIGHT_FACTOR_ML_PER_KG = 30.0 // approximately 0.67 * 2.205 * 20
+    // Body weights the per-sex baselines refer to
+    private const val FEMALE_REFERENCE_KG = 60.0
+    private const val MALE_REFERENCE_KG = 70.0
+
+    // EFSA/IOM values are total water; food supplies about 20% of it
+    private const val DRINKS_SHARE = 0.8
+
+    // Yamada 2022: ~14 ml of water turnover per kg; kept lower because turnover is not all drinking
+    private const val ML_PER_KG = 10.0
+
+    const val MIN_GOAL_ML = 1500.0
+    const val MAX_GOAL_ML = 4000.0
+
+    /** Weight above BMI 25 is mostly fat, which holds little water. The 40% is an estimate, not a published figure. */
+    fun effectiveWeight(weightKg: Double, heightCm: Double?): Double {
+        if (heightCm == null) return weightKg
+        val bmi25 = 25.0 * (heightCm / 100) * (heightCm / 100)
+        return if (weightKg > bmi25) bmi25 + 0.4 * (weightKg - bmi25) else weightKg
+    }
+
+    /**
+     * Extra drinks for a hot day; humidity (%, 0 = unknown) only counts together with heat.
+     * Deliberately about half of the Yamada 2022 effect, since air conditioning reduces exposure.
+     * Cold days are not reduced: no guideline recommends drinking less.
+     */
+    fun weatherAdjustment(maxTempC: Double, humidity: Int = 0): Double {
+        val degrees = (maxTempC - 24).coerceAtLeast(0.0)
+        val perDegree = 40 + 0.5 * (humidity.coerceAtMost(100) - 50).coerceAtLeast(0)
+        return roundTo50(degrees * perDegree).coerceAtMost(750.0)
+    }
+
+    private fun roundTo50(ml: Double): Double = (ml / 50).roundToInt() * 50.0
+
+    fun calculateDailyWaterGoal(profile: UserProfile): Double = calculateDailyWaterGoal(
+        gender = profile.gender,
+        activityLevel = profile.activityLevel,
+        weight = profile.weight,
+        hydrationStandard = profile.hydrationStandard,
+        height = profile.heightCm
+    )
 
     /**
      * Calculates daily water intake goal based on user profile
@@ -39,44 +71,32 @@ object WaterCalculator {
         gender: Gender,
         activityLevel: ActivityLevel,
         weight: Double? = null,
-        hydrationStandard: HydrationStandard = HydrationStandard.EFSA
+        hydrationStandard: HydrationStandard = HydrationStandard.EFSA,
+        height: Double? = null
     ): Double {
 
-        // Step 1: Get base intake based on gender and chosen standard
-        val baseIntake = when (gender) {
-            Gender.MALE -> hydrationStandard.getMaleIntake()
-            Gender.FEMALE -> hydrationStandard.getFemaleIntake()
-            Gender.OTHER -> (hydrationStandard.getMaleIntake() + hydrationStandard.getFemaleIntake()) / 2 // Average
+        val male = hydrationStandard.getMaleIntake()
+        val female = hydrationStandard.getFemaleIntake()
+        val (totalWater, referenceKg) = when (gender) {
+            Gender.MALE -> male to MALE_REFERENCE_KG
+            Gender.FEMALE -> female to FEMALE_REFERENCE_KG
+            Gender.OTHER -> (male + female) / 2 to (MALE_REFERENCE_KG + FEMALE_REFERENCE_KG) / 2
         }
+        // No age adjustment: EFSA sets the same intake for older adults
+        val weightAdjustment = weight?.let { ML_PER_KG * (effectiveWeight(it, height) - referenceKg) } ?: 0.0
 
-        // Step 2: NO age adjustments - research shows older adults need same intake
-        // All adults get the same base amount regardless of age
-
-        // Step 3: Apply discrete activity level additions (evidence-based)
-        val activityAdjustedIntake = baseIntake + getActivityAddition(activityLevel)
-
-        // Step 4: If weight is provided, use weight-based validation
-        val finalIntake = weight?.let { weightKg ->
-            val weightBasedIntake = weightKg * WEIGHT_FACTOR_ML_PER_KG
-            // Use the higher of the two calculations for safety
-            max(activityAdjustedIntake, weightBasedIntake)
-        } ?: activityAdjustedIntake
-
-        // Step 5: Ensure reasonable bounds (1.5L minimum, 5L maximum for safety)
-        return finalIntake.coerceIn(1500.0, 5000.0)
+        return roundTo50(totalWater * DRINKS_SHARE + weightAdjustment + getActivityAddition(activityLevel))
+            .coerceIn(MIN_GOAL_ML, MAX_GOAL_ML)
     }
 
-    /**
-     * Gets discrete activity level additions based on research
-     * Evidence shows fixed additions are more accurate than percentage multipliers
-     */
+    // EFSA already assumes moderate activity (PAL 1.6), so these are small; sweat from long exercise is extra
     private fun getActivityAddition(activityLevel: ActivityLevel): Double {
         return when (activityLevel) {
-            ActivityLevel.SEDENTARY -> 0.0        // No addition for sedentary
-            ActivityLevel.LIGHT -> 400.0          // +0.4L for light activity
-            ActivityLevel.MODERATE -> 500.0       // +0.5L for moderate activity
-            ActivityLevel.ACTIVE -> 600.0         // +0.6L for active lifestyle
-            ActivityLevel.VERY_ACTIVE -> 800.0    // +0.8L for very active
+            ActivityLevel.SEDENTARY -> 0.0
+            ActivityLevel.LIGHT -> 100.0
+            ActivityLevel.MODERATE -> 200.0
+            ActivityLevel.ACTIVE -> 400.0
+            ActivityLevel.VERY_ACTIVE -> 600.0
         }
     }
 
@@ -105,8 +125,8 @@ object WaterCalculator {
 
         Log.d("Awake Hours", "Awake hours: $awakeHours")
 
-        // Glass-based reminder count: one reminder per ~300ml glass
-        val targetReminders = (dailyGoal / 300.0).roundToInt().coerceAtLeast(1)
+        // Glass-based reminder count: one reminder per 200 ml glass
+        val targetReminders = (dailyGoal / 200.0).roundToInt().coerceAtLeast(1)
 
         val intervalMinutes = ((awakeHours * 60) / targetReminders).toInt()
 
@@ -122,7 +142,7 @@ object WaterCalculator {
      * @param remainingAwakeMinutes Minutes left until sleep time.
      * @param reminderIntervalMode Auto or Custom mode.
      * @param customReminderInterval User-defined interval in minutes (used only in Custom mode).
-     * @param averageDrinkSizeMl Estimated drink size for interval calculation (default 300 ml).
+     * @param averageDrinkSizeMl Estimated drink size for interval calculation (default 200 ml).
      * @return Interval in minutes.
      */
     fun calculateDynamicReminderInterval(
@@ -130,7 +150,7 @@ object WaterCalculator {
         remainingAwakeMinutes: Double,
         reminderIntervalMode: ReminderIntervalMode = ReminderIntervalMode.AUTOMATIC,
         customReminderInterval: Int = 60,
-        averageDrinkSizeMl: Double = 300.0
+        averageDrinkSizeMl: Double = 200.0
     ): Int {
         if (reminderIntervalMode == ReminderIntervalMode.CUSTOM) {
             return customReminderInterval.coerceAtLeast(1)
@@ -149,7 +169,7 @@ object WaterCalculator {
         val intervalMinutes = (remainingAwakeMinutes / remindersNeeded).toInt()
 
         val minInterval = 15
-        val maxInterval = 180
+        val maxInterval = 120
         return intervalMinutes.coerceIn(minInterval, maxInterval)
     }
 

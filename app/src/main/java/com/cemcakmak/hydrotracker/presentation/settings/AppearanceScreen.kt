@@ -397,6 +397,12 @@ private fun ColorSection(
                     }
                 }
                 add {
+                    AeroRow(
+                        themePreferences = themePreferences,
+                        onColorSourceChange = onColorSourceChange
+                    )
+                }
+                add {
                     AmoledRow(
                         themePreferences = themePreferences,
                         onPureBlackChange = onPureBlackChange
@@ -483,6 +489,46 @@ private fun DynamicColorsRow(
                 }
             } else {
                 null
+            }
+        )
+    }
+}
+
+@Composable
+private fun AeroRow(
+    themePreferences: ThemePreferences,
+    onColorSourceChange: (ColorSource) -> Unit
+) {
+    val haptics = LocalHapticFeedback.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = ImageVector.vectorResource(R.drawable.water_drop_filled),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(24.dp)
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.appearance_aero_title),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(
+                text = stringResource(R.string.appearance_aero_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Switch(
+            checked = themePreferences.colorSource == ColorSource.AERO,
+            onCheckedChange = { enabled ->
+                haptics.performHapticFeedback(HapticFeedbackType.ToggleOn)
+                onColorSourceChange(if (enabled) ColorSource.AERO else ColorSource.HYDRO_THEME)
             }
         )
     }

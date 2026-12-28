@@ -42,10 +42,10 @@ private data class ColorFamily(
 
 /** The four colour roles of [beverage] within this scheme. Unknown/custom beverages use water. */
 private fun ExtendedColorScheme.familyOf(beverage: BeverageType): ColorFamily = when (beverage) {
-    BeverageType.WATER -> ColorFamily(water, onWater, waterContainer, onWaterContainer)
+    BeverageType.WATER, BeverageType.SPARKLING_WATER -> ColorFamily(water, onWater, waterContainer, onWaterContainer)
     BeverageType.COFFEE -> ColorFamily(coffee, onCoffee, coffeeContainer, onCoffeeContainer)
     BeverageType.TEA -> ColorFamily(tea, onTea, teaContainer, onTeaContainer)
-    BeverageType.SOFT_DRINK -> ColorFamily(softDrink, onSoftDrink, softDrinkContainer, onSoftDrinkContainer)
+    BeverageType.SOFT_DRINK, BeverageType.ZERO_SOFT_DRINK -> ColorFamily(softDrink, onSoftDrink, softDrinkContainer, onSoftDrinkContainer)
     BeverageType.ENERGY_DRINK -> ColorFamily(energyDrink, onEnergyDrink, energyDrinkContainer, onEnergyDrinkContainer)
     BeverageType.SPORTS_DRINK -> ColorFamily(sportsDrink, onSportsDrink, sportsDrinkContainer, onSportsDrinkContainer)
     BeverageType.ORAL_REHYDRATION_SOLUTION -> ColorFamily(
@@ -55,7 +55,7 @@ private fun ExtendedColorScheme.familyOf(beverage: BeverageType): ColorFamily = 
         onOralRehydrationSolutionContainer
     )
     BeverageType.MILK -> ColorFamily(milk, onMilk, milkContainer, onMilkContainer)
-    BeverageType.FRUIT_JUICE -> ColorFamily(fruitJuice, onFruitJuice, fruitJuiceContainer, onFruitJuiceContainer)
+    BeverageType.FRUIT_JUICE, BeverageType.COCONUT_WATER -> ColorFamily(fruitJuice, onFruitJuice, fruitJuiceContainer, onFruitJuiceContainer)
 }
 
 /**

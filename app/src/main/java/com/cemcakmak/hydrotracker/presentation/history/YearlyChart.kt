@@ -20,6 +20,7 @@
 
 package com.cemcakmak.hydrotracker.presentation.history
 
+import com.cemcakmak.hydrotracker.presentation.common.LogoShape
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.foundation.layout.Arrangement
@@ -37,12 +38,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -217,7 +216,7 @@ private fun YearlyHeatmap(
                         modifier = Modifier
                             .fillMaxSize()
                             .scale(animatedScale),
-                        shape = MaterialShapes.Sunny.toShape(),
+                        shape = LogoShape,
                         color = if (isToday) {
                             MaterialTheme.colorScheme.tertiary
                         } else {

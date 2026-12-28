@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drink_filling">Hydrating…</string>
+    <string name="drink_filled">All done!</string>
+    <string name="drink_amount_added">+%1$s</string>
+    <string name="drink_goal_percent">%1$d%% of your goal</string>
+    <string name="drink_continue">Continue</string>
+    <string name="drink_next_tip">Show another tip</string>
+    <string name="drink_scene_description">%1$s filling with water, %2$d%% of your goal</string>
+    <string name="drink_vessel_glass">Glass</string>
+    <string name="drink_vessel_bottle">Sports bottle</string>
+    <string name="drink_vessel_gallon">Water jug</string>
+    <string name="drink_vessel_mug">Mug</string>
+    <string name="drink_vessel_carafe">Carafe</string>
+
+    <string-array name="drink_tips_silly">
+        <item>Drinking water refreshes you.</item>
+        <item>Did you know drinking water quenches thirst?</item>
+        <item>To drink the water, tilt the glass toward your mouth.</item>
+        <item>A full glass holds more water than an empty one.</item>
+        <item>Water is compatible with most cups.</item>
+        <item>Pro tip: the water goes on the inside of the bottle.</item>
+        <item>An open bottle is much easier to drink from.</item>
+        <item>Today\'s water is just as wet as yesterday\'s.</item>
+        <item>Water has zero loading time.</item>
+        <item>Keeping a glass nearby makes it easier to remember.</item>
+        <item>Ice cubes are water taking a break.</item>
+        <item>This sip has been saved successfully.</item>
+        <item>Achievement unlocked: you drank water!</item>
+        <item>Your plants would be proud of you.</item>
+        <item>Warning: this game contains water.</item>
+        <item>No water was wasted while loading this screen.</item>
+        <item>Water goes well with breakfast, lunch, dinner and you.</item>
+        <item>The bottle will not drink itself.</item>
+        <item>Plot twist: it was water all along.</item>
+        <item>You are the main character, and main characters drink water.</item>
+        <item>Water: now available in liquid form.</item>
+        <item>Sip, sip, hooray!</item>
+        <item>Someone who loves you wants you to drink water.</item>
+        <item>You can read this tip while you take another sip.</item>
+        <item>Water has no calories to count and no password to remember.</item>
+        <item>Great move. The water approves.</item>
+    </string-array>
+
+    <string-array name="drink_tips_facts">
+        <item>Water covers about 71% of the Earth\'s surface.</item>
+        <item>Only about 2.5% of the water on Earth is fresh water.</item>
+        <item>Water is at its densest at about 4 °C.</item>
+        <item>Ice floats because it is less dense than liquid water.</item>
+        <item>Water is the only common substance found naturally as a solid, liquid and gas.</item>
+        <item>Pure water has a very slight blue color.</item>
+        <item>Water striders walk on water thanks to surface tension and water-repellent legs.</item>
+        <item>Sound travels more than four times faster in water than in air.</item>
+        <item>Water takes a lot of energy to warm up, so it heats and cools slowly.</item>
+        <item>Water dissolves so many things that it is called the universal solvent.</item>
+        <item>The jelly-like body of a jellyfish is about 95% water.</item>
+        <item>On average, more than half of an adult\'s body is water.</item>
+        <item>The Amazon is the river that carries the most water in the world.</item>
+        <item>Lake Baikal, in Siberia, is the deepest lake in the world.</item>
+        <item>Lake Baikal holds about a fifth of the world\'s fresh surface water.</item>
+        <item>Put Mount Everest in the deepest part of the Mariana Trench and its peak would still be over 2 km underwater.</item>
+        <item>Water polo was among the first team sports of the modern Olympics, in 1900.</item>
+        <item>Women\'s water polo has been an Olympic sport since 2000.</item>
+        <item>Artistic swimming was called synchronized swimming until 2017.</item>
+        <item>Men competed in Olympic artistic swimming for the first time in 2024.</item>
+        <item>Surfing made its Olympic debut in 2021, and Brazil\'s Ítalo Ferreira won the first men\'s gold.</item>
+        <item>Water skiing was invented in 1922 by Ralph Samuelson, who used a clothesline as a towrope.</item>
+        <item>Underwater hockey was invented in England in 1954 and was first called Octopush.</item>
+        <item>Sea otters sometimes hold paws while sleeping so they don\'t drift apart.</item>
+        <item>Sea otters use rocks to open shellfish.</item>
+        <item>Tardigrades, the tiny \"water bears\", can survive drying out.</item>
+    </string-array>
+    <string name="drink_music_invite">How about a sound to hydrate the soul?</string>
+</resources>

@@ -134,6 +134,21 @@ class OnboardingViewModel(
         updateNavigationState()
     }
 
+    fun updateWeight(weight: Double?) {
+        _userProfile.value = _userProfile.value.copy(weight = weight)
+        updateNavigationState()
+    }
+
+    fun updateHeight(heightCm: Double?) {
+        _userProfile.value = _userProfile.value.copy(heightCm = heightCm)
+        updateNavigationState()
+    }
+
+    fun updateCity(city: String) {
+        _userProfile.value = _userProfile.value.copy(city = city)
+        updateNavigationState()
+    }
+
     /** Update user's age group selection */
     fun updateAgeGroup(ageGroup: AgeGroup) {
         _userProfile.value = _userProfile.value.copy(ageGroup = ageGroup)
@@ -174,12 +189,7 @@ class OnboardingViewModel(
     private fun calculateWaterGoal() {
         val profile = _userProfile.value
 
-        val dailyGoal = WaterCalculator.calculateDailyWaterGoal(
-            gender = profile.gender,
-            activityLevel = profile.activityLevel,
-            weight = profile.weight,
-            hydrationStandard = profile.hydrationStandard
-        )
+        val dailyGoal = WaterCalculator.calculateDailyWaterGoal(profile)
 
         val reminderInterval = WaterCalculator.calculateReminderInterval(
             wakeUpTime = profile.wakeUpTime,
@@ -195,7 +205,7 @@ class OnboardingViewModel(
         )
     }
 
-    /** Complete onboarding and save user profile */
+    /** Complete onboarding and save user profile; reminders start on if Android allows notifications. */
     fun completeOnboarding() {
         println("DEBUG: OnboardingViewModel.completeOnboarding() called")
 
@@ -203,6 +213,7 @@ class OnboardingViewModel(
             val context = getApplication<Application>()
             val completedProfile = _userProfile.value.copy(
                 isOnboardingCompleted = true,
+                notificationsEnabled = NotificationPermissionManager.hasNotificationPermission(context),
                 volumeUnit = VolumeUnitConverter.defaultUnitForLocale(context.resources.configuration.locales.get(0))
             )
 

@@ -5,6 +5,10 @@ import android.util.Log
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /**
  * Pushes fresh content to every HydroTracker home-screen widget.
@@ -18,6 +22,17 @@ import androidx.glance.appwidget.updateAll
 object HydroWidgetUpdater {
 
     private const val TAG = "HydroWidgetUpdater"
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * For the widget receivers: the periodic APPWIDGET_UPDATE only re-renders the stored state,
+     * so reload it to pick up a new day or a passed reminder while the app is closed.
+     */
+    fun refreshInBackground(context: Context) {
+        val app = context.applicationContext
+        scope.launch { updateAll(app) }
+    }
 
     suspend fun updateAll(context: Context) {
         try {

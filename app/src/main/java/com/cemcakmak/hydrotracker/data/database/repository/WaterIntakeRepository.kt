@@ -481,7 +481,7 @@ class WaterIntakeRepository(
             getTodayTotalIntake(),
             userRepository.userProfile
         ) { totalIntake, userProfile ->
-            val goal = userProfile?.dailyWaterGoal ?: 2700.0
+            val goal = userProfile?.goalToday ?: 2700.0
             WaterProgress(
                 currentIntake = totalIntake,
                 dailyGoal = goal,
@@ -522,7 +522,7 @@ class WaterIntakeRepository(
     private suspend fun updateDailySummaryForDate(date: String) = withContext(Dispatchers.IO) {
         try {
             val userProfile = userRepository.userProfile.first()
-            val dailyGoal = userProfile?.dailyWaterGoal ?: 2700.0
+            val dailyGoal = userProfile?.goalFor(date) ?: 2700.0
 
             // Get all entries for this date to calculate effective hydration
             val entries = waterIntakeDao.getAllEntriesForDateSync(date).filter { !it.isHidden }

@@ -20,6 +20,12 @@
 
 package com.cemcakmak.hydrotracker.presentation.settings
 
+import com.cemcakmak.hydrotracker.widgets.HydroLargeWidget
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.Button
+import androidx.compose.ui.platform.LocalContext
+import android.content.ComponentName
+import android.appwidget.AppWidgetManager
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -142,6 +148,19 @@ fun WidgetSettingsScreen(
                                     }
                                 )
                             }
+                        }
+                    }
+
+                    val context = LocalContext.current
+                    val widgets = remember { AppWidgetManager.getInstance(context) }
+                    if (widgets?.isRequestPinAppWidgetSupported == true) {
+                        Button(
+                            onClick = {
+                                widgets.requestPinAppWidget(ComponentName(context, HydroLargeWidget::class.java), null, null)
+                            },
+                            modifier = Modifier.fillMaxWidth().height(56.dp)
+                        ) {
+                            Text(stringResource(R.string.widget_add_to_home))
                         }
                     }
 

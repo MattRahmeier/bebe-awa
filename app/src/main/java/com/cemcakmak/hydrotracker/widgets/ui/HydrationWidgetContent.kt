@@ -1,5 +1,8 @@
 package com.cemcakmak.hydrotracker.widgets.ui
 
+import com.cemcakmak.hydrotracker.memes.Memes
+import androidx.glance.appwidget.cornerRadius
+import androidx.glance.layout.ContentScale
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -63,6 +66,32 @@ private fun hydrationSurfaceModifier(state: HydroWidgetState): GlanceModifier = 
         pureWhite = state.usePureWhite,
     )
     .clickable(actionStartActivity<MainActivity>())
+
+/** The meme of the latest reminder. */
+@Composable
+private fun MemeTile(state: HydroWidgetState, size: Dp) {
+    val context = LocalContext.current
+    // Small on purpose: the launcher limits how much bitmap memory a widget may use.
+    val bitmap = remember(state.memeKey) { Memes.currentBitmap(context, maxSide = 320) }
+    Image(
+        provider = ImageProvider(bitmap),
+        contentDescription = context.getString(R.string.alarm_meme_description),
+        contentScale = ContentScale.Crop,
+        modifier = GlanceModifier.size(size).cornerRadius(6.dp),
+    )
+}
+
+/** Meme and ring next to each other, as large as the area allows. */
+@Composable
+private fun MemeAndRing(state: HydroWidgetState, width: Dp, height: Dp) {
+    val gap = 8.dp
+    val side = minOf(height, (width - gap) / 2).coerceAtLeast(24.dp)
+    Row(verticalAlignment = Alignment.Vertical.CenterVertically) {
+        MemeTile(state, side)
+        Spacer(GlanceModifier.width(gap))
+        HydrationProgressRing(state = state, size = side, showArcTexts = false)
+    }
+}
 
 /** 1x1: the ring itself is the first quick-add action. */
 @Composable
@@ -136,12 +165,17 @@ private fun LinearWithActionContent(state: HydroWidgetState) {
     val horizontalPadding = (size.width * 0.035f).coerceIn(6.dp, 14.dp)
     val verticalPadding = linearVerticalPadding(size.height)
     val compactHeader = size.height < 80.dp
-    val showHeader = !state.useTransparentBackground
-    val headerBlock = linearHeaderBlock(showHeader, compactHeader)
+    val contentWidth = size.width - (horizontalPadding * 2)
+    val showStatus = size.height >= 100.dp
+    val showHeader = !showStatus && !state.useTransparentBackground
+    val headerBlock = if (showStatus) {
+        statusBlockHeight(state, contentWidth)
+    } else {
+        linearHeaderBlock(showHeader, compactHeader)
+    }
     val bodyHeight = (size.height - (verticalPadding * 2) - headerBlock).coerceAtLeast(16.dp)
     val actionHeight = bodyHeight.coerceAtMost(64.dp)
     val actionWidth = (size.width * 0.28f).coerceIn(72.dp, 120.dp)
-    val contentWidth = size.width - (horizontalPadding * 2)
     val actionGap = 8.dp
     val progressWidth = contentWidth - actionWidth - actionGap
 
@@ -151,7 +185,9 @@ private fun LinearWithActionContent(state: HydroWidgetState) {
             vertical = verticalPadding,
         ),
     ) {
-        if (showHeader) {
+        if (showStatus) {
+            StatusBlock(state, contentWidth)
+        } else if (showHeader) {
             LinearHeader(
                 state = state,
                 compact = compactHeader,
@@ -306,11 +342,12 @@ private fun RingWithTwoActionsContent(state: HydroWidgetState) {
     val size = LocalSize.current
     val horizontalPadding = (size.width * 0.04f).coerceIn(5.dp, 12.dp)
     val verticalPadding = (size.height * 0.04f).coerceIn(4.dp, 10.dp)
-    val showHeader = !state.useTransparentBackground && size.height >= 150.dp
-    val bodyHeight = (
-        size.height - (verticalPadding * 2) - if (showHeader) WIDGET_HEADER_BLOCK else 0.dp
-        ).coerceAtLeast(80.dp)
     val contentWidth = (size.width - (horizontalPadding * 2)).coerceAtLeast(48.dp)
+    val showStatus = size.height >= 140.dp
+    val bodyHeight = (
+        size.height - (verticalPadding * 2) -
+            if (showStatus) statusBlockHeight(state, contentWidth) else 0.dp
+        ).coerceAtLeast(80.dp)
     val cards = quickAddCardModels(state, count = 2)
 
     Column(
@@ -319,25 +356,17 @@ private fun RingWithTwoActionsContent(state: HydroWidgetState) {
             vertical = verticalPadding,
         ),
     ) {
-        if (showHeader) {
-            WidgetHeader()
-            Spacer(GlanceModifier.height(8.dp))
-        }
+        if (showStatus) StatusBlock(state, contentWidth)
         if (contentWidth <= bodyHeight * 1.4f) {
             val gap = 4.dp
             val actionsHeight = (bodyHeight * 0.32f).coerceIn(48.dp, 64.dp)
             val ringAreaHeight = bodyHeight - actionsHeight - gap
-            val ringSize = minOf(ringAreaHeight, contentWidth).coerceAtLeast(40.dp)
             Column(modifier = GlanceModifier.fillMaxWidth().height(bodyHeight)) {
                 Box(
                     modifier = GlanceModifier.fillMaxWidth().height(ringAreaHeight),
                     contentAlignment = Alignment.Center,
                 ) {
-                    HydrationProgressRing(
-                        state = state,
-                        size = ringSize,
-                        showArcTexts = false,
-                    )
+                    MemeAndRing(state, contentWidth, ringAreaHeight)
                 }
                 Spacer(GlanceModifier.height(gap))
                 Row(modifier = GlanceModifier.fillMaxWidth().height(actionsHeight)) {
@@ -362,7 +391,6 @@ private fun RingWithTwoActionsContent(state: HydroWidgetState) {
                 cards = cards,
                 contentWidth = contentWidth,
                 bodyHeight = bodyHeight,
-                showArcTexts = false,
             )
         }
     }
@@ -374,11 +402,12 @@ private fun RingWithThreeActionsContent(state: HydroWidgetState) {
     val size = LocalSize.current
     val horizontalPadding = (size.width * 0.03f).coerceIn(8.dp, 16.dp)
     val verticalPadding = (size.height * 0.05f).coerceIn(5.dp, 10.dp)
-    val showHeader = !state.useTransparentBackground && size.height >= 140.dp
-    val bodyHeight = (
-        size.height - (verticalPadding * 2) - if (showHeader) WIDGET_HEADER_BLOCK else 0.dp
-        ).coerceAtLeast(96.dp)
     val contentWidth = (size.width - (horizontalPadding * 2)).coerceAtLeast(72.dp)
+    val showStatus = size.height >= 140.dp
+    val bodyHeight = (
+        size.height - (verticalPadding * 2) -
+            if (showStatus) statusBlockHeight(state, contentWidth) else 0.dp
+        ).coerceAtLeast(96.dp)
     val cards = quickAddCardModels(state, count = 3)
 
     Column(
@@ -387,17 +416,13 @@ private fun RingWithThreeActionsContent(state: HydroWidgetState) {
             vertical = verticalPadding,
         ),
     ) {
-        if (showHeader) {
-            WidgetHeader()
-            Spacer(GlanceModifier.height(8.dp))
-        }
+        if (showStatus) StatusBlock(state, contentWidth)
         if (contentWidth >= bodyHeight * 1.15f) {
             SideBySideRingAndCards(
                 state = state,
                 cards = cards,
                 contentWidth = contentWidth,
                 bodyHeight = bodyHeight,
-                showArcTexts = true,
             )
         } else {
             StackedRingAndCards(
@@ -416,48 +441,39 @@ private fun SideBySideRingAndCards(
     cards: List<QuickAddCardModel>,
     contentWidth: Dp,
     bodyHeight: Dp,
-    showArcTexts: Boolean,
 ) {
-    val gap = 4.dp
-    val ringAreaWidth = ((contentWidth - gap) / 2).coerceAtLeast(40.dp)
-    val ringSize = minOf(bodyHeight, ringAreaWidth).coerceAtLeast(40.dp)
-    val initialCardHeight = (bodyHeight - (gap * (cards.size - 1))) / cards.size
-    val visibleCards = if (initialCardHeight < 48.dp && cards.size > 2) cards.take(2) else cards
-    val cardHeight = (
-        (bodyHeight - (gap * (visibleCards.size - 1))) / visibleCards.size
-        ).coerceAtLeast(24.dp)
+    val gap = 8.dp
+    val memeSize = minOf(bodyHeight, contentWidth * 0.4f)
+    val rest = contentWidth - memeSize - gap
+    // Without room for three columns the amounts above already tell the progress.
+    val showRing = rest >= 160.dp
+    val ringSize = if (showRing) minOf(bodyHeight, (rest - gap) * 0.46f) else 0.dp
+    val cardsWidth = if (showRing) rest - ringSize - gap else rest
+    val visibleCards = cards.take(((bodyHeight + 4.dp) / 52.dp).toInt().coerceIn(1, cards.size))
+    val cardHeight = (bodyHeight - 4.dp * (visibleCards.size - 1)) / visibleCards.size
 
     Row(
         modifier = GlanceModifier.fillMaxWidth().height(bodyHeight),
         verticalAlignment = Alignment.Vertical.CenterVertically,
     ) {
-        Box(
-            modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
-            contentAlignment = Alignment.Center,
-        ) {
-            HydrationProgressRing(
-                state = state,
-                size = ringSize,
-                showArcTexts = showArcTexts && ringSize >= 90.dp,
-            )
-        }
+        MemeTile(state, memeSize)
         Spacer(GlanceModifier.width(gap))
+        if (showRing) {
+            HydrationProgressRing(state = state, size = ringSize, showArcTexts = false)
+            Spacer(GlanceModifier.width(gap))
+        }
         Column(
             modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
             verticalAlignment = Alignment.Vertical.CenterVertically,
         ) {
             visibleCards.forEachIndexed { index, card ->
-                if (index > 0) Spacer(GlanceModifier.height(gap))
-                if (cardHeight >= 36.dp) {
-                    FullQuickAddCard(card = card, state = state, height = cardHeight)
-                } else {
-                    CompactQuickAddCard(
-                        card = card,
-                        state = state,
-                        height = cardHeight,
-                        availableWidth = ringAreaWidth,
-                    )
-                }
+                if (index > 0) Spacer(GlanceModifier.height(4.dp))
+                CompactQuickAddCard(
+                    card = card,
+                    state = state,
+                    height = cardHeight,
+                    availableWidth = cardsWidth,
+                )
             }
         }
     }
@@ -485,18 +501,13 @@ private fun StackedRingAndCards(
     val cardHeight = (
         (actionsHeight - (gap * (visibleCards.size - 1))) / visibleCards.size
         ).coerceAtLeast(24.dp)
-    val ringSize = minOf(ringAreaHeight, contentWidth * 0.7f).coerceAtLeast(24.dp)
 
     Column(modifier = GlanceModifier.fillMaxWidth().height(bodyHeight)) {
         Box(
             modifier = GlanceModifier.fillMaxWidth().height(ringAreaHeight),
             contentAlignment = Alignment.Center,
         ) {
-            HydrationProgressRing(
-                state = state,
-                size = ringSize,
-                showArcTexts = ringSize >= 90.dp,
-            )
+            MemeAndRing(state, contentWidth, ringAreaHeight)
         }
         Spacer(GlanceModifier.height(gap))
         visibleCards.forEachIndexed { index, card ->
@@ -511,6 +522,60 @@ private fun StackedRingAndCards(
                     availableWidth = contentWidth,
                 )
             }
+        }
+    }
+}
+
+private val STATUS_LINE = 16.dp
+
+/** Drunk and left share a line when the widget is wide enough. */
+private fun statusAmounts(context: Context, state: HydroWidgetState, width: Dp): List<String> {
+    val drank = context.getString(
+        R.string.home_widget_drank,
+        VolumeUnitConverter.format(context, state.currentIntake, state.volumeUnit),
+    )
+    val left = if (state.isGoalAchieved) {
+        context.getString(R.string.widget_goal_reached)
+    } else {
+        context.getString(
+            R.string.home_widget_left,
+            VolumeUnitConverter.format(context, state.remainingAmount, state.volumeUnit),
+        )
+    }
+    return if (width >= 200.dp) listOf("$drank · $left") else listOf(drank, left)
+}
+
+/** Narrow widgets let the reminder sentence wrap. */
+private fun reminderLines(width: Dp): Int = if (width >= 220.dp) 1 else 2
+
+@Composable
+private fun statusBlockHeight(state: HydroWidgetState, width: Dp): Dp {
+    val amounts = statusAmounts(LocalContext.current, state, width).size
+    val reminder = if (state.reminderLine.isEmpty()) 0 else reminderLines(width)
+    return STATUS_LINE * (amounts + reminder) + 4.dp
+}
+
+/** How much she drank, how much is left and when the next sip is. */
+@Composable
+private fun StatusBlock(state: HydroWidgetState, width: Dp) {
+    Column(modifier = GlanceModifier.fillMaxWidth().padding(bottom = 4.dp)) {
+        statusAmounts(LocalContext.current, state, width).forEach { line ->
+            Text(
+                text = line,
+                style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp),
+                maxLines = 1,
+            )
+        }
+        if (state.reminderLine.isNotEmpty()) {
+            Text(
+                text = state.reminderLine,
+                style = TextStyle(
+                    color = GlanceTheme.colors.primary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+                maxLines = reminderLines(width),
+            )
         }
     }
 }

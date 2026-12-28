@@ -1,7 +1,11 @@
 package com.cemcakmak.hydrotracker.presentation.onboarding
 
+import com.cemcakmak.hydrotracker.presentation.common.swipeScreens
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.layout.*
@@ -55,6 +59,11 @@ fun OnboardingScreen(
     val progressValue by remember(currentStep) {
         derivedStateOf { viewModel.getProgress() }
     }
+
+    // Ask for notifications before finishing, so reminders are on from the first day.
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { viewModel.completeOnboarding() }
 
     // Animation states
     var isVisible by remember { mutableStateOf(false) }
@@ -123,6 +132,12 @@ fun OnboardingScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .swipeScreens(
+                    onNext = {
+                        if (canGoNext && !isAnimating && currentStep != OnboardingStep.COMPLETE) viewModel.nextStep()
+                    },
+                    onPrevious = { if (canGoBack && !isAnimating) viewModel.previousStep() }
+                )
         ) {
             AnimatedContent(
                 targetState = currentStep,
@@ -134,35 +149,35 @@ fun OnboardingScreen(
 
                     if (goingForwards) {
                         enterTransition = slideInHorizontally(
-                            initialOffsetX = { fullWidth -> fullWidth / 2 },
+                            initialOffsetX = { fullWidth -> fullWidth },
                             animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioLowBouncy,
+                                dampingRatio = Spring.DampingRatioNoBouncy,
                                 stiffness = Spring.StiffnessMediumLow
                             )
                         ) + fadeIn(animationSpec = tween(200, delayMillis = 100))
 
                         exitTransition = slideOutHorizontally(
-                            targetOffsetX = { fullWidth -> -fullWidth / 2 },
+                            targetOffsetX = { fullWidth -> -fullWidth },
                             animationSpec = spring(
                                 dampingRatio = Spring.DampingRatioNoBouncy,
-                                stiffness = Spring.StiffnessMedium
+                                stiffness = Spring.StiffnessMediumLow
                             )
                         ) + fadeOut(animationSpec = tween(200))
 
                     } else { // Going backwards
                         enterTransition = slideInHorizontally(
-                            initialOffsetX = { fullWidth -> -fullWidth / 2 },
+                            initialOffsetX = { fullWidth -> -fullWidth },
                             animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioLowBouncy,
+                                dampingRatio = Spring.DampingRatioNoBouncy,
                                 stiffness = Spring.StiffnessMediumLow
                             )
                         ) + fadeIn(animationSpec = tween(200, delayMillis = 100))
 
                         exitTransition = slideOutHorizontally(
-                            targetOffsetX = { fullWidth -> fullWidth / 2 },
+                            targetOffsetX = { fullWidth -> fullWidth },
                             animationSpec = spring(
                                 dampingRatio = Spring.DampingRatioNoBouncy,
-                                stiffness = Spring.StiffnessMedium
+                                stiffness = Spring.StiffnessMediumLow
                             )
                         ) + fadeOut(animationSpec = tween(200))
                     }
@@ -209,6 +224,12 @@ fun OnboardingScreen(
                         onNameChanged = { viewModel.updateName(it) },
                         onImageSelected = { uri -> viewModel.updateProfileImage(uri) },
                         onNavigateToCrop = onNavigateToCrop,
+                        weight = userProfile.weight,
+                        heightCm = userProfile.heightCm,
+                        city = userProfile.city,
+                        onWeightChanged = { viewModel.updateWeight(it) },
+                        onHeightChanged = { viewModel.updateHeight(it) },
+                        onCityChanged = { viewModel.updateCity(it) },
                         title = stringResource(viewModel.getStepTitleRes()),
                         description = stringResource(viewModel.getStepDescriptionRes())
                     )
@@ -222,7 +243,12 @@ fun OnboardingScreen(
                         userProfile = userProfile,
                         onComplete = {
                             println("DEBUG: Complete button clicked")
-                            viewModel.completeOnboarding()
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                // Returns at once when already granted.
+                                notificationPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                viewModel.completeOnboarding()
+                            }
                             // Completion will trigger isCompleted, which will trigger navigation via LaunchedEffect
                         }
                     )

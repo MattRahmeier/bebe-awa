@@ -20,6 +20,8 @@
 
 package com.cemcakmak.hydrotracker
 
+import com.cemcakmak.hydrotracker.presentation.common.NavigationItem
+import com.cemcakmak.hydrotracker.presentation.common.swipeScreens
 import android.app.Application
 import android.app.UiModeManager
 import android.content.Context
@@ -81,6 +83,8 @@ import com.cemcakmak.hydrotracker.data.database.DatabaseMigrationHelper
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import com.cemcakmak.hydrotracker.data.models.BeveragePreferences
 import com.cemcakmak.hydrotracker.data.models.ContainerPreset
 import com.cemcakmak.hydrotracker.data.models.VolumeUnit
@@ -190,6 +194,13 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Fetch right away when the city is first set or changed.
+        lifecycleScope.launch {
+            UserRepository(applicationContext).userProfile
+                .map { it?.city }
+                .distinctUntilChanged()
+                .collect { com.cemcakmak.hydrotracker.data.weather.Weather.refresh(applicationContext) }
+        }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -312,6 +323,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        com.cemcakmak.hydrotracker.data.weather.Weather.refreshInBackground(this)
         UpdateUiVisibility.isAppInForeground = true
         updateRepository.refreshLiveUpdatesSystemAllowed()
         if (updateRepository.updateStatus.value is UpdateStatus.PermissionRequired) {
@@ -622,7 +634,21 @@ fun HydroTrackerApp(
                     CompositionLocalProvider(
                         LocalSettingsRootDetail provides currentKey.isRootSettingsDetail()
                     ) {
+                    val tabs = NavigationItem.entries
+                    val tab = tabs.indexOfFirst { it.key == currentKey }
+                    val showTab = { index: Int ->
+                        tabs.getOrNull(index)?.let {
+                            wasPop = false
+                            backStack.clear()
+                            backStack.add(it.key)
+                        }
+                    }
                     NavDisplay(
+                        modifier = Modifier.swipeScreens(
+                            enabled = tab >= 0 && !useVerticalTabTransitions,
+                            onNext = { showTab(tab + 1) },
+                            onPrevious = { showTab(tab - 1) }
+                        ),
                         backStack = backStack,
                         // Settings keeps one scene identity while its detail content changes.
                         sceneStrategies = listOf(settingsSceneStrategy),
@@ -937,12 +963,7 @@ fun HydroTrackerApp(
                                 themePreferences = themePreferences,
                                 onHydrationStandardChange = { newStandard ->
                                     userProfile?.let { profile ->
-                                        val newGoal = com.cemcakmak.hydrotracker.utils.WaterCalculator.calculateDailyWaterGoal(
-                                            gender = profile.gender,
-                                            activityLevel = profile.activityLevel,
-                                            weight = profile.weight,
-                                            hydrationStandard = newStandard
-                                        )
+                                        val newGoal = com.cemcakmak.hydrotracker.utils.WaterCalculator.calculateDailyWaterGoal(profile.copy(hydrationStandard = newStandard))
                                         val updatedProfile = profile.copy(
                                             hydrationStandard = newStandard,
                                             dailyWaterGoal = newGoal

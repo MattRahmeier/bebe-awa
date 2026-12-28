@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarm_meme_description">Water meme</string>
+    <string name="alarm_drunk_of_goal">You drank\n%1$s of %2$s</string>
+    <string name="alarm_remaining">%1$s to go</string>
+    <string name="alarm_goal_reached">Goal reached, well done!</string>
+    <string name="alarm_drank">I drank %1$s</string>
+    <string name="alarm_snooze">Snooze %1$d min</string>
+    <string name="alarm_dismiss">Dismiss</string>
+    <string name="alarm_log_failed">Couldn\'t save that. Please try again.</string>
+
+    <string name="alarm_fullscreen_title">Full-screen reminder</string>
+    <string name="alarm_fullscreen_desc">Shows the meme on the locked screen</string>
+    <string name="alarm_test">Test a reminder now</string>
+    <string name="alarm_test_hint">With the screen on it appears at the top; tap it to open</string>
+    <string name="alarm_fsi_permission_title">Full-screen permission</string>
+    <string name="alarm_fsi_permission_desc">Needed for the alarm to show over the lock screen</string>
+
+    <string name="clock_alarms_header">Create alarms in the Clock app</string>
+    <string name="clock_alarms_desc">Every-day alarms called \"Bebe awa\", spread between waking up and bedtime. Tap a time to change it.</string>
+    <string name="clock_alarms_count">How many</string>
+    <string name="clock_alarms_remove">Remove this time</string>
+    <string name="clock_alarms_create">Create in the Clock app</string>
+    <string name="clock_alarms_note">These alarms live in the Clock app: change or delete them there.</string>
+    <string name="clock_alarms_done">Alarms sent to the Clock app</string>
+    <string name="clock_alarms_missing">No Clock app on this phone accepts new alarms.</string>
+    <string name="alert_channel_name">Bebe Awa alert</string>
+    <string name="alert_header">Water alert</string>
+    <string name="alert_sound_title">Sound</string>
+    <string name="alert_sound_desc">Bell at your notification volume</string>
+    <string name="alert_vibrate_title">Vibration</string>
+    <string name="alert_vibrate_desc">Vibrates when the alert arrives</string>
+    <string name="clock_alarms_open">Open the Clock app</string>
+</resources>
